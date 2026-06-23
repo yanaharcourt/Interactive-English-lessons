@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tell the Story – Writing Practice</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* ── CSS VARIABLES (from presentation-styles.css) ── */
+        :root {
+            --font-family: 'Quicksand', sans-serif;
+            --primary-color: #667eea;
+            --accent-color: #667eea;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            --text-muted: #95a5a6;
+            --background-main: #e1e8f7;
+            --background-presentation: #f8f9ff;
+            --background-white: #ffffff;
+            --success-color: #27ae60;
+            --success-light: #d5f4e6;
+            --warning-color: #f1c40f;
+            --warning-light: #fff3cd;
+            --error-color: #e74c3c;
+            --error-light: #ffeaea;
+            --border-light: #e8ecff;
+            --border-medium: #bdc3c7;
+            --border-radius-small: 8px;
+            --border-radius-medium: 15px;
+            --border-radius-large: 20px;
+            --border-radius-xl: 25px;
+            --transition-fast: 0.2s ease;
+            --transition-medium: 0.3s ease;
+            --transition-slow: 0.5s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-family);
+            background: var(--background-main);
+            color: var(--text-dark);
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .presentation {
+            background: var(--background-presentation);
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ── SLIDES ── */
+        .slide {
+            display: none;
+            padding: 30px 40px;
+            flex: 1;
+            overflow-y: auto;
+            animation: slideIn 0.4s ease;
+            position: relative;
+            overflow-x: hidden;
+        }
+        .slide.active { display: flex; flex-direction: column; }
+
+        .slide::before {
+            content:''; position:absolute; top:-20px; left:-20px;
+            width:80px; height:80px; background:var(--primary-color);
+            border-radius:50%; opacity:0.08; z-index:0;
+        }
+        .slide::after {
+            content:''; position:absolute; bottom:-30px; right:-30px;
+            width:100px; height:60px; background:var(--accent-color);
+            transform:rotate(45deg); opacity:0.08; z-index:0;
+        }
+
+        /* ── NAVIGATION ── */
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 40px;
+            background: var(--background-main);
+            flex-shrink: 0;
+            z-index: 1000;
+        }
+        .nav-btn {
+            background: var(--primary-color);
+            color: #fff;
+            border: none;
+            padding: 12px 28px;
+            border-radius: var(--border-radius-xl);
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 700;
+            font-family: var(--font-family);
+            transition: all var(--transition-medium);
+        }
+        .nav-btn:hover { transform: translateY(-3px); box-shadow: 0 4px 20px rgba(102,126,234,0.4); }
+        .nav-btn:disabled { background: var(--border-medium); cursor: not-allowed; transform: none; box-shadow: none; }
+
+        .slide-counter {
+            color: var(--text-dark);
+            font-weight: 700;
+            font-size: 0.95rem;
+            background: var(--background-white);
+            padding: 10px 20px;
+            border-radius: var(--border-radius-large);
+        }
+
+        /* ── PROGRESS BAR ── */
+        .progress-bar-wrap {
+            height: 6px;
+            background: #d0d8f0;
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 0 40px 0;
+            flex-shrink: 0;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--primary-color);
+            border-radius: 3px;
+            transition: width 0.4s ease;
+        }
+
+        /* ── ANIMATIONS ── */
+        @keyframes slideIn { from { opacity:0; transform:translateX(30px); } to { opacity:1; transform:translateX(0); } }
+        @keyframes bounce { 0%,20%,60%,100% { transform:translateY(0); } 40% { transform:translateY(-10px); } 80% { transform:translateY(-5px); } }
+        @keyframes shake { 0%,100%{transform:translateX(0)} 10%,30%,50%,70%,90%{transform:translateX(-5px)} 20%,40%,60%,80%{transform:translateX(5px)} }
+        @keyframes popIn { 0%{transform:scale(0.8);opacity:0;} 100%{transform:scale(1);opacity:1;} }
+        @keyframes fadeInUp { from{opacity:0;transform:translateY(20px);} to{opacity:1;transform:translateY(0);} }
+        @keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(102,126,234,0.3);} 50%{box-shadow:0 0 0 10px rgba(102,126,234,0);} }
+
+        /* ── TYPOGRAPHY ── */
+        h1 { color:var(--text-dark); font-size:2.2em; margin-bottom:15px; text-align:center; font-weight:700; position:relative; z-index:10; text-shadow:2px 2px 4px rgba(0,0,0,0.08); }
+        h2 { color:var(--text-light); font-size:1.6em; margin-bottom:15px; text-align:center; font-weight:600; position:relative; z-index:10; }
+        h3 { color:var(--text-dark); font-size:1.4rem; margin-bottom:12px; font-weight:600; }
+        p { color:var(--text-dark); font-size:1.05em; line-height:1.6; margin-bottom:12px; }
+
+        /* ── BOXES ── */
+        .info-box {
+            background: var(--background-white);
+            border: 3px solid var(--primary-color);
+            padding: 25px 30px;
+            border-radius: 30px;
+            text-align: center;
+            margin: 15px 0;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 4px 20px rgba(102,126,234,0.12);
+        }
+        .example-box {
+            background: var(--background-white);
+            border: 3px solid var(--accent-color);
+            padding: 20px 25px;
+            border-radius: 30px;
+            margin: 12px 0;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+
+        /* ── DECORATIVE STARS ── */
+        .decorative-star { position:absolute; font-size:2em; opacity:0.3; z-index:0; }
+        .star-1 { top:10%; right:15%; }
+        .star-2 { bottom:20%; left:10%; }
+        .star-3 { top:50%; right:5%; }
+
+        /* ── PICTURE CARDS ── */
+        .pictures-row {
+            display: flex;
+            gap: 20px;
+            margin: 15px 0;
+            position: relative;
+            z-index: 10;
+        }
+        .picture-card {
+            flex: 1;
+            background: var(--background-white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 6px 24px rgba(102,126,234,0.15);
+            border: 3px solid var(--border-light);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .picture-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(102,126,234,0.22); }
+        .picture-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px; height: 36px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 1.1em;
+            margin: 12px 0 8px 14px;
+        }
+        .picture-img-wrap {
+            padding: 0 12px 12px;
+        }
+        .picture-img {
+            width: 100%;
+            border-radius: 12px;
+            display: block;
+        }
+        .picture-caption {
+            padding: 10px 14px 14px;
+            font-weight: 600;
+            font-size: 0.95em;
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        /* Placeholder picture (since we can't embed the actual image) */
+        .picture-placeholder {
+            width: 100%;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+            min-height: 170px;
+        }
+        .pic-a-bg { background: linear-gradient(135deg, #a8d8f0 0%, #f5deb3 100%); }
+        .pic-b-bg { background: linear-gradient(135deg, #2c5f2e 0%, #97bc62 100%); }
+
+        /* Scene illustration */
+        .scene-details {
+            padding: 10px 14px;
+            font-size: 0.9em;
+            color: var(--text-dark);
+            line-height: 1.5;
+        }
+        .scene-details strong { color: var(--primary-color); }
+
+        /* ── VOCAB BANK ── */
+        .vocab-bank {
+            background: var(--warning-light);
+            border: 2px solid var(--warning-color);
+            border-radius: 20px;
+            padding: 18px 22px;
+            margin: 12px 0;
+            position: relative; z-index: 10;
+        }
+        .vocab-bank h3 { color: #8B6914; font-size: 1.1em; margin-bottom: 10px; }
+        .vocab-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .chip {
+            background: var(--background-white);
+            border: 2px solid var(--warning-color);
+            border-radius: 20px;
+            padding: 5px 14px;
+            font-size: 0.9em;
+            font-weight: 600;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+        .chip:hover { background: var(--warning-color); color: #fff; transform: translateY(-2px); }
+        .chip.used { background: #e0e0e0; border-color: #bbb; color: #999; text-decoration: line-through; }
+
+        /* ── SENTENCE FRAMES (scaffolding) ── */
+        .sentence-frame {
+            background: var(--background-white);
+            border-left: 5px solid var(--primary-color);
+            border-radius: 0 16px 16px 0;
+            padding: 14px 18px;
+            margin: 8px 0;
+            font-size: 1.05em;
+            position: relative; z-index: 10;
+            animation: fadeInUp 0.4s ease backwards;
+            box-shadow: 0 2px 10px rgba(102,126,234,0.08);
+        }
+        .sentence-frame:nth-child(2) { animation-delay: 0.1s; }
+        .sentence-frame:nth-child(3) { animation-delay: 0.2s; }
+        .sentence-frame:nth-child(4) { animation-delay: 0.3s; }
+        .blank {
+            display: inline-block;
+            min-width: 100px;
+            border-bottom: 3px solid var(--primary-color);
+            margin: 0 4px;
+            vertical-align: bottom;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+        .hint-word {
+            font-size: 0.8em;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* ── FILL IN BLANKS ── */
+        .fill-input {
+            display: inline-block;
+            min-width: 110px;
+            border: none;
+            border-bottom: 3px solid var(--primary-color);
+            background: transparent;
+            font-family: var(--font-family);
+            font-size: 1em;
+            font-weight: 600;
+            color: var(--text-dark);
+            padding: 2px 6px;
+            outline: none;
+            transition: border-color 0.2s ease;
+            text-align: center;
+        }
+        .fill-input:focus { border-bottom-color: #4a5ff7; }
+        .fill-input.correct { border-bottom-color: var(--success-color); color: var(--success-color); }
+        .fill-input.incorrect { border-bottom-color: var(--error-color); color: var(--error-color); }
+
+        /* ── BUTTON ── */
+        .check-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: var(--border-radius-xl);
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 700;
+            font-family: var(--font-family);
+            margin-top: 12px;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+        .check-btn:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(102,126,234,0.4); animation: none; }
+        .reveal-btn {
+            background: var(--background-white);
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            padding: 10px 22px;
+            border-radius: var(--border-radius-xl);
+            cursor: pointer;
+            font-size: 0.95em;
+            font-weight: 600;
+            font-family: var(--font-family);
+            margin-top: 8px;
+            margin-left: 10px;
+            transition: all 0.2s ease;
+        }
+        .reveal-btn:hover { background: var(--primary-color); color: white; }
+
+        /* ── FEEDBACK ── */
+        .feedback-box {
+            display: none;
+            padding: 14px 20px;
+            border-radius: 16px;
+            margin-top: 12px;
+            font-weight: 600;
+            font-size: 1.05em;
+            animation: popIn 0.3s ease;
+            position: relative; z-index: 10;
+        }
+        .feedback-box.success { display: block; background: var(--success-light); border: 2px solid var(--success-color); color: #1a7a42; }
+        .feedback-box.error { display: block; background: var(--error-light); border: 2px solid var(--error-color); color: #c0392b; }
+
+        /* ── WRITING AREA ── */
+        .writing-area {
+            position: relative; z-index: 10;
+            margin: 10px 0;
+        }
+        .writing-textarea {
+            width: 100%;
+            min-height: 120px;
+            border: 3px solid var(--border-light);
+            border-radius: 16px;
+            padding: 16px;
+            font-family: var(--font-family);
+            font-size: 1.05em;
+            color: var(--text-dark);
+            resize: vertical;
+            outline: none;
+            transition: border-color 0.3s ease;
+            background: var(--background-white);
+            line-height: 1.8;
+        }
+        .writing-textarea:focus { border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(102,126,234,0.1); }
+        .word-count {
+            text-align: right;
+            font-size: 0.85em;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* ── EXAMPLE MODEL ── */
+        .model-text {
+            font-family: 'Comic Neue', cursive;
+            font-size: 1.1em;
+            line-height: 2;
+            background: linear-gradient(135deg, #f0f4ff 0%, #fff 100%);
+            border-radius: 16px;
+            padding: 20px 24px;
+            position: relative; z-index: 10;
+            box-shadow: inset 0 2px 8px rgba(102,126,234,0.08);
+        }
+        .model-text .highlighted { color: var(--primary-color); font-weight: 700; background: #e8edff; border-radius: 4px; padding: 0 3px; }
+        .model-text .time-word { color: #e67e22; font-weight: 700; }
+        .model-text .location-word { color: #27ae60; font-weight: 700; }
+
+        /* ── WORD SORT ── */
+        .word-sort-area {
+            display: flex;
+            gap: 20px;
+            margin: 12px 0;
+            position: relative; z-index: 10;
+            flex-wrap: wrap;
+        }
+        .word-sort-pool {
+            flex: 1;
+            min-width: 200px;
+            background: var(--background-main);
+            border-radius: 16px;
+            padding: 16px;
+        }
+        .word-sort-pool h4 { margin-bottom: 10px; font-size: 1em; color: var(--text-light); }
+        .word-sort-bin {
+            flex: 1;
+            min-width: 200px;
+            background: var(--background-white);
+            border: 3px dashed var(--primary-color);
+            border-radius: 16px;
+            padding: 16px;
+            min-height: 100px;
+        }
+        .word-sort-bin h4 { margin-bottom: 10px; font-size: 1em; color: var(--primary-color); }
+        .sort-chip {
+            display: inline-block;
+            background: var(--background-white);
+            border: 2px solid var(--primary-color);
+            border-radius: 20px;
+            padding: 5px 14px;
+            font-size: 0.9em;
+            font-weight: 600;
+            color: var(--text-dark);
+            cursor: pointer;
+            margin: 4px;
+            transition: all 0.2s ease;
+        }
+        .sort-chip:hover { background: var(--primary-color); color: white; transform: scale(1.05); }
+        .sort-chip.placed-a { background: #dbeafe; border-color: #3b82f6; }
+        .sort-chip.placed-b { background: #d1fae5; border-color: #10b981; }
+
+        /* ── STEP INDICATOR ── */
+        .step-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 20px;
+            padding: 6px 16px;
+            font-size: 0.9em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            position: relative; z-index: 10;
+        }
+        .step-badge .step-num {
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            width: 22px; height: 22px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.95em;
+        }
+
+        /* ── CONGRATS ── */
+        .star-burst {
+            font-size: 3em;
+            text-align: center;
+            margin: 10px 0;
+            animation: bounce 1s ease infinite;
+        }
+        .congrats-text {
+            font-size: 1.4em;
+            font-weight: 700;
+            text-align: center;
+            color: var(--primary-color);
+            margin: 10px 0;
+        }
+
+        /* Two-col layout */
+        .two-col {
+            display: flex;
+            gap: 20px;
+            position: relative; z-index: 10;
+        }
+        .two-col > * { flex: 1; }
+
+        /* inline z-index fix */
+        .z10 { position: relative; z-index: 10; }
+    </style>
+</head>
+<body>
+<div class="presentation">
+
+    <!-- ══════════════════════════════════════════════════════
+         SLIDE 1 – TITLE / WARM-UP
+    ══════════════════════════════════════════════════════ -->
+    <div class="slide active" id="slide-1">
+        <div class="decorative-star star-1">✏️</div>
+        <div class="decorative-star star-2">📖</div>
+        <div class="decorative-star star-3">⭐</div>
+
+        <h1>Tell the Story! 🌟</h1>
+        <h2>Writing about pictures</h2>
+
+        <div class="info-box">
+            <p style="font-size:1.15em; font-weight:700; position:relative; z-index:10;">
+                Today we will look at <span style="color:var(--primary-color)">two pictures</span> and write<br>
+                a short story about them! 📝
+            </p>
+            <p style="color:var(--text-light); margin-top:8px; margin-bottom:0;">
+                We'll go step by step — first we <strong>look</strong>, then we <strong>talk</strong>, then we <strong>write</strong>!
+            </p>
+        </div>
+
+        <div class="two-col" style="margin-top:10px;">
+            <div class="example-box" style="text-align:center;">
+                <div style="font-size:2.5em; margin-bottom:8px;">🏠</div>
+                <h3 style="margin-bottom:6px;">Picture A</h3>
+                <p style="margin:0; color:var(--text-light); font-size:0.95em;">Inside — cosy evening at home</p>
+            </div>
+            <div class="example-box" style="text-align:center;">
+                <div style="font-size:2.5em; margin-bottom:8px;">🌙</div>
+                <h3 style="margin-bottom:6px;">Picture B</h3>
+                <p style="margin:0; color:var(--text-light); font-size:0.95em;">Outside — a surprising night BBQ!</p>
+            </div>
+        </div>
+
+        <div class="example-box" style="margin-top:10px;">
+            <h3>🗺️ Our writing journey today:</h3>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px;">
+                <span style="background:#eef0ff; padding:6px 14px; border-radius:20px; font-size:0.9em; font-weight:600;">1️⃣ Look at the pictures</span>
+                <span style="background:#eef0ff; padding:6px 14px; border-radius:20px; font-size:0.9em; font-weight:600;">2️⃣ Learn key words</span>
+                <span style="background:#eef0ff; padding:6px 14px; border-radius:20px; font-size:0.9em; font-weight:600;">3️⃣ Use sentence frames</span>
+                <span style="background:#eef0ff; padding:6px 14px; border-radius:20px; font-size:0.9em; font-weight:600;">4️⃣ Write your own story!</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+         SLIDE 2 – LOOK AT PICTURE A
+    ══════════════════════════════════════════════════════ -->
+    <div class="slide" id="slide-2">
+        <div class="decorative-star star-1">🏠</div>
+        <div class="decorative-star star-2">👁️</div>
+
+        <div class="step-badge"><span class="step-num">1</span> Step 1 — Look carefully!</div>
+        <h1>Picture A 🛋️</h1>
+
+        <div class="pictures-row">
+            <div class="picture-card" style="flex:1.2;">
+                <div class="picture-badge">a</div>
+                <div class="picture-img-wrap">
+                    <div class="picture-placeholder pic-a-bg" style="min-height:200px; flex-direction:column; gap:8px;">
+                        <img src="assets/img/a.png" alt="Picture A" style="width:100%; height:auto; border-radius:8px;" />
+                    </div>
+                </div>
+                <div class="scene-details">
+                    <strong>What you can see:</strong> a living room / kitchen area, two or three people sitting on a sofa, one person is reading a book, they look happy and relaxed, there is a window, mugs on the counter, warm colours.
+                </div>
+            </div>
+
+            <div style="flex:1; display:flex; flex-direction:column; gap:10px;">
+                <div class="info-box" style="padding:16px 20px;">
+                    <h3 style="margin-bottom:8px;">❓ Look and answer:</h3>
+                    <ul style="list-style:none; text-align:left; line-height:2.2; font-size:1em; font-weight:600;">
+                        <li>📍 <em>Where</em> are the people?</li>
+                        <li>👥 <em>How many</em> people are there?</li>
+                        <li>📖 <em>What</em> is one person doing?</li>
+                        <li>😊 <em>How</em> do they look? (happy / tired …)</li>
+                        <li>🕐 <em>When</em> do you think it is?</li>
+                    </ul>
+                </div>
+                <div class="vocab-bank">
+                    <h3>💡 Useful words:</h3>
+                    <div class="vocab-chips">
+                        <span class="chip">sitting</span>
+                        <span class="chip">reading</span>
+                        <span class="chip">relaxing</span>
+                        <span class="chip">living room</span>
+                        <span class="chip">sofa</span>
+                        <span class="chip">window</span>
+                        <span class="chip">happy</span>
+                        <span class="chip">cosy</span>
+                        <span class="chip">together</span>
+                        <span class="chip">evening</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+         SLIDE 3 – LOOK AT PICTURE B
+    ══════════════════════════════════════════════════════ -->
+    <div class="slide" id="slide-3">
+        <div class="decorative-star star-1">🌙</div>
+        <div class="decorative-star star-2">🍖</div>
+
+        <div class="step-badge"><span class="step-num">1</span> Step 1 — Look carefully!</div>
+        <h1>Picture B 🌙🔥</h1>
+
+        <div class="pictures-row">
+            <div class="picture-card" style="flex:1.2;">
+                <div class="picture-badge">b</div>
+                <div class="picture-img-wrap">
+                    <div class="picture-placeholder pic-a-bg" style="min-height:200px; flex-direction:column; gap:8px;">
+                        <img src="assets/img/b.png" alt="Picture A" style="width:100%; height:auto; border-radius:8px;" />
+                    </div>
+                </div>
+                <div class="scene-details">
+                    <strong>What you can see:</strong> outside at night, full moon, a garden/yard, a BBQ grill, three people, one is surprised with arms up, one is laughing, a dog jumping on a person, a table with plates, green grass, trees.
+                </div>
+            </div>
+
+            <div style="flex:1; display:flex; flex-direction:column; gap:10px;">
+                <div class="info-box" style="padding:16px 20px;">
+                    <h3 style="margin-bottom:8px;">❓ Look and answer:</h3>
+                    <ul style="list-style:none; text-align:left; line-height:2.2; font-size:1em; font-weight:600;">
+                        <li>📍 <em>Where</em> are the people now?</li>
+                        <li>🐕 <em>What</em> is the dog doing?</li>
+                        <li>😲 <em>How</em> does the man feel?</li>
+                        <li>🌙 <em>What time</em> of day is it?</li>
+                        <li>🔥 <em>What</em> food can you see?</li>
+                    </ul>
+                </div>
+                <div class="vocab-bank">
+                    <h3>💡 Useful words:</h3>
+                    <div class="vocab-chips">
+                        <span class="chip">outside</span>
+                        <span class="chip">garden</span>
+                        <span class="chip">night</span>
+                        <span class="chip">BBQ</span>
+                        <span class="chip">surprised</span>
+                        <span class="chip">jumping</span>
+                        <span class="chip">laughing</span>
+                        <span class="chip">excited</span>
+                        <span class="chip">dog</span>
+                        <span class="chip">moon</span>
+                        <span class="chip">suddenly</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+         SLIDE 4 – WORD SORT (vocabulary warm-up)
+    ══════════════════════════════════════════════════════ -->
+    <div class="slide" id="slide-4">
+        <div class="decorative-star star-1">🗂️</div>
+        <div class="decorative-star star-2">✨</div>
+
+        <div class="step-badge"><span class="step-num">2</span> Step 2 — Vocabulary practice</div>
+        <h1>Sort the Words! 🃏</h1>
+        <h2>Which words belong to Picture A? Which to Picture B?</h2>
+
+        <div class="word-sort-area">
+            <div class="word-sort-pool">
+                <h4>🔀 Word bank (click to sort!)</h4>
+                <div id="pool-words">
+                    <span class="sort-chip" onclick="sortWord(this,'a')">cosy sofa</span>
+                    <span class="sort-chip" onclick="sortWord(this,'b')">full moon</span>
+                    <span class="sort-chip" onclick="sortWord(this,'a')">reading a book</span>
+                    <span class="sort-chip" onclick="sortWord(this,'b')">jumping dog</span>
+                    <span class="sort-chip" onclick="sortWord(this,'a')">warm living room</span>
+                    <span class="sort-chip" onclick="sortWord(this,'b')">BBQ grill</span>
+                    <span class="sort-chip" onclick="sortWord(this,'a')">relaxing</span>
+                    <span class="sort-chip" onclick="sortWord(this,'b')">surprised man</span>
+                    <span class="sort-chip" onclick="sortWord(this,'b')">night sky</span>
+                    <span class="sort-chip" onclick="sortWord(this,'a')">hot drinks</span>
+                </div>
+            </div>
+
+            <div>
+                <div class="word-sort-bin" style="margin-bottom:12px;">
+                    <h4>🏠 Picture A — Inside</h4>
+                    <div id="bin-a" style="min-height:60px;"></div>
+                </div>
+                <div class="word-sort-bin" style="border-color:#10b981;">
+                    <h4>🌙 Picture B — Outside</h4>
+                    <div id="bin-b" style="min-height:60px;"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="sort-feedback" class="feedback-box"></div>
+        <div class="z10" style="margin-top:10px;">
+            <button class="check-btn" onclick="checkSort()">✅ Check my answers</button>
+            <button class="reveal-btn" onclick="revealSort()">💡 Show answers</button>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+         SLIDE 5 – SENTENCE FRAMES (Picture A)
+    ══════════════════════════════════════════════════════ -->
+    <div class="slide" id="slide-5">
+        <div class="decorative-star star-1">🏠</div>
+        <div class="decorative-star star-2">✏️</div>
+
+        <div class="step-badge"><span class="step-num">3</span> Step 3 — Use the frames</div>
+        <h1>Describe Picture A 🛋️</h1>
+        <h2>Fill in the gaps using the word bank!</h2>
+
+        <div class="vocab-bank" style="margin-bottom:10px;">
+            <h3>💡 Word bank:</h3>
+            <div class="vocab-chips">
+                <span class="chip">sitting</span><span class="chip">reading</span><span class="chip">living room</span>
+                <span class="chip">happy</span><span class="chip">cosy</span><span class="chip">evening</span>
+                <span class="chip">sofa</span><span class="chip">together</span>
+            </div>
+        </div>
+
+        <div class="z10">
+            <div class="sentence-frame">
+                1. In the picture, I can see a
+                <input class="fill-input" id="a1" placeholder="place" data-answer="living room"> .
+            </div>
+            <div class="sentence-frame">
+                2. Two people are
+                <input class="fill-input" id="a2" placeholder="doing?" data-answer="sitting"> on the
+                <input class="fill-input" id="a3" placeholder="furniture" data-answer="sofa"> .
+            </div>
+            <div class="sentence-frame">
+                3. One person is
+                <input class="fill-input" id="a4" placeholder="action" data-answer="reading"> a book.
+            </div>
+            <div class="sentence-frame">
+                4. They look
+                <input class="fill-input" id="a5" placeholder="feeling" data-answer="happy"> and
+                <input class="fill-input" id="a6" placeholder="adjective" data-answer="cosy"> .
+            </div>
+            <div class="sentence-frame">
+                5. It looks like a quiet
+                <input class="fill-input" id="a7" placeholder="time of day" data-answer="evening">
+                spent
+                <input class="fill-input" id="a8" placeholder="adverb" data-answer="together"> .
+            </div>
+        </div>
+
+        <div id="frames-a-feedback" class="feedback-box"></div>
+        <div class="z10" style="margin-top:10px;">
+            <button class="check-btn" onclick="checkFrames('a')">✅ Check!</button>
+            <button class="reveal-btn" onclick="revealFrames('a')">💡 Show answers</button>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+         SLIDE 6 – SENTENCE FRAMES (Picture B)
+    ══════════════════════════════════════════════════════ -->
+    <div class="slide" id="slide-6">
+        <div class="decorative-star star-1">🌙</div>
+        <div class="decorative-star star-2">✏️</div>
+
+        <div class="step-badge"><span class="step-num">3</span> Step 3 — Use the frames</div>
+        <h1>Describe Picture B 🌙</h1>
+        <h2>Fill in the gaps using the word bank!</h2>
+
+        <div class="vocab-bank" style="margin-bottom:10px;">
+            <h3>💡 Word bank:</h3>
+            <div class="vocab-chips">
+                <span class="chip">outside</span><span class="chip">garden</span><span class="chip">night</span>
+                <span class="chip">surprised</span><span class="chip">jumping</span><span class="chip">laughing</span>
+                <span class="chip">BBQ</span><span class="chip">suddenly</span><span class="chip">moon</span>
+            </div>
+        </div>
+
+        <div class="z10">
+            <div class="sentence-frame">
+                1.
+                <input class="fill-input" id="b1" placeholder="time" data-answer="suddenly"> , the door opens and they go
+                <input class="fill-input" id="b2" placeholder="where" data-answer="outside"> .
+            </div>
+            <div class="sentence-frame">
+                2. There is a big
+                <input class="fill-input" id="b3" placeholder="object" data-answer="BBQ"> in the
+                <input class="fill-input" id="b4" placeholder="place" data-answer="garden"> .
+            </div>
+            <div class="sentence-frame">
+                3. It is
+                <input class="fill-input" id="b5" placeholder="time of day" data-answer="night"> — you can see the
+                <input class="fill-input" id="b6" placeholder="sky object" data-answer="moon"> .
+            </div>
+            <div class="sentence-frame">
+                4. A dog is
+                <input class="fill-input" id="b7" placeholder="-ing verb" data-answer="jumping"> on the man.
+            </div>
+            <div class="sentence-frame">
+                5. The man looks
+                <input class="fill-input" id="b8" placeholder="feeling" data-answer="surprised"> but the woman is
+                <input class="fill-input" id="b9" placeholder="-ing verb" data-answer="laughing"> .
+            </div>
+        </div>
+
+        <div id="frames-b-feedback" class="feedback-box"></div>
+        <div class="z10" style="margin-top:10px;">
+            <button class="check-btn" onclick="checkFrames('b')">✅ Check!</button>
+            <button class="reveal-btn" onclick="revealFrames('b')">💡 Show answers</button>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+         SLIDE 7 – MODEL TEXT (read the example story)
+    ══════════════════════════════════════════════════════ -->
+    <div class="slide" id="slide-7">
+        <div class="decorative-star star-1">📖</div>
+        <div class="decorative-star star-2">⭐</div>
+
+        <div class="step-badge"><span class="step-num">4</span> Step 4 — Read a model story</div>
+        <h1>Example Story 📖</h1>
+        <h2>Read it carefully — then you'll write your own!</h2>
+
+        <div class="model-text z10">
+            <p>
+                <span class="time-word">One evening</span>, a family is relaxing <span class="location-word">in the living room</span>.
+                Two people are <span class="highlighted">sitting on the sofa</span> together.
+                One person is <span class="highlighted">reading a book</span> and they all look very happy and cosy.
+                It is a quiet and peaceful moment.
+            </p>
+            <br>
+            <p>
+                <span class="time-word">Suddenly</span>, the man opens the back door and they go <span class="location-word">outside into the garden</span>.
+                It is <span class="time-word">night-time</span> — the big full moon is shining in the sky.
+                There is a <span class="highlighted">BBQ grill</span> on the grass and a table with plates.
+                The family's dog <span class="highlighted">jumps</span> on the man and he looks very <span class="highlighted">surprised</span>!
+                The woman next to him is <span class="highlighted">laughing</span>.
+                What a funny and exciting evening!
+            </p>
+        </div>
+
+        <div class="example-box" style="margin-top:12px;">
+            <h3>🔍 Notice these words:</h3>
+            <div style="display:flex; gap:15px; flex-wrap:wrap; margin-top:8px;">
+                <span style="background:#fff3cd; padding:6px 14px; border-radius:20px; font-size:0.9em; font-weight:600; color:#8B6914;">🕐 Time words: <em>One evening, Suddenly, night-time</em></span>
+                <span style="background:#d5f4e6; padding:6px 14px; border-radius:20px; font-size:0.9em; font-weight:600; color:#1a7a42;">📍 Place words: <em>in the living room, outside, in the garden</em></span>
+                <span style="background:#e8edff; padding:6px 14px; border-radius:20px; font-size:0.9em; font-weight:600; color:#3b4ec8;">💫 Feeling words: <em>happy, surprised, laughing</em></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+         SLIDE 8 – WRITE YOUR OWN STORY (guided)
+    ══════════════════════════════════════════════════════ -->
+    <div class="slide" id="slide-8">
+        <div class="decorative-star star-1">✍️</div>
+        <div class="decorative-star star-2">🌟</div>
+
+        <div class="step-badge"><span class="step-num">5</span> Step 5 — Your turn!</div>
+        <h1>Write YOUR Story! ✍️</h1>
+        <h2>Use the helper checklist below</h2>
+
+        <div class="two-col">
+            <div>
+                <div class="info-box" style="padding:16px 20px; margin-bottom:10px;">
+                    <h3 style="margin-bottom:8px; font-size:1em;">📋 Writing checklist:</h3>
+                    <ul style="list-style:none; text-align:left; line-height:2; font-size:0.95em;">
+                        <li><label><input type="checkbox" id="chk1" onchange="updateCheck()"> ☐ Where are the people? (Picture A)</label></li>
+                        <li><label><input type="checkbox" id="chk2" onchange="updateCheck()"> ☐ What are they doing?</label></li>
+                        <li><label><input type="checkbox" id="chk3" onchange="updateCheck()"> ☐ How do they feel?</label></li>
+                        <li><label><input type="checkbox" id="chk4" onchange="updateCheck()"> ☐ What happens next? (Picture B)</label></li>
+                        <li><label><input type="checkbox" id="chk5" onchange="updateCheck()"> ☐ What is the dog doing?</label></li>
+                        <li><label><input type="checkbox" id="chk6" onchange="updateCheck()"> ☐ How does the story end?</label></li>
+                    </ul>
+                    <div id="check-score" style="margin-top:8px; font-weight:700; color:var(--primary-color); font-size:0.95em;"></div>
+                </div>
+
+                <div class="vocab-bank">
+                    <h3>💡 Useful phrases:</h3>
+                    <div class="vocab-chips">
+                        <span class="chip">In the picture...</span>
+                        <span class="chip">I can see...</span>
+                        <span class="chip">They are...</span>
+                        <span class="chip">Suddenly...</span>
+                        <span class="chip">Then...</span>
+                        <span class="chip">At the end...</span>
+                        <span class="chip">It looks like...</span>
+                        <span class="chip">One evening...</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="writing-area">
+                <textarea class="writing-textarea" id="student-story" placeholder="Start writing your story here... 🖊️
+                
+For example: One evening, a family is sitting in the living room..." oninput="countWords()"></textarea>
+                <div class="word-count" id="wc">0 words</div>
+                <button class="check-btn" onclick="submitStory()" style="width:100%; margin-top:8px;">
+                    🌟 I'm done — check my work!
+                </button>
+                <div id="story-feedback" class="feedback-box"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+         SLIDE 9 – FINISH / CELEBRATION
+    ══════════════════════════════════════════════════════ -->
+    <div class="slide" id="slide-9">
+        <div class="decorative-star star-1">🎉</div>
+        <div class="decorative-star star-2">🏆</div>
+        <div class="decorative-star star-3">⭐</div>
+
+        <h1>Amazing work! 🎊</h1>
+
+        <div class="star-burst">🌟🏆🌟</div>
+
+        <div class="info-box" style="margin:15px 0;">
+            <p class="congrats-text">You wrote a story using TWO pictures!</p>
+            <p style="color:var(--text-light);">That's a fantastic achievement! ✨</p>
+        </div>
+
+        <div class="two-col" style="margin-top:10px;">
+            <div class="example-box" style="text-align:center;">
+                <div style="font-size:2em; margin-bottom:6px;">📝</div>
+                <h3 style="font-size:1.1em;">Skills practiced:</h3>
+                <ul style="list-style:none; line-height:2; text-align:left; font-size:0.95em;">
+                    <li>✅ Describing places</li>
+                    <li>✅ Describing actions</li>
+                    <li>✅ Describing feelings</li>
+                    <li>✅ Using time words</li>
+                    <li>✅ Telling a story</li>
+                </ul>
+            </div>
+            <div class="example-box" style="text-align:center;">
+                <div style="font-size:2em; margin-bottom:6px;">💪</div>
+                <h3 style="font-size:1.1em;">Grammar used:</h3>
+                <ul style="list-style:none; line-height:2; text-align:left; font-size:0.95em;">
+                    <li>✅ Present continuous (is + -ing)</li>
+                    <li>✅ Adjectives (happy, cosy…)</li>
+                    <li>✅ Prepositions of place</li>
+                    <li>✅ Connectors (suddenly, then…)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="info-box" style="margin-top:10px;">
+            <p style="font-size:1.2em; font-weight:700; color:var(--primary-color);">
+                🔥 Challenge: Can you write 5 MORE sentences<br>about what happens after the dog jumps?
+            </p>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+         PROGRESS BAR
+    ══════════════════════════════════════════════════════ -->
+    <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progress-fill" style="width:11.1%;"></div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+         NAVIGATION
+    ══════════════════════════════════════════════════════ -->
+    <nav class="navigation">
+        <button class="nav-btn" id="prev-btn" onclick="navigate(-1)" disabled>← Back</button>
+        <div class="slide-counter" id="slide-counter">1 / 9</div>
+        <button class="nav-btn" id="next-btn" onclick="navigate(1)">Next →</button>
+    </nav>
+</div>
+
+<script>
+    /* ── NAVIGATION ── */
+    const TOTAL = 9;
+    let current = 1;
+
+    function navigate(dir) {
+        document.getElementById('slide-' + current).classList.remove('active');
+        current = Math.max(1, Math.min(TOTAL, current + dir));
+        document.getElementById('slide-' + current).classList.add('active');
+        document.getElementById('slide-counter').textContent = current + ' / ' + TOTAL;
+        document.getElementById('prev-btn').disabled = current === 1;
+        document.getElementById('next-btn').disabled = current === TOTAL;
+        document.getElementById('progress-fill').style.width = (current / TOTAL * 100) + '%';
+    }
+
+    /* ── WORD SORT ── */
+    const sortAnswers = { 'a': ['cosy sofa','reading a book','warm living room','relaxing','hot drinks'],
+                          'b': ['full moon','jumping dog','BBQ grill','surprised man','night sky'] };
+
+    function sortWord(el, bin) {
+        const text = el.textContent.trim();
+        el.classList.add('placed-' + bin);
+        const binEl = document.getElementById('bin-' + bin);
+        const clone = el.cloneNode(true);
+        clone.onclick = function() {
+            this.remove();
+            el.className = 'sort-chip';
+            el.onclick = function() { sortWord(this, bin); };
+        };
+        binEl.appendChild(clone);
+        el.style.display = 'none';
+    }
+
+    function checkSort() {
+        const binA = [...document.querySelectorAll('#bin-a .sort-chip')].map(c => c.textContent.trim());
+        const binB = [...document.querySelectorAll('#bin-b .sort-chip')].map(c => c.textContent.trim());
+        const correctA = binA.every(w => sortAnswers.a.includes(w)) && sortAnswers.a.every(w => binA.includes(w));
+        const correctB = binB.every(w => sortAnswers.b.includes(w)) && sortAnswers.b.every(w => binB.includes(w));
+        const fb = document.getElementById('sort-feedback');
+        if (correctA && correctB) {
+            fb.textContent = '🎉 Perfect! You sorted all words correctly!';
+            fb.className = 'feedback-box success';
+        } else {
+            fb.textContent = '🤔 Not quite! Check again — some words might be in the wrong group.';
+            fb.className = 'feedback-box error';
+        }
+    }
+
+    function revealSort() {
+        // Clear bins
+        document.getElementById('bin-a').innerHTML = '';
+        document.getElementById('bin-b').innerHTML = '';
+        // Hide pool
+        document.querySelectorAll('#pool-words .sort-chip').forEach(c => c.style.display = 'none');
+        // Add correct chips
+        sortAnswers.a.forEach(w => {
+            const s = document.createElement('span');
+            s.className = 'sort-chip placed-a'; s.textContent = w;
+            document.getElementById('bin-a').appendChild(s);
+        });
+        sortAnswers.b.forEach(w => {
+            const s = document.createElement('span');
+            s.className = 'sort-chip placed-b'; s.textContent = w;
+            document.getElementById('bin-b').appendChild(s);
+        });
+        const fb = document.getElementById('sort-feedback');
+        fb.textContent = '💡 Here are the correct answers!';
+        fb.className = 'feedback-box success';
+    }
+
+    /* ── FILL IN BLANKS ── */
+    function checkFrames(pic) {
+        const prefix = pic;
+        const inputs = document.querySelectorAll('[id^="' + prefix + '"]');
+        let correct = 0, total = 0;
+        inputs.forEach(inp => {
+            total++;
+            const val = inp.value.trim().toLowerCase();
+            const ans = inp.dataset.answer.toLowerCase();
+            if (val === ans) { inp.className = 'fill-input correct'; correct++; }
+            else { inp.className = 'fill-input incorrect'; }
+        });
+        const fb = document.getElementById('frames-' + pic + '-feedback');
+        if (correct === total) {
+            fb.textContent = '🎉 Excellent! All ' + total + ' answers correct!';
+            fb.className = 'feedback-box success';
+        } else {
+            fb.textContent = '🤔 ' + correct + '/' + total + ' correct. Check the red ones and try again!';
+            fb.className = 'feedback-box error';
+        }
+    }
+
+    function revealFrames(pic) {
+        const inputs = document.querySelectorAll('[id^="' + pic + '"]');
+        inputs.forEach(inp => {
+            inp.value = inp.dataset.answer;
+            inp.className = 'fill-input correct';
+        });
+        const fb = document.getElementById('frames-' + pic + '-feedback');
+        fb.textContent = '💡 Here are the answers — read them carefully!';
+        fb.className = 'feedback-box success';
+    }
+
+    /* ── WORD COUNT ── */
+    function countWords() {
+        const text = document.getElementById('student-story').value.trim();
+        const words = text === '' ? 0 : text.split(/\s+/).length;
+        document.getElementById('wc').textContent = words + ' words';
+    }
+
+    /* ── CHECKLIST ── */
+    function updateCheck() {
+        const total = 6;
+        let checked = 0;
+        for (let i = 1; i <= total; i++) if (document.getElementById('chk'+i).checked) checked++;
+        const el = document.getElementById('check-score');
+        if (checked === 0) { el.textContent = ''; return; }
+        const msgs = ['Keep going! 💪','Nice start! ✨','Halfway there! 🌟','Almost! 🔥','Great job! 👏','Perfect checklist! 🎉'];
+        el.textContent = checked + '/6 — ' + msgs[checked - 1];
+    }
+
+    /* ── STORY SUBMIT ── */
+    function submitStory() {
+        const text = document.getElementById('student-story').value.trim();
+        const words = text === '' ? 0 : text.split(/\s+/).length;
+        const fb = document.getElementById('story-feedback');
+        if (words < 20) {
+            fb.textContent = '✏️ Your story is very short! Try to write at least 40–60 words. You can do it!';
+            fb.className = 'feedback-box error';
+        } else if (words < 40) {
+            fb.textContent = '👍 Good start! Try to add a few more sentences — maybe describe the dog or the end of the evening!';
+            fb.className = 'feedback-box error';
+        } else {
+            fb.textContent = '🌟 Wonderful story! ' + words + ' words — that\'s amazing! Click "Next" to see what you practised today!';
+            fb.className = 'feedback-box success';
+        }
+    }
+</script>
+</body>
+</html>
