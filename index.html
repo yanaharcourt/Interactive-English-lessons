@@ -12,6 +12,70 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&subset=cyrillic,latin&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/styles.css">
+    <style>
+        /* Power Up level filter — CSS-only, no JS. Scoped to index.html, doesn't touch assets/styles.css */
+        .level-radio {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .level-tab-bar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .level-tab {
+            display: inline-block;
+            cursor: pointer;
+            padding: 12px 28px;
+            border-radius: 30px;
+            border: 2px solid var(--border-light);
+            background: var(--background-white);
+            color: var(--text-dark);
+            font-family: var(--font-family);
+            font-weight: 700;
+            font-size: 1em;
+            transition: all var(--transition);
+            user-select: none;
+        }
+
+        .level-tab:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        #level-tab-all:checked ~ .level-tab-bar label[for="level-tab-all"],
+        #level-tab-1:checked ~ .level-tab-bar label[for="level-tab-1"],
+        #level-tab-2:checked ~ .level-tab-bar label[for="level-tab-2"],
+        #level-tab-3:checked ~ .level-tab-bar label[for="level-tab-3"] {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: #fff;
+        }
+
+        #level-tab-1:checked ~ .lessons-grid .lesson-card:not(.level-1),
+        #level-tab-2:checked ~ .lessons-grid .lesson-card:not(.level-2),
+        #level-tab-3:checked ~ .lessons-grid .lesson-card:not(.level-3) {
+            display: none;
+        }
+
+        .level-empty-msg {
+            display: none;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1.1em;
+            margin: 0 0 40px;
+        }
+
+        #level-tab-1:checked ~ .level-empty-1,
+        #level-tab-3:checked ~ .level-empty-3 {
+            display: block;
+        }
+    </style>
 </head>
 <body>
     <!-- =================================
@@ -82,12 +146,29 @@
                 <h2>Выбери презентацию для изучения</h2>
             </div>
 
+            <!-- Level filter: pure CSS, no JS -->
+            <input type="radio" name="power-up-level" id="level-tab-all" class="level-radio" checked>
+            <input type="radio" name="power-up-level" id="level-tab-1" class="level-radio">
+            <input type="radio" name="power-up-level" id="level-tab-2" class="level-radio">
+            <input type="radio" name="power-up-level" id="level-tab-3" class="level-radio">
+
+            <div class="level-tab-bar">
+                <label for="level-tab-all" class="level-tab">Все уровни</label>
+                <!-- <label for="level-tab-1" class="level-tab">Power Up 1</label> -->
+                <label for="level-tab-2" class="level-tab">Power Up 2</label>
+                <label for="level-tab-3" class="level-tab">Power Up 3</label>
+            </div>
+
+            <p class="level-empty-msg level-empty-1">Презентации Power Up 1 скоро появятся здесь.</p>
+            <p class="level-empty-msg level-empty-3">Презентации Power Up 3 скоро появятся здесь.</p>
+
             <div class="lessons-grid">
                 <!-- Adjectives -->
-                <div class="lesson-card grammar" onclick="openLesson('./presentations/001. Adjectives.html')">
+                <div class="lesson-card grammar level-2" onclick="openLesson('./presentations/001. Adjectives.html')">
                     <h3 class="lesson-title">Adjectives</h3>
                     <p class="lesson-description">Learn about descriptive, quantitative, and demonstrative adjectives with interactive exercises and real examples.</p>
                     <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 2</span>
                         <span class="topic-tag">Descriptive Adjectives</span>
                         <span class="topic-tag">Order of Adjectives</span>
                         <span class="topic-tag">Interactive Exercises</span>
@@ -96,10 +177,11 @@
                 </div>
 
                 <!-- Adverbs of Frequency -->
-                <div class="lesson-card grammar" onclick="openLesson('./presentations/002. Adverbs of Frequency.html')">
+                <div class="lesson-card grammar level-2" onclick="openLesson('./presentations/002. Adverbs of Frequency.html')">
                     <h3 class="lesson-title">Adverbs of Frequency</h3>
                     <p class="lesson-description">Discover how often things happen! Learn always, usually, sometimes, and never with fun activities.</p>
                     <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 2</span>
                         <span class="topic-tag">Frequency Scale</span>
                         <span class="topic-tag">Word Order</span>
                         <span class="topic-tag">Practice Exercises</span>
@@ -108,10 +190,11 @@
                 </div>
 
                 <!-- Pronouns -->
-                <div class="lesson-card grammar" onclick="openLesson('./presentations/003. Pronouns.html')">
+                <div class="lesson-card grammar level-2" onclick="openLesson('./presentations/003. Pronouns.html')">
                     <h3 class="lesson-title">Pronouns</h3>
                     <p class="lesson-description">Master personal, possessive, and demonstrative pronouns with comprehensive exercises and examples.</p>
                     <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 2</span>
                         <span class="topic-tag">Personal Pronouns</span>
                         <span class="topic-tag">Possessive Pronouns</span>
                         <span class="topic-tag">Demonstrative</span>
@@ -120,10 +203,11 @@
                 </div>
 
                 <!-- Common vs Proper Nouns -->
-                <div class="lesson-card grammar" onclick="openLesson('./presentations/004. Common vs Proper Noun.html')">
+                <div class="lesson-card grammar level-2" onclick="openLesson('./presentations/004. Common vs Proper Noun.html')">
                     <h3 class="lesson-title">Common vs Proper Nouns</h3>
                     <p class="lesson-description">Learn the difference between common and proper nouns with engaging examples and sorting activities.</p>
                     <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 2</span>
                         <span class="topic-tag">Common Nouns</span>
                         <span class="topic-tag">Proper Nouns</span>
                         <span class="topic-tag">Capitalization Rules</span>
@@ -132,10 +216,11 @@
                 </div>
 
                 <!-- Noun & Verb -->
-                <div class="lesson-card grammar" onclick="openLesson('./presentations/005. Noun&Verb.html')">
+                <div class="lesson-card grammar level-2" onclick="openLesson('./presentations/005. Noun&Verb.html')">
                     <h3 class="lesson-title">Nouns & Verbs</h3>
                     <p class="lesson-description">Understand the building blocks of sentences - nouns (naming words) and verbs (action words).</p>
                     <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 2</span>
                         <span class="topic-tag">Identifying Nouns</span>
                         <span class="topic-tag">Action Verbs</span>
                         <span class="topic-tag">Sentence Structure</span>
@@ -144,10 +229,11 @@
                 </div>
 
                 <!-- What Time Is It -->
-                <div class="lesson-card grammar" onclick="openLesson('./presentations/006. What Time Is It.html')">
+                <div class="lesson-card grammar level-2" onclick="openLesson('./presentations/006. What Time Is It.html')">
                     <h3 class="lesson-title">What Time Is It?</h3>
                     <p class="lesson-description">Learn to tell time in English with digital and analog clocks, plus time expressions and daily routines.</p>
                     <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 2</span>
                         <span class="topic-tag">Telling Time</span>
                         <span class="topic-tag">Time Expressions</span>
                         <span class="topic-tag">Daily Routines</span>
@@ -156,10 +242,11 @@
                 </div>
 
                 <!-- Present Simple -->
-                <div class="lesson-card grammar" onclick="openLesson('./presentations/007. present_simple.html')">
+                <div class="lesson-card grammar level-2" onclick="openLesson('./presentations/007. present_simple.html')">
                     <h3 class="lesson-title">Present Simple Tense</h3>
                     <p class="lesson-description">Master the present simple tense for habits, facts, and regular actions with comprehensive practice.</p>
                     <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 2</span>
                         <span class="topic-tag">Positive Sentences</span>
                         <span class="topic-tag">Questions & Negatives</span>
                         <span class="topic-tag">Third Person -s</span>
@@ -168,10 +255,11 @@
                 </div>
 
                 <!-- Present Continuous -->
-                <div class="lesson-card grammar" onclick="openLesson('./presentations/008. present_continuous.html')">
+                <div class="lesson-card grammar level-2" onclick="openLesson('./presentations/008. present_continuous.html')">
                     <h3 class="lesson-title">Present Continuous</h3>
                     <p class="lesson-description">Learn about actions happening right now using the present continuous tense with be + -ing.</p>
                     <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 2</span>
                         <span class="topic-tag">-ing Forms</span>
                         <span class="topic-tag">Current Actions</span>
                         <span class="topic-tag">Time Expressions</span>
@@ -180,10 +268,11 @@
                 </div>
 
                 <!-- Past Simple -->
-                <div class="lesson-card grammar" onclick="openLesson('./presentations/009. past_simple.html')">
+                <div class="lesson-card grammar level-2" onclick="openLesson('./presentations/009. past_simple.html')">
                     <h3 class="lesson-title">Past Simple Tense</h3>
                     <p class="lesson-description">Learn about actions that happened in the past with regular and irregular verbs, questions, and negatives.</p>
                     <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 2</span>
                         <span class="topic-tag">Regular Verbs (-ed)</span>
                         <span class="topic-tag">Irregular Verbs</span>
                         <span class="topic-tag">Past Questions</span>
@@ -192,10 +281,11 @@
                 </div>
 
                 <!-- 100+ Irregular Verbs -->
-                <div class="lesson-card grammar" onclick="openLesson('./presentations/010. 100+ irregular verbs.html')">
+                <div class="lesson-card grammar level-2" onclick="openLesson('./presentations/010. 100+ irregular verbs.html')">
                     <h3 class="lesson-title">100+ Irregular Verbs</h3>
                     <p class="lesson-description">Complete guide to irregular verbs with past forms, past participles, and interactive practice exercises.</p>
                     <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 2</span>
                         <span class="topic-tag">Past Forms</span>
                         <span class="topic-tag">Past Participles</span>
                         <span class="topic-tag">Memory Techniques</span>
@@ -204,10 +294,11 @@
                 </div>
 
                 <!-- Comparative Adjectives -->
-                <div class="lesson-card grammar" onclick="openLesson('./presentations/011. comparative_adjectives.html')">
+                <div class="lesson-card grammar level-2" onclick="openLesson('./presentations/011. comparative_adjectives.html')">
                     <h3 class="lesson-title">Comparative Adjectives</h3>
                     <p class="lesson-description">Learn how to compare things using comparative and superlative forms of adjectives with clear rules and examples.</p>
                     <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 2</span>
                         <span class="topic-tag">Comparative Forms</span>
                         <span class="topic-tag">Superlative Forms</span>
                         <span class="topic-tag">Comparison Rules</span>
@@ -216,10 +307,11 @@
                 </div>
 
                 <!-- Possessive Apostrophes -->
-                <div class="lesson-card grammar" onclick="openLesson('./presentations/012. Possessive_apostrophes.html')">
+                <div class="lesson-card grammar level-2" onclick="openLesson('./presentations/012. Possessive_apostrophes.html')">
                     <h3 class="lesson-title">Possessive Apostrophes</h3>
                     <p class="lesson-description">Master the use of apostrophes to show ownership and belonging with clear rules for singular, plural, and special cases.</p>
                     <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 2</span>
                         <span class="topic-tag">Singular Possessives</span>
                         <span class="topic-tag">Plural Possessives</span>
                         <span class="topic-tag">Joint Ownership</span>
@@ -228,10 +320,11 @@
                 </div>
 
                 <!-- Prepositions of Place -->
-                <div class="lesson-card grammar" onclick="openLesson('./presentations/013. Prepositions_of_place.html')">
+                <div class="lesson-card grammar level-2" onclick="openLesson('./presentations/013. Prepositions_of_place.html')">
                     <h3 class="lesson-title">Prepositions of Place</h3>
                     <p class="lesson-description">Learn how to describe where objects are located using essential prepositions like in, on, at, under, behind, between, and many more.</p>
                     <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 2</span>
                         <span class="topic-tag">Basic: in, on, at</span>
                         <span class="topic-tag">Position: behind, next to</span>
                         <span class="topic-tag">Vertical: above, below</span>
@@ -240,10 +333,11 @@
                 </div>
 
                 <!-- Was & Were -->
-                <div class="lesson-card grammar" onclick="openLesson('./presentations/014. was_were.html')">
+                <div class="lesson-card grammar level-2" onclick="openLesson('./presentations/014. was_were.html')">
                     <h3 class="lesson-title">Was & Were - Past Simple BE</h3>
                     <p class="lesson-description">Learn how to talk about the past using the verb "to be" with was/were in affirmative, negative, and question forms.</p>
                     <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 2</span>
                         <span class="topic-tag">Was/Were</span>
                         <span class="topic-tag">Wasn't/Weren't</span>
                         <span class="topic-tag">Past Questions</span>
@@ -252,10 +346,11 @@
                 </div>
 
                 <!-- There was/were -->
-                <div class="lesson-card grammar" onclick="openLesson('./presentations/015. there_was_were.html')">
+                <div class="lesson-card grammar level-2" onclick="openLesson('./presentations/015. there_was_were.html')">
                     <h3 class="lesson-title">There was / There were</h3>
                     <p class="lesson-description">Learn how to talk about things that existed or didn't exist in the past using "there was/were" in affirmative, negative, and question forms.</p>
                     <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 2</span>
                         <span class="topic-tag">There was/were</span>
                         <span class="topic-tag">Wasn't/Weren't</span>
                         <span class="topic-tag">Past Questions</span>
@@ -264,10 +359,11 @@
                 </div>
 
                 <!-- Have to / Has to -->
-                <div class="lesson-card grammar" onclick="openLesson('./presentations/016. Have_to_Has_to.html')">
+                <div class="lesson-card grammar level-2" onclick="openLesson('./presentations/016. Have_to_Has_to.html')">
                     <h3 class="lesson-title">Have to / Has to</h3>
                     <p class="lesson-description">Learn how to express obligation and necessity in English using "have to" and "has to" in affirmative, negative, and question forms.</p>
                     <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 2</span>
                         <span class="topic-tag">Have to / Has to</span>
                         <span class="topic-tag">Don't / Doesn't have to</span>
                         <span class="topic-tag">Questions</span>
@@ -276,10 +372,11 @@
                 </div>
                 
                 <!-- As ... As -->
-                <div class="lesson-card grammar" onclick="openLesson('./presentations/017. as_as.html')">
+                <div class="lesson-card grammar level-2" onclick="openLesson('./presentations/017. as_as.html')">
                     <h3 class="lesson-title">As ... As</h3>
                     <p class="lesson-description">Learn how to make comparisons in English using "as ... as" to express equality or similarity between people, objects, or actions.</p>
                     <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 2</span>
                         <span class="topic-tag">Positive/Negative Comparisons</span>
                         <span class="topic-tag">With Adjectives & Adverbs</span>
                     </div>
