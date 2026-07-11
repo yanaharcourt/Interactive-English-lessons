@@ -51,7 +51,8 @@
         #level-tab-all:checked ~ .level-tab-bar label[for="level-tab-all"],
         #level-tab-1:checked ~ .level-tab-bar label[for="level-tab-1"],
         #level-tab-2:checked ~ .level-tab-bar label[for="level-tab-2"],
-        #level-tab-3:checked ~ .level-tab-bar label[for="level-tab-3"] {
+        #level-tab-3:checked ~ .level-tab-bar label[for="level-tab-3"],
+        #level-tab-4:checked ~ .level-tab-bar label[for="level-tab-4"] {
             background: var(--primary-color);
             border-color: var(--primary-color);
             color: #fff;
@@ -59,7 +60,8 @@
 
         #level-tab-1:checked ~ .lessons-grid .lesson-card:not(.level-1),
         #level-tab-2:checked ~ .lessons-grid .lesson-card:not(.level-2),
-        #level-tab-3:checked ~ .lessons-grid .lesson-card:not(.level-3) {
+        #level-tab-3:checked ~ .lessons-grid .lesson-card:not(.level-3),
+        #level-tab-4:checked ~ .lessons-grid .lesson-card:not(.level-4) {
             display: none;
         }
 
@@ -71,8 +73,7 @@
             margin: 0 0 40px;
         }
 
-        #level-tab-1:checked ~ .level-empty-1,
-        #level-tab-3:checked ~ .level-empty-3 {
+        #level-tab-1:checked ~ .level-empty-1 {
             display: block;
         }
     </style>
@@ -151,16 +152,17 @@
             <input type="radio" name="power-up-level" id="level-tab-1" class="level-radio">
             <input type="radio" name="power-up-level" id="level-tab-2" class="level-radio">
             <input type="radio" name="power-up-level" id="level-tab-3" class="level-radio">
+            <input type="radio" name="power-up-level" id="level-tab-4" class="level-radio">
 
             <div class="level-tab-bar">
                 <label for="level-tab-all" class="level-tab">Все уровни</label>
                 <!-- <label for="level-tab-1" class="level-tab">Power Up 1</label> -->
                 <label for="level-tab-2" class="level-tab">Power Up 2</label>
                 <label for="level-tab-3" class="level-tab">Power Up 3</label>
+                <label for="level-tab-4" class="level-tab">Power Up 4</label>
             </div>
 
             <p class="level-empty-msg level-empty-1">Презентации Power Up 1 скоро появятся здесь.</p>
-            <p class="level-empty-msg level-empty-3">Презентации Power Up 3 скоро появятся здесь.</p>
 
             <div class="lessons-grid">
                 <!-- Adjectives -->
@@ -371,14 +373,437 @@
                     <button class="lesson-button">Start Learning</button>
                 </div>
                 
+
+                <!-- ============================================================== Power Up 3 ============================================================== -->
+                <!-- Question Words Review -->
+                <div class="lesson-card grammar level-3" onclick="openLesson('./presentations/Power-up-3/17. question_words_review.html')">
+                    <h3 class="lesson-title">Question Words</h3>
+                    <p class="lesson-description">Review all seven question words — who, what, when, where, which, why and how — with correct word order and how/much/many/old combinations.</p>
+                    <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 3</span>
+                        <span class="topic-tag">Question Words</span>
+                        <span class="topic-tag">Review</span>
+                    </div>
+                    <button class="lesson-button">Start Learning</button>
+                </div>
+
+                <!-- Was / Were + Could -->
+                <div class="lesson-card grammar level-3" onclick="openLesson('./presentations/Power-up-3/16. was_were_could.html')">
+                    <h3 class="lesson-title">Was / Were + Could</h3>
+                    <p class="lesson-description">Learn how to describe past states and past abilities using was/were and could — with the right form for each subject.</p>
+                    <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 3</span>
+                        <span class="topic-tag">Past Simple</span>
+                        <span class="topic-tag">Modal Verbs</span>
+                    </div>
+                    <button class="lesson-button">Start Learning</button>
+                </div>
+
+                <!-- Defining Relative Clauses -->
+                <div class="lesson-card grammar level-3" onclick="openLesson('./presentations/Power-up-3/15. defining_relative_clauses.html')">
+                    <h3 class="lesson-title">Defining Relative Clauses</h3>
+                    <p class="lesson-description">Learn how to specify exactly who or what you mean using who, which, that, where and whose — with no commas needed.</p>
+                    <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 3</span>
+                        <span class="topic-tag">Relative Pronouns</span>
+                        <span class="topic-tag">Sentence Structure</span>
+                    </div>
+                    <button class="lesson-button">Start Learning</button>
+                </div>
+
+                <!-- Past Simple + When -->
+                <div class="lesson-card grammar level-3" onclick="openLesson('./presentations/Power-up-3/14. past_simple_when.html')">
+                    <h3 class="lesson-title">Past Simple + When</h3>
+                    <p class="lesson-description">Learn how a sudden event interrupts an action in progress — Past Continuous for the ongoing action, and when + Past Simple for what suddenly happened.</p>
+                    <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 3</span>
+                        <span class="topic-tag">Past Continuous</span>
+                        <span class="topic-tag">Past Simple</span>
+                    </div>
+                    <button class="lesson-button">Start Learning</button>
+                </div>
+
                 <!-- As ... As -->
-                <div class="lesson-card grammar level-2" onclick="openLesson('./presentations/017. as_as.html')">
+                <div class="lesson-card grammar level-3" onclick="openLesson('./presentations/017. as_as.html')">
                     <h3 class="lesson-title">As ... As</h3>
                     <p class="lesson-description">Learn how to make comparisons in English using "as ... as" to express equality or similarity between people, objects, or actions.</p>
                     <div class="lesson-topics">
-                        <span class="topic-tag level-badge">Power Up 2</span>
+                        <span class="topic-tag level-badge">Power Up 3</span>
                         <span class="topic-tag">Positive/Negative Comparisons</span>
                         <span class="topic-tag">With Adjectives & Adverbs</span>
+                    </div>
+                    <button class="lesson-button">Start Learning</button>
+                </div>
+
+                <!-- Want / Need + Infinitive -->
+                <div class="lesson-card grammar level-3" onclick="openLesson('./presentations/Power-up-3/13. want_need_infinitive.html')">
+                    <h3 class="lesson-title">Want / Need + Infinitive</h3>
+                    <p class="lesson-description">Learn how to talk about desires and necessities using want to and need to — followed by a base verb, with the right form for he/she/it.</p>
+                    <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 3</span>
+                        <span class="topic-tag">Infinitive</span>
+                        <span class="topic-tag">Verb Patterns</span>
+                    </div>
+                    <button class="lesson-button">Start Learning</button>
+                </div>
+
+                <!-- Adverbs -->
+                <div class="lesson-card grammar level-3" onclick="openLesson('./presentations/Power-up-3/12. adverbs.html')">
+                    <h3 class="lesson-title">Adverbs</h3>
+                    <p class="lesson-description">Learn how to describe how something happens — forming adverbs with -ly, changing y to i, irregular forms like good/well, and words that stay the same like fast and hard.</p>
+                    <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 3</span>
+                        <span class="topic-tag">Adverbs</span>
+                        <span class="topic-tag">Word Formation</span>
+                    </div>
+                    <button class="lesson-button">Start Learning</button>
+                </div>
+
+                <!-- Comparative Adverbs -->
+                <div class="lesson-card grammar level-3" onclick="openLesson('./presentations/Power-up-3/11. comparative_adverbs.html')">
+                    <h3 class="lesson-title">Comparative Adverbs</h3>
+                    <p class="lesson-description">Learn how to compare actions — faster, more carefully, better — using short adverbs with -er, long adverbs with more, and irregular forms.</p>
+                    <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 3</span>
+                        <span class="topic-tag">Adverbs</span>
+                        <span class="topic-tag">Comparisons</span>
+                    </div>
+                    <button class="lesson-button">Start Learning</button>
+                </div>
+
+                <!-- Be Made Of -->
+                <div class="lesson-card grammar level-3" onclick="openLesson('./presentations/Power-up-3/10. be_made_of.html')">
+                    <h3 class="lesson-title">Be Made Of</h3>
+                    <p class="lesson-description">Learn how to describe materials and origin — made of for materials you can still see, made from when they change, and made in for the country.</p>
+                    <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 3</span>
+                        <span class="topic-tag">Materials</span>
+                        <span class="topic-tag">Passive Voice</span>
+                    </div>
+                    <button class="lesson-button">Start Learning</button>
+                </div>
+
+                <!-- Shall, Could, Let's -->
+                <div class="lesson-card grammar level-3" onclick="openLesson('./presentations/Power-up-3/09. shall_could_lets.html')">
+                    <h3 class="lesson-title">Shall, Could, Let's</h3>
+                    <p class="lesson-description">Learn three ways to make suggestions in English — polite offers with shall, soft options with could, and inviting others to join with let's.</p>
+                    <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 3</span>
+                        <span class="topic-tag">Suggestions</span>
+                        <span class="topic-tag">Modal Verbs</span>
+                    </div>
+                    <button class="lesson-button">Start Learning</button>
+                </div>
+
+                <!-- Should / Shouldn't -->
+                <div class="lesson-card grammar level-3" onclick="openLesson('./presentations/Power-up-3/08. should_shouldnt.html')">
+                    <h3 class="lesson-title">Should / Shouldn't</h3>
+                    <p class="lesson-description">Learn how to give advice and recommendations using should and shouldn't — what's a good idea to do, and what's not.</p>
+                    <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 3</span>
+                        <span class="topic-tag">Modal Verbs</span>
+                        <span class="topic-tag">Advice</span>
+                    </div>
+                    <button class="lesson-button">Start Learning</button>
+                </div>
+
+                <!-- Be Good At -->
+                <div class="lesson-card grammar level-3" onclick="openLesson('./presentations/Power-up-3/07. be_good_at.html')">
+                    <h3 class="lesson-title">Be Good At</h3>
+                    <p class="lesson-description">Learn how to talk about your skills and talents using "be good at" — followed by a noun or a gerund (-ing form), never "to + verb".</p>
+                    <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 3</span>
+                        <span class="topic-tag">Gerund</span>
+                        <span class="topic-tag">Skills</span>
+                    </div>
+                    <button class="lesson-button">Start Learning</button>
+                </div>
+
+                <!-- When and If Clauses - Zero Conditionals -->
+                <div class="lesson-card grammar level-3" onclick="openLesson('./presentations/Power-up-3/01. when_if_zero_conditionals.html')">
+                    <h3 class="lesson-title">When & If Clauses</h3>
+                    <p class="lesson-description">Learn Zero Conditionals — how to talk about facts, science, and habits that are always true using "if" and "when" with the Present Simple.</p>
+                    <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 3</span>
+                        <span class="topic-tag">Zero Conditionals</span>
+                        <span class="topic-tag">If vs When</span>
+                    </div>
+                    <button class="lesson-button">Start Learning</button>
+                </div>
+
+                <!-- Look Like, Be Like -->
+                <div class="lesson-card grammar level-3" onclick="openLesson('./presentations/Power-up-3/02. look_like_be_like.html')">
+                    <h3 class="lesson-title">Look Like & Be Like</h3>
+                    <p class="lesson-description">Learn how to describe appearance and personality — "look like" for physical resemblance, and "be like" for character with "What is/does ... like?"</p>
+                    <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 3</span>
+                        <span class="topic-tag">Look Like</span>
+                        <span class="topic-tag">Be Like</span>
+                    </div>
+                    <button class="lesson-button">Start Learning</button>
+                </div>
+
+                <!-- Be Going To -->
+                <div class="lesson-card grammar level-3" onclick="openLesson('./presentations/Power-up-3/03. be_going_to.html')">
+                    <h3 class="lesson-title">Be Going To</h3>
+                    <p class="lesson-description">Learn how to talk about future plans and predictions using "be going to" — decided plans and things we can already see happening.</p>
+                    <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 3</span>
+                        <span class="topic-tag">Plans</span>
+                        <span class="topic-tag">Predictions</span>
+                    </div>
+                    <button class="lesson-button">Start Learning</button>
+                </div>
+
+                <!-- Prepositions of Movement -->
+                <div class="lesson-card grammar level-3" onclick="openLesson('./presentations/Power-up-3/04. prepositions_of_movement.html')">
+                    <h3 class="lesson-title">Prepositions of Movement</h3>
+                    <p class="lesson-description">Learn how to describe movement using across, into, out of, over, past, round and through — crossing, entering, exiting and passing by.</p>
+                    <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 3</span>
+                        <span class="topic-tag">Prepositions</span>
+                        <span class="topic-tag">Movement</span>
+                    </div>
+                    <button class="lesson-button">Start Learning</button>
+                </div>
+
+                <!-- Before, After, When Clauses -->
+                <div class="lesson-card grammar level-3" onclick="openLesson('./presentations/Power-up-3/05. before_after_when_clauses.html')">
+                    <h3 class="lesson-title">Before, After, When Clauses</h3>
+                    <p class="lesson-description">Learn how to show the order of past events using before, after and when — which action happened first, and when to use a comma.</p>
+                    <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 3</span>
+                        <span class="topic-tag">Time Clauses</span>
+                        <span class="topic-tag">Past Simple</span>
+                    </div>
+                    <button class="lesson-button">Start Learning</button>
+                </div>
+
+                <!-- -ed / -ing Adjectives -->
+                <div class="lesson-card grammar level-3" onclick="openLesson('./presentations/Power-up-3/06. ed_ing_adjectives.html')">
+                    <h3 class="lesson-title">-ed / -ing Adjectives</h3>
+                    <p class="lesson-description">Learn the difference between feeling and cause — "bored" vs "boring", "excited" vs "exciting" and other tricky adjective pairs.</p>
+                    <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 3</span>
+                        <span class="topic-tag">Adjectives</span>
+                        <span class="topic-tag">Feelings</span>
+                    </div>
+                    <button class="lesson-button">Start Learning</button>
+                </div>
+
+                <!-- ============================================================== Power Up 4 ============================================================== -->
+                <!-- Might / May -->
+                <div class="lesson-card grammar level-4" onclick="openLesson('./presentations/Power-up-4/01. might_may.html')">
+                    <h3 class="lesson-title">Might / May</h3>
+                    <p class="lesson-description">Learn how to talk about possibility using might and may — what could happen, and how to say it might not.</p>
+                    <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 4</span>
+                        <span class="topic-tag">Possibility</span>
+                        <span class="topic-tag">Modal Verbs</span>
+                    </div>
+                    <button class="lesson-button">Start Learning</button>
+                </div>
+
+                <!-- Indefinite Pronouns -->
+                <div class="lesson-card grammar level-4" onclick="openLesson('./presentations/Power-up-4/02. indefinite_pronouns.html')">
+                    <h3 class="lesson-title">Indefinite Pronouns</h3>
+                    <p class="lesson-description">Learn to talk about a place, person or thing without saying which one, using every-, some-, any- and no- with -where, -thing and -one.</p>
+                    <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 4</span>
+                        <span class="topic-tag">Every/Some/Any/No</span>
+                        <span class="topic-tag">Where/Thing/One</span>
+                    </div>
+                    <button class="lesson-button">Start Learning</button>
+                </div>
+
+                <!-- Past Tense Review -->
+                <div class="lesson-card grammar level-4" onclick="openLesson('./presentations/Power-up-4/03. past_tense_review.html')">
+                    <h3 class="lesson-title">Past Tense Review</h3>
+                    <p class="lesson-description">Review regular and irregular verbs in the Past Simple, how to build affirmative, negative and question forms, and how to use "ago".</p>
+                    <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 4</span>
+                        <span class="topic-tag">Regular & Irregular Verbs</span>
+                        <span class="topic-tag">Ago</span>
+                    </div>
+                    <button class="lesson-button">Start Learning</button>
+                </div>
+
+                <!-- Too / Enough -->
+                <div class="lesson-card grammar level-4" onclick="openLesson('./presentations/Power-up-4/04. too_enough.html')">
+                    <h3 class="lesson-title">Too / Enough</h3>
+                    <p class="lesson-description">Learn how to say something is too much of a problem with "too", and when there's just the right amount with "enough" — and the word order that swaps between them.</p>
+                    <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 4</span>
+                        <span class="topic-tag">Too</span>
+                        <span class="topic-tag">Enough</span>
+                    </div>
+                    <button class="lesson-button">Start Learning</button>
+                </div>
+
+                <!-- Present Perfect for Experience -->
+                <div class="lesson-card grammar level-4" onclick="openLesson('./presentations/Power-up-4/05. present_perfect_experience.html')">
+                    <h3 class="lesson-title">Present Perfect for Experience</h3>
+                    <p class="lesson-description">Learn how to talk about your life experience using Present Perfect — ever and never, been to vs gone to, and when to switch back to Past Simple.</p>
+                    <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 4</span>
+                        <span class="topic-tag">Ever / Never</span>
+                        <span class="topic-tag">Been to / Gone to</span>
+                    </div>
+                    <button class="lesson-button">Start Learning</button>
+                </div>
+
+                <!-- Just, Already, Yet -->
+                <div class="lesson-card grammar level-4" onclick="openLesson('./presentations/Power-up-4/06. just_already_yet.html')">
+                    <h3 class="lesson-title">P.perfect with just, already, yet</h3>
+                    <p class="lesson-description">Learn how to pinpoint the timing of a Present Perfect action — "just" for something that happened moments ago, "already" for sooner than expected, and "yet" for negatives and questions.</p>
+                    <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 4</span>
+                        <span class="topic-tag">Just / Already</span>
+                        <span class="topic-tag">Yet</span>
+                    </div>
+                    <button class="lesson-button">Start Learning</button>
+                </div>
+
+                <!-- Past Continuous -->
+                <div class="lesson-card grammar level-4" onclick="openLesson('./presentations/Power-up-4/07. past_continuous.html')">
+                    <h3 class="lesson-title">Past Continuous</h3>
+                    <p class="lesson-description">Learn how to describe what was happening at a specific moment in the past — was/were + -ing, and how while and when connect actions that overlap or interrupt each other.</p>
+                    <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 4</span>
+                        <span class="topic-tag">Was / Were + -ing</span>
+                        <span class="topic-tag">While / When</span>
+                    </div>
+                    <button class="lesson-button">Start Learning</button>
+                </div>
+
+                <!-- For and Since -->
+                <div class="lesson-card grammar level-4" onclick="openLesson('./presentations/Power-up-4/08. for_and_since.html')">
+                    <h3 class="lesson-title">For and Since</h3>
+                    <p class="lesson-description">Learn how to talk about something that started in the past and continues now with Present Perfect — "for" a period of time, and "since" the point when it started.</p>
+                    <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 4</span>
+                        <span class="topic-tag">For</span>
+                        <span class="topic-tag">Since</span>
+                    </div>
+                    <button class="lesson-button">Start Learning</button>
+                </div>
+
+                <!-- Will / Won't -->
+                <div class="lesson-card grammar level-4" onclick="openLesson('./presentations/Power-up-4/09. will_wont.html')">
+                    <h3 class="lesson-title">Will / Won't</h3>
+                    <p class="lesson-description">Learn how to talk about the future with will — predictions, decisions made on the spot, promises and offers — and how to make it negative with won't.</p>
+                    <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 4</span>
+                        <span class="topic-tag">Predictions</span>
+                        <span class="topic-tag">Promises</span>
+                    </div>
+                    <button class="lesson-button">Start Learning</button>
+                </div>
+
+                <!-- So and Because -->
+                <div class="lesson-card grammar level-4" onclick="openLesson('./presentations/Power-up-4/10. so_because.html')">
+                    <h3 class="lesson-title">Conjunctions: so and because</h3>
+                    <p class="lesson-description">Learn how to explain reasons and results — "because" introduces the reason, and "so" introduces the result, with the order swapping between them.</p>
+                    <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 4</span>
+                        <span class="topic-tag">Because</span>
+                        <span class="topic-tag">So</span>
+                    </div>
+                    <button class="lesson-button">Start Learning</button>
+                </div>
+
+                <!-- Tag Questions -->
+                <div class="lesson-card grammar level-4" onclick="openLesson('./presentations/Power-up-4/11. tag_questions.html')">
+                    <h3 class="lesson-title">Tag Questions</h3>
+                    <p class="lesson-description">Learn how to add a short question to the end of a statement — positive statements get a negative tag, negative statements get a positive tag, matching the same auxiliary and pronoun.</p>
+                    <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 4</span>
+                        <span class="topic-tag">Question Tags</span>
+                        <span class="topic-tag">Auxiliary Verbs</span>
+                    </div>
+                    <button class="lesson-button">Start Learning</button>
+                </div>
+
+                <!-- Short Questions -->
+                <div class="lesson-card grammar level-4" onclick="openLesson('./presentations/Power-up-4/12. short_questions.html')">
+                    <h3 class="lesson-title">Short Questions</h3>
+                    <p class="lesson-description">Learn how to react to what someone says with a short question instead of repeating the whole thing — matching the auxiliary and keeping the same polarity, to show interest and keep a conversation going.</p>
+                    <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 4</span>
+                        <span class="topic-tag">Showing Interest</span>
+                        <span class="topic-tag">Auxiliary Verbs</span>
+                    </div>
+                    <button class="lesson-button">Start Learning</button>
+                </div>
+
+                <!-- Past Participles -->
+                <div class="lesson-card grammar level-4" onclick="openLesson('./presentations/Power-up-4/13. past_participles.html')">
+                    <h3 class="lesson-title">Past Participles</h3>
+                    <p class="lesson-description">Learn how to form the past participle for Present Perfect — regular verbs just add -ed, while irregular verbs like "forgotten" and "taken" have their own special form to memorise.</p>
+                    <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 4</span>
+                        <span class="topic-tag">Regular Verbs</span>
+                        <span class="topic-tag">Irregular Verbs</span>
+                    </div>
+                    <button class="lesson-button">Start Learning</button>
+                </div>
+
+                <!-- Be Used For / Be Used To -->
+                <div class="lesson-card grammar level-4" onclick="openLesson('./presentations/Power-up-4/14. be_used_for_to.html')">
+                    <h3 class="lesson-title">Be Used For / Be Used To</h3>
+                    <p class="lesson-description">Learn how to describe the purpose of an object — "used for" is followed by the -ing form, and "used to" is followed by the base form, both expressing the same idea.</p>
+                    <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 4</span>
+                        <span class="topic-tag">Used For</span>
+                        <span class="topic-tag">Used To</span>
+                    </div>
+                    <button class="lesson-button">Start Learning</button>
+                </div>
+
+                <!-- Will and Going to -->
+                <div class="lesson-card grammar level-4" onclick="openLesson('./presentations/Power-up-4/15. will_and_going_to.html')">
+                    <h3 class="lesson-title">Will and Going to</h3>
+                    <p class="lesson-description">Learn to choose between two ways of talking about the future — "will" for decisions made on the spot and predictions based on opinion, and "going to" for plans decided in advance and predictions based on evidence.</p>
+                    <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 4</span>
+                        <span class="topic-tag">Will</span>
+                        <span class="topic-tag">Going To</span>
+                    </div>
+                    <button class="lesson-button">Start Learning</button>
+                </div>
+
+                <!-- Review of Past Tenses -->
+                <div class="lesson-card grammar level-4" onclick="openLesson('./presentations/Power-up-4/16. review_of_past_tenses.html')">
+                    <h3 class="lesson-title">Review of Past Tenses</h3>
+                    <p class="lesson-description">Learn how to combine the past simple and past continuous when one action interrupts another — the past continuous sets the longer, background action, and the past simple marks the shorter action, often joined with "when".</p>
+                    <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 4</span>
+                        <span class="topic-tag">Past Simple</span>
+                        <span class="topic-tag">Past Continuous</span>
+                    </div>
+                    <button class="lesson-button">Start Learning</button>
+                </div>
+
+                <!-- Smell / Taste / Look / Feel / Sound + Like -->
+                <div class="lesson-card grammar level-4" onclick="openLesson('./presentations/Power-up-4/17. sense_verbs_like.html')">
+                    <h3 class="lesson-title"> Smells/Tastes/Looks/Feels Like</h3>
+                    <p class="lesson-description">Learn how to describe what we experience with our senses — an adjective follows sense verbs to describe a quality, while "like" plus a noun shows what something is similar to.</p>
+                    <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 4</span>
+                        <span class="topic-tag">Sense Verbs</span>
+                        <span class="topic-tag">Like + Noun</span>
+                    </div>
+                    <button class="lesson-button">Start Learning</button>
+                </div>
+
+                <!-- Make Somebody + Adjective -->
+                <div class="lesson-card grammar level-4" onclick="openLesson('./presentations/Power-up-4/18. make_somebody_adjective.html')">
+                    <h3 class="lesson-title">Make Somebody + Adjective</h3>
+                    <p class="lesson-description">Learn how to say that something causes a person to feel a certain way — "make" is followed by the person and then an adjective, with no "to be" and no adverb.</p>
+                    <div class="lesson-topics">
+                        <span class="topic-tag level-badge">Power Up 4</span>
+                        <span class="topic-tag">Make</span>
+                        <span class="topic-tag">Feelings</span>
                     </div>
                     <button class="lesson-button">Start Learning</button>
                 </div>
