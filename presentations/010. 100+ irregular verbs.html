@@ -2997,14 +2997,8 @@
         function selectOption(blank, option, correct) {
             blank.textContent = option;
             blank.classList.add('filled');
-
-            if (option === correct) {
-                blank.classList.add('correct');
-                blank.classList.remove('incorrect');
-            } else {
-                blank.classList.add('incorrect');
-                blank.classList.remove('correct');
-            }
+            // the answer is only marked after "Check Story", like in the other presentations
+            blank.classList.remove('correct', 'incorrect');
 
             // Remove dropdown
             const dropdown = blank.querySelector('.story-dropdown');
