@@ -6,7 +6,7 @@
     <title>Bookshelf - English Stories</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="assets/englishplay-light.css?v=20261129">
+    <link rel="stylesheet" href="assets/englishplay-light.css?v=20261129c">
 </head>
 <body>
     <!-- =================================
@@ -63,7 +63,7 @@
     ================================= -->
     <section class="hero">
         <h1>Читай <em>истории</em> на английском</h1>
-        <p class="tagline">Короткие иллюстрированные книги для начинающих</p>
+        <p class="tagline">Короткие иллюстрированные книги на английском</p>
     </section>
 
     <!-- =================================
@@ -71,11 +71,50 @@
     ================================= -->
     <div class="main-content">
         <div class="container">
-            <div class="books-grid" id="booksGrid">
+            <div class="grammar-container">
+                <aside class="filters-container">
+                    <div class="level-filters">
+                        <h3>Level<span class="ru">Уровень</span></h3>
+                        <div class="level-buttons">
+                            <button class="level-btn active" data-level="all">All / Все</button>
+                            <button class="level-btn" data-level="beginner">Beginner</button>
+                            <button class="level-btn" data-level="elementary">Elementary</button>
+                        </div>
+                    </div>
+
+                    <div class="topic-filters">
+                        <h3>Topics<span class="ru">Темы</span></h3>
+                        <div class="topic-list">
+                            <label class="topic-item">
+                                <input type="checkbox" checked class="topic-checkbox" data-topic="stories">
+                                <span class="topic-label">Everyday Stories<span class="ru">Истории из жизни</span></span>
+                            </label>
+                            <label class="topic-item">
+                                <input type="checkbox" checked class="topic-checkbox" data-topic="tales">
+                                <span class="topic-label">Fairy Tales &amp; Fantasy<span class="ru">Сказки и фантастика</span></span>
+                            </label>
+                            <label class="topic-item">
+                                <input type="checkbox" checked class="topic-checkbox" data-topic="nature">
+                                <span class="topic-label">Nature &amp; Science<span class="ru">Природа и наука</span></span>
+                            </label>
+                            <label class="topic-item">
+                                <input type="checkbox" checked class="topic-checkbox" data-topic="people">
+                                <span class="topic-label">People &amp; History<span class="ru">Люди и история</span></span>
+                            </label>
+                        </div>
+                    </div>
+                </aside>
+
+                <div class="grammar-content">
+                    <div class="search-container">
+                        <input type="search" class="search-input" id="searchInput" placeholder="Search books… / Поиск книги…" aria-label="Search books">
+                    </div>
+
+                    <div class="books-grid" id="booksGrid">
                 <!-- Beginner Level Books -->
 
                 <!-- Vadim's Green Quest -->
-                <div class="book-card beginner" data-level="beginner">
+                <div class="book-card" data-level="beginner" data-topic="stories">
                     <div class="book-cover">
                         <img src="./assets/books img/Vadim's Green Quest/cover.png" alt="Vadim's Green Quest" loading="lazy">
                     </div>
@@ -95,11 +134,11 @@
                 </div>
 
                 <!-- Abigail Adams -->
-                <div class="book-card beginner" data-level="beginner">
+                <div class="book-card" data-level="elementary" data-topic="people">
                     <div class="book-cover">
                         <img src="./assets/books img/Abigail-Adams/cover.png" alt="Abigail Adams" loading="lazy">
                     </div>
-                    <span class="level-badge">Beginner</span>
+                    <span class="level-badge">Elementary</span>
                     <div class="book-content">
                         <h3 class="book-title">Abigail Adams</h3>
                         <p class="book-description">
@@ -115,7 +154,7 @@
                 </div>
 
                 <!-- DONE Anna and the Dancing Goose -->
-                <div class="book-card beginner" data-level="beginner">
+                <div class="book-card" data-level="beginner" data-topic="stories">
                     <div class="book-cover">
                         <img src="./assets/books img/Anna-Dancing-Goose/cover.png" alt="Anna and the Dancing Goose" loading="lazy">
                     </div>
@@ -135,7 +174,7 @@
                 </div>
 
                 <!-- DONE Blizzard Blackout -->
-                <div class="book-card beginner" data-level="beginner">
+                <div class="book-card" data-level="beginner" data-topic="stories">
                     <div class="book-cover">
                         <img src="./assets/books img/Blizzard-blackout/cover.png" alt="Blizzard Blackout" loading="lazy">
                     </div>
@@ -155,7 +194,7 @@
                 </div>
 
                 <!-- DONE Brainstorm Bear -->
-                <div class="book-card beginner" data-level="beginner">
+                <div class="book-card" data-level="beginner" data-topic="stories">
                     <div class="book-cover">
                         <img src="./assets/books img/Brainstorm-Bear/cover.png" alt="Brainstorm Bear" loading="lazy">
                     </div>
@@ -175,7 +214,7 @@
                 </div>
 
                 <!-- DONE Brother Messy, Brother Neat -->
-                <div class="book-card beginner" data-level="beginner">
+                <div class="book-card" data-level="beginner" data-topic="stories">
                     <div class="book-cover">
                         <img src="./assets/books img/Brother-Messy-Neat/cover.png" alt="Brother Messy, Brother Neat" loading="lazy">
                     </div>
@@ -195,7 +234,7 @@
                 </div>
 
                 <!-- DONE Butterfly Café -->
-                <div class="book-card beginner" data-level="beginner">
+                <div class="book-card" data-level="beginner" data-topic="stories">
                     <div class="book-cover">
                         <img src="./assets/books img/Butterfly-Cafe/cover.png" alt="Butterfly Café" loading="lazy">
                     </div>
@@ -215,7 +254,7 @@
                 </div>
 
                 <!-- DONE City Falcons -->
-                <div class="book-card beginner" data-level="beginner">
+                <div class="book-card" data-level="beginner" data-topic="nature">
                     <div class="book-cover">
                         <img src="./assets/books img/City-Falcons/cover.png" alt="City Falcons" loading="lazy">
                     </div>
@@ -235,7 +274,7 @@
                 </div>
 
                 <!-- DONE The Day I Needed Help -->
-                <div class="book-card beginner" data-level="beginner">
+                <div class="book-card" data-level="beginner" data-topic="stories">
                     <div class="book-cover">
                         <img src="./assets/books img/Day-I-Needed-Help/cover.png" alt="The Day I Needed Help" loading="lazy">
                     </div>
@@ -255,7 +294,7 @@
                 </div>
 
                 <!-- DONE The Drum -->
-                <div class="book-card beginner" data-level="beginner">
+                <div class="book-card" data-level="beginner" data-topic="tales">
                     <div class="book-cover">
                         <img src="./assets/books img/The-drum/Cover.png" alt="The Drum" loading="lazy">
                     </div>
@@ -275,7 +314,7 @@
                 </div>
 
                 <!-- DONE The Empty Pot -->
-                <div class="book-card beginner" data-level="beginner">
+                <div class="book-card" data-level="beginner" data-topic="tales">
                     <div class="book-cover">
                         <img src="./assets/books img/The-Empty-Pot/cover.png" alt="The Empty Pot" loading="lazy">
                     </div>
@@ -295,7 +334,7 @@
                 </div>
 
                 <!-- DONE The Five Brothers -->
-                <div class="book-card beginner" data-level="beginner">
+                <div class="book-card" data-level="beginner" data-topic="tales">
                     <div class="book-cover">
                         <img src="./assets/books img/The-Five-Brothers/cover.png" alt="The Five Brothers" loading="lazy">
                     </div>
@@ -315,7 +354,7 @@
                 </div>
 
                 <!-- DONE My Bones -->
-                <div class="book-card beginner" data-level="beginner">
+                <div class="book-card" data-level="beginner" data-topic="nature">
                     <div class="book-cover">
                         <img src="./assets/books img/My-bones/cover.png" alt="My Bones" loading="lazy">
                     </div>
@@ -335,7 +374,7 @@
                 </div>
                 
                 <!-- DONE Grounded to Earth -->
-                <div class="book-card beginner" data-level="beginner">
+                <div class="book-card" data-level="beginner" data-topic="tales">
                     <div class="book-cover">
                         <img src="./assets/books img/Grounded-to-Earth/cover.png" alt="Grounded to Earth" loading="lazy">
                     </div>
@@ -355,7 +394,7 @@
                 </div>
 
                 <!-- DONE Molly's New Home -->
-                <div class="book-card beginner" data-level="beginner">
+                <div class="book-card" data-level="beginner" data-topic="stories">
                     <div class="book-cover">
                         <img src="./assets/books img/mollys-new-home/cover.png" alt="Molly's New Home" loading="lazy">
                     </div>
@@ -375,7 +414,7 @@
                 </div>
 
                 <!-- DONE My Eid al-Fitr -->
-                <div class="book-card beginner" data-level="beginner">
+                <div class="book-card" data-level="beginner" data-topic="stories">
                     <div class="book-cover">
                         <img src="./assets/books img/My-Eid-al-Fitr/cover.png" alt="My Eid al-Fitr" loading="lazy">
                     </div>
@@ -395,7 +434,7 @@
                 </div>
 
                 <!-- DONE Nami's Gifts -->
-                <div class="book-card beginner" data-level="beginner">
+                <div class="book-card" data-level="beginner" data-topic="stories">
                     <div class="book-cover">
                         <img src="./assets/books img/Namis-Gifts/cover.png" alt="Nami's Gifts" loading="lazy">
                     </div>
@@ -415,7 +454,7 @@
                 </div>
                 
                 <!-- DONE My First Library Card -->
-                <div class="book-card beginner" data-level="beginner">
+                <div class="book-card" data-level="beginner" data-topic="stories">
                     <div class="book-cover">
                         <img src="./assets/books img/My-First-Library-Card/cover.png" alt="My First Library Card" loading="lazy">
                     </div>
@@ -435,7 +474,7 @@
                 </div>
 
                 <!-- DONE Statues in the Ice -->
-                <div class="book-card beginner" data-level="beginner">
+                <div class="book-card" data-level="beginner" data-topic="nature">
                     <div class="book-cover">
                         <img src="./assets/books img/Statues-in-Ice/cover.png" alt="Statues in the Ice" loading="lazy">
                     </div>
@@ -455,7 +494,7 @@
                 </div> 
 
                 <!-- DONE Statues in the Sand -->
-                <div class="book-card beginner" data-level="beginner">
+                <div class="book-card" data-level="beginner" data-topic="nature">
                     <div class="book-cover">
                         <img src="./assets/books img/Statues-in-the-Sand/cover.png" alt="Statues in the Sand" loading="lazy">
                     </div>
@@ -565,6 +604,10 @@
                         <button class="read-button">🔒 Coming Soon</button>
                     </div>
                 </div> -->
+                    </div>
+
+                    <p class="no-results" id="noResults">Nothing found — try another search or turn on more topics.<br>Ничего не найдено — попробуй другой запрос или включи больше тем.</p>
+                </div>
             </div>
         </div>
     </div>
@@ -619,6 +662,35 @@
                 card.style.setProperty('--my', `${e.clientY - r.top}px`);
             });
         });
+
+        // Filters: level, topics, search
+        (function () {
+            const cards = [...document.querySelectorAll('.book-card[data-topic]')];
+            const search = document.getElementById('searchInput');
+            const noResults = document.getElementById('noResults');
+            let level = 'all';
+            function apply() {
+                const q = search.value.trim().toLowerCase();
+                const topics = new Set([...document.querySelectorAll('.topic-checkbox:checked')].map(c => c.dataset.topic));
+                let shown = 0;
+                cards.forEach(card => {
+                    const ok = (level === 'all' || card.dataset.level === level)
+                        && topics.has(card.dataset.topic)
+                        && (!q || card.textContent.toLowerCase().includes(q));
+                    card.classList.toggle('hidden', !ok);
+                    if (ok) shown++;
+                });
+                noResults.classList.toggle('show', shown === 0);
+            }
+            document.querySelectorAll('.level-btn').forEach(btn => btn.addEventListener('click', () => {
+                document.querySelectorAll('.level-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                level = btn.dataset.level;
+                apply();
+            }));
+            document.querySelectorAll('.topic-checkbox').forEach(cb => cb.addEventListener('change', apply));
+            search.addEventListener('input', apply);
+        })();
     </script>
 </body>
 </html>

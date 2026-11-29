@@ -1084,3 +1084,41 @@ nav.nav.scrolled::before {
         scroll-behavior: auto !important;
     }
 }
+
+/* own story (not from Raz-Plus) — warm amber tag instead of indigo */
+.book-card .level-badge-own {
+    background: rgba(212, 143, 16, 0.1);
+    border-color: rgba(193, 125, 10, 0.25);
+    color: var(--accent-gold);
+}
+
+.book-card .level-badge {
+    cursor: help;
+}
+
+/* bookshelf inside the sidebar layout */
+.grammar-content .books-grid {
+    margin-top: 0;
+}
+
+.book-card.hidden {
+    display: none;
+}
+
+@media (max-width: 80rem) {
+    .grammar-content .books-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 64rem) {
+    .grammar-content .books-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 52rem) {
+    .grammar-content .books-grid {
+        grid-template-columns: 1fr;
+    }
+}
