@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/new-presentation-styles.css">
+    <link rel="stylesheet" href="../assets/new-presentation-styles.css?v=20261129">
 </head>
 
 <body>
@@ -885,6 +885,7 @@
         }
 
         document.addEventListener('keydown', function (e) {
+            if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return; // typing: don't switch slides
             if (e.key === 'ArrowLeft') changeSlide(-1);
             if (e.key === 'ArrowRight') changeSlide(1);
         });
@@ -1145,8 +1146,8 @@
                         droppedWord.dataset.originalType = draggedElement.dataset.type;
                         const correct = this.dataset.type === draggedElement.dataset.type;
                         droppedWord.classList.add(correct ? 'correct' : 'incorrect');
-                        droppedWord.style.borderColor = correct ? '#27ae60' : '#e74c3c';
-                        droppedWord.style.backgroundColor = correct ? '#d5f4e6' : '#ffeaea';
+                        droppedWord.style.borderColor = correct ? '#0d9488' : '#e53e3a';
+                        droppedWord.style.backgroundColor = correct ? '#edfaf6' : '#fff1f0';
                         droppedWord.addEventListener('click', function () {
                             if (this.parentNode) {
                                 const orig = document.createElement('div');
@@ -1295,7 +1296,7 @@
             storyData.completed = document.querySelectorAll('.story-blank.filled').length;
             document.getElementById('storyProgress').textContent = storyData.completed;
             if (storyData.completed === storyData.total) {
-                document.getElementById('checkStoryBtn').style.background = '#27ae60';
+                document.getElementById('checkStoryBtn').style.background = '#0d9488';
             }
         }
 

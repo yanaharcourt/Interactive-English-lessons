@@ -8,18 +8,16 @@
     <title>Grounded to Earth</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap"
-        rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="../assets/book-styles.css">
+    <link rel="stylesheet" href="../assets/book-styles.css?v=20261129b">
 
 </head>
 
 <body>
+    <a class="home-link" href="../bookshelf.html" title="К книжной полке / Bookshelf"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Bookshelf</span></a>
     <div class="book-container">
         <div class="book-spine"></div>
         <div class="book-content">
@@ -384,9 +382,9 @@
 
     <!-- Navigation -->
     <div class="book-navigation">
-        <button class="nav-button" id="prevBtn" onclick="previousPage()">← Prev</button>
+        <button class="nav-button" id="prevBtn" onclick="previousPage()" aria-label="Previous page"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
         <span class="page-indicator" id="pageIndicator">Page 1 of 17</span>
-        <button class="nav-button" id="nextBtn" onclick="nextPage()">Next →</button>
+        <button class="nav-button" id="nextBtn" onclick="nextPage()" aria-label="Next page"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
     </div>
 
 
@@ -431,6 +429,7 @@
 
         // Keyboard navigation
         document.addEventListener('keydown', function (e) {
+            if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return; // typing: don't switch slides
             if (e.key === 'ArrowRight' || e.key === ' ') {
                 e.preventDefault();
                 nextPage();
@@ -598,6 +597,7 @@
         });
     </script>
 
+<script src="../assets/book-fit.js?v=20261129c"></script>
 </body>
 
 </html>

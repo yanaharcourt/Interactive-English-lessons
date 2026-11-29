@@ -1,565 +1,380 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Interactive English Lessons</title>
+    <title>Leçons interactives de français</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&subset=cyrillic,latin&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="assets/styles.css">
+    <link rel="stylesheet" href="assets/englishplay-light.css?v=20261129">
 </head>
-
 <body>
     <!-- =================================
-    Navigation 
+    Navigation
     ================================= -->
-    <!-- <div class="nav-section">
-        <div class="container">
-            <div class="nav-content">
-                <div class="nav-buttons">
-                    <a href="./index-es.html" class="nav-btn active">Home</a>
-                    <a href="bookshelf.html" class="nav-btn">Bookshelf</a>
-                    <a href="https://yanaharcourt.dev/cambridge_voca/" class="nav-btn">Vocabulary</a>
-                
-                    <div class="language-switcher">
-                        <a href="./index.html" class="language-btn" title="Swith to English">
-                        <span class="language-text">EN</span>
-                        </a>
-                    </div>
-                </div>
-                
-                <button class="burger-btn" id="burgerBtn">
-                    <span class="burger-line"></span>
-                    <span class="burger-line"></span>
-                    <span class="burger-line"></span>
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <div class="mobile-menu" id="mobileMenu">
-        <div class="mobile-nav-links">
-            <a href="#" class="mobile-nav-btn active">Home</a>
-            <a href="bookshelf.html" class="mobile-nav-btn">Bookshelf</a>
-            <a href="https://yanaharcourt.dev/cambridge_voca/" class="mobile-nav-btn">Vocabulary</a>
-        </div>
-        <a href="./index-es.html" class="mobile-language-btn">ES</a>
-    </div>
-
-    <div class="menu-overlay" id="menuOverlay"></div> -->
-
     <nav class="nav" id="navbar">
-        <div class="nav-container">
-            <a href="./index-es.html" class="logo">
-                <img src="./assets/img/french.svg" alt="Logo" class="logo-image">
-                <!-- Yana -->
-            </a>
-            <ul class="nav-links">
-                <li><a href="./index-es.html" class="active">Home</a></li>
-                <li><a href="bookshelf.html">Bookshelf</a></li>
-                <li><a href="https://yanaharcourt.dev/cambridge_voca/">Vocabulary</a></li>
+        <a href="./index-fr.html" class="nav-logo">
+            <img src="./assets/img/french.svg" alt="Logo">
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="./index-fr.html" class="active">Home</a></li>
+            <li><a href="bookshelf.html">Bookshelf</a></li>
+            <li><a href="https://yanaharcourt.dev/cambridge_voca/">Vocabulary</a></li>
+        </ul>
+
+        <div class="language-switcher">
+            <button class="language-btn" aria-haspopup="true" aria-expanded="false">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/><path d="M2 12h20M12 2c2.5 2.7 3.8 6.1 3.8 10S14.5 19.3 12 22c-2.5-2.7-3.8-6.1-3.8-10S9.5 4.7 12 2Z" stroke="currentColor" stroke-width="1.5"/></svg>
+                <span class="language-text">FR</span>
+            </button>
+            <ul class="language-dropdown">
+                <li><a href="./index.html">EN</a></li>
+                <li><a href="./index-es.html">ES</a></li>
+                <li><a href="./index-fr.html" class="current">FR</a></li>
             </ul>
-            <!-- <ul class="nav-buttons">
-                <div class="language-switcher">
-                    <a href="./index-es.html" class="language-btn" title="Cambiar a Español">
-                        <span class="language-text">ES</span>
-                    </a>
-                </div>
-            </ul> -->
-            <ul class="nav-buttons">
-                <li class="language-switcher">
-                    <button class="language-btn" aria-haspopup="true">
-                        <span class="language-text">FR</span>
-                    </button>
-
-                    <ul class="language-dropdown">
-                        <li>
-                            <a href="./index.html">EN</a>
-                        </li>
-                        <li>
-                            <a href="./index-es.html">ES</a>
-                        </li>
-                        <li>
-                            <a href="./index-fr.html">FR</a>
-                        </li>
-                    </ul>
-                </li>
-            </ul>
-
-
-            <div class="mobile-menu" id="mobileMenu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
         </div>
-        <script>
-            const languageBtn = document.querySelector('.language-btn');
-            const languageSwitcher = document.querySelector('.language-switcher');
 
-            languageBtn.addEventListener('click', () => {
-                languageSwitcher.classList.toggle('open');
-            });
-
-            // закрытие по клику вне меню
-            document.addEventListener('click', (e) => {
-                if (!languageSwitcher.contains(e.target)) {
-                    languageSwitcher.classList.remove('open');
-                }
-            });
-
-        </script>
-
-        <div class="mobile-menu" id="mobileMenu">
+        <button class="burger" id="burger" aria-label="Open menu">
             <span></span>
             <span></span>
             <span></span>
-        </div>
-        </div>
+        </button>
     </nav>
 
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mob-header">
+            <a href="./index-fr.html"><img src="./assets/img/french.svg" alt="Logo"></a>
+            <button class="mob-close" id="mobClose" aria-label="Close menu">&#x2715;</button>
+        </div>
+        <a href="./index-fr.html" class="mob-link active">Home</a>
+        <a href="bookshelf.html" class="mob-link">Bookshelf</a>
+        <a href="https://yanaharcourt.dev/cambridge_voca/" class="mob-link">Vocabulary</a>
+        <div class="mob-langs">
+            <a href="./index.html">EN</a>
+            <a href="./index-es.html">ES</a>
+            <a href="./index-fr.html" class="current">FR</a>
+        </div>
+    </div>
+
     <!-- =================================
-    Main 
+    Hero
+    ================================= -->
+    <section class="hero">
+        <h1>Choisissez une <em>présentation</em> à étudier</h1>
+        <p class="tagline">Leçons interactives de français avec exercices</p>
+    </section>
+
+    <!-- =================================
+    Main
     ================================= -->
     <div class="main-content">
         <div class="container">
-
-            <div class="lessons-grid">
-                <!-- 00. French Job Search -->
-                <div class="lesson-card grammar" onclick="openLesson('./French/00. french_job_search.html')">
-                    <h3 class="lesson-title">French Job Search</h3>
-                    <p class="lesson-description">
-                        Learn essential French vocabulary and phrases for finding a job
-                    </p>
-                    <div class="lesson-topics">
-                        <span class="topic-tag">Jobs & Professions</span>
-                        <span class="topic-tag">CV & Interview</span>
-                        <span class="topic-tag">Work Vocabulary</span>
+            <div class="grammar-container">
+                <aside class="filters-container">
+                    <div class="topic-filters">
+                        <h3>Topics<span class="ru">Темы</span></h3>
+                        <div class="topic-list">
+                            <label class="topic-item">
+                                <input type="checkbox" checked class="topic-checkbox" data-topic="basics">
+                                <span class="topic-label">Basics<span class="ru">Основы</span></span>
+                            </label>
+                            <label class="topic-item">
+                                <input type="checkbox" checked class="topic-checkbox" data-topic="grammar">
+                                <span class="topic-label">Grammar<span class="ru">Грамматика</span></span>
+                            </label>
+                            <label class="topic-item">
+                                <input type="checkbox" checked class="topic-checkbox" data-topic="verbs">
+                                <span class="topic-label">Verbs<span class="ru">Глаголы</span></span>
+                            </label>
+                            <label class="topic-item">
+                                <input type="checkbox" checked class="topic-checkbox" data-topic="work">
+                                <span class="topic-label">Work<span class="ru">Работа</span></span>
+                            </label>
+                        </div>
                     </div>
-                    <button class="lesson-button">Start Learning</button>
-                </div>
-
-                <!-- 01. French Alphabet -->
-                <div class="lesson-card grammar" onclick="openLesson('./French/01. french_alphabet.html')">
-                    <h3 class="lesson-title">French Alphabet & Pronunciation</h3>
-                    <p class="lesson-description">
-                        Master the French alphabet, letter pronunciation, accents, and sounds essential for reading and
-                        speaking correctly.
-                    </p>
-                    <div class="lesson-topics">
-                        <span class="topic-tag">Alphabet</span>
-                        <span class="topic-tag">Pronunciation</span>
-                        <span class="topic-tag">Accents</span>
+                </aside>
+                <div class="grammar-content">
+                    <div class="search-container">
+                        <input type="search" class="search-input" id="searchInput" placeholder="Rechercher un thème… / Поиск по теме…" aria-label="Rechercher un thème">
                     </div>
-                    <button class="lesson-button">Start Learning</button>
-                </div>
 
-                <!-- 02. French Greetings -->
-                <div class="lesson-card grammar" onclick="openLesson('./French/02. french_greetings.html')">
-                    <h3 class="lesson-title">French Greetings</h3>
-                    <p class="lesson-description">
-                        Learn how to greet people in French, introduce yourself, and use polite expressions in everyday
-                        conversations.
-                    </p>
-                    <div class="lesson-topics">
-                        <span class="topic-tag">Greetings</span>
-                        <span class="topic-tag">Introductions</span>
-                        <span class="topic-tag">Politeness</span>
-                    </div>
-                    <button class="lesson-button">Start Learning</button>
-                </div>
+                    <div class="grammar-cards">
+                        <a class="grammar-card" href="./French/00. french_job_search.html" data-topic="work">
+                            <div class="card-header">
+                                <h3>French Job Search</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Learn essential French vocabulary and phrases for finding a job</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="exercise-btn">Jobs & Professions</span>
+                                <span class="exercise-btn">CV & Interview</span>
+                                <span class="exercise-btn">Work Vocabulary</span>
+                            </div>
+                        </a>
 
-                <!-- 03. French Numbers -->
-                <div class="lesson-card grammar" onclick="openLesson('./French/03. french_numbers.html')">
-                    <h3 class="lesson-title">French Numbers</h3>
-                    <p class="lesson-description">
-                        Learn how to count in French, use numbers in dates, prices, phone numbers, and everyday
-                        situations.
-                    </p>
-                    <div class="lesson-topics">
-                        <span class="topic-tag">Numbers</span>
-                        <span class="topic-tag">Counting</span>
-                        <span class="topic-tag">Dates & Prices</span>
-                    </div>
-                    <button class="lesson-button">Start Learning</button>
-                </div>
+                        <a class="grammar-card" href="./French/01. french_alphabet.html" data-topic="basics">
+                            <div class="card-header">
+                                <h3>French Alphabet & Pronunciation</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Master the French alphabet, letter pronunciation, accents, and sounds essential for reading and speaking correctly.</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="exercise-btn">Alphabet</span>
+                                <span class="exercise-btn">Pronunciation</span>
+                                <span class="exercise-btn">Accents</span>
+                            </div>
+                        </a>
 
-                <!-- 04. Être & Pronouns -->
-                <div class="lesson-card grammar" onclick="openLesson('./French/04. french_etre_pronouns.html')">
-                    <h3 class="lesson-title">Être & Subject Pronouns</h3>
-                    <p class="lesson-description">
-                        Understand subject pronouns and learn how to use the verb “être” (to be) in the present tense.
-                    </p>
-                    <div class="lesson-topics">
-                        <span class="topic-tag">Être</span>
-                        <span class="topic-tag">Pronouns</span>
-                        <span class="topic-tag">Basic Grammar</span>
-                    </div>
-                    <button class="lesson-button">Start Learning</button>
-                </div>
+                        <a class="grammar-card" href="./French/02. french_greetings.html" data-topic="basics">
+                            <div class="card-header">
+                                <h3>French Greetings</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Learn how to greet people in French, introduce yourself, and use polite expressions in everyday conversations.</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="exercise-btn">Greetings</span>
+                                <span class="exercise-btn">Introductions</span>
+                                <span class="exercise-btn">Politeness</span>
+                            </div>
+                        </a>
 
-                <!-- 05. Verbs Conjugation -->
-                <div class="lesson-card grammar" onclick="openLesson('./French/05. verbs_conjugation.html')">
-                    <h3 class="lesson-title">Verb Conjugation Basics</h3>
-                    <p class="lesson-description">
-                        Learn how French verbs work, verb groups (-er, -ir, -re), and how to conjugate them in the
-                        present tense.
-                    </p>
-                    <div class="lesson-topics">
-                        <span class="topic-tag">Verbs</span>
-                        <span class="topic-tag">Conjugation</span>
-                        <span class="topic-tag">Present Tense</span>
-                    </div>
-                    <button class="lesson-button">Start Learning</button>
-                </div>
+                        <a class="grammar-card" href="./French/03. french_numbers.html" data-topic="basics">
+                            <div class="card-header">
+                                <h3>French Numbers</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Learn how to count in French, use numbers in dates, prices, phone numbers, and everyday situations.</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="exercise-btn">Numbers</span>
+                                <span class="exercise-btn">Counting</span>
+                                <span class="exercise-btn">Dates & Prices</span>
+                            </div>
+                        </a>
 
-                <!-- 06. French Articles -->
-                <div class="lesson-card grammar" onclick="openLesson('./French/06. articles.html')">
-                    <h3 class="lesson-title">French Articles</h3>
-                    <p class="lesson-description">
-                        Learn how to use French articles: le, la, les, un, une, des, and understand when to use each
-                        one.
-                    </p>
-                    <div class="lesson-topics">
-                        <span class="topic-tag">Articles</span>
-                        <span class="topic-tag">Le / La / Les</span>
-                        <span class="topic-tag">Grammar</span>
-                    </div>
-                    <button class="lesson-button">Start Learning</button>
-                </div>
+                        <a class="grammar-card" href="./French/04. french_etre_pronouns.html" data-topic="verbs">
+                            <div class="card-header">
+                                <h3>Être & Subject Pronouns</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Understand subject pronouns and learn how to use the verb “être” (to be) in the present tense.</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="exercise-btn">Être</span>
+                                <span class="exercise-btn">Pronouns</span>
+                                <span class="exercise-btn">Basic Grammar</span>
+                            </div>
+                        </a>
 
-                <!-- 07. Gender & Plural -->
-                <div class="lesson-card grammar" onclick="openLesson('./French/07. gender_plural.html')">
-                    <h3 class="lesson-title">Gender & Plural in French</h3>
-                    <p class="lesson-description">
-                        Understand masculine and feminine nouns, plural forms, and common patterns used in French
-                        grammar.
-                    </p>
-                    <div class="lesson-topics">
-                        <span class="topic-tag">Gender</span>
-                        <span class="topic-tag">Plural</span>
-                        <span class="topic-tag">Nouns</span>
-                    </div>
-                    <button class="lesson-button">Start Learning</button>
-                </div>
+                        <a class="grammar-card" href="./French/05. verbs_conjugation.html" data-topic="verbs">
+                            <div class="card-header">
+                                <h3>Verb Conjugation Basics</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Learn how French verbs work, verb groups (-er, -ir, -re), and how to conjugate them in the present tense.</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="exercise-btn">Verbs</span>
+                                <span class="exercise-btn">Conjugation</span>
+                                <span class="exercise-btn">Present Tense</span>
+                            </div>
+                        </a>
 
-                <!-- 08. Avoir & Negation -->
-                <div class="lesson-card grammar" onclick="openLesson('./French/08. french_avoir_negation.html')">
-                    <h3 class="lesson-title">Avoir & Negation</h3>
-                    <p class="lesson-description">
-                        Master the essential verb AVOIR (to have) and learn how to make negative sentences in French
-                        with ne...pas.
-                    </p>
-                    <div class="lesson-topics">
-                        <span class="topic-tag">Avoir</span>
-                        <span class="topic-tag">Negation</span>
-                        <span class="topic-tag">Articles</span>
-                    </div>
-                    <button class="lesson-button">Start Learning</button>
-                </div>
+                        <a class="grammar-card" href="./French/06. articles.html" data-topic="grammar">
+                            <div class="card-header">
+                                <h3>French Articles</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Learn how to use French articles: le, la, les, un, une, des, and understand when to use each one.</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="exercise-btn">Articles</span>
+                                <span class="exercise-btn">Le / La / Les</span>
+                                <span class="exercise-btn">Grammar</span>
+                            </div>
+                        </a>
 
-                <!-- 09. French Questions & Prepositions -->
-                <div class="lesson-card grammar" onclick="openLesson('./French/09. questions_prepositions.html')">
-                    <h3 class="lesson-title">Questions & Prepositions</h3>
-                    <p class="lesson-description">
-                        Learn how to ask questions in French using intonation and Est-ce que, and master prepositions of
-                        place (à, en, au, chez).
-                    </p>
-                    <div class="lesson-topics">
-                        <span class="topic-tag">Intonation</span>
-                        <span class="topic-tag">Est-ce que</span>
-                        <span class="topic-tag">Prepositions</span>
-                        <span class="topic-tag">Places</span>
-                    </div>
-                    <button class="lesson-button">Start Learning</button>
-                </div>
+                        <a class="grammar-card" href="./French/07. gender_plural.html" data-topic="grammar">
+                            <div class="card-header">
+                                <h3>Gender & Plural in French</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Understand masculine and feminine nouns, plural forms, and common patterns used in French grammar.</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="exercise-btn">Gender</span>
+                                <span class="exercise-btn">Plural</span>
+                                <span class="exercise-btn">Nouns</span>
+                            </div>
+                        </a>
 
-                <!-- 010. French Colours -->
-                <div class="lesson-card grammar" onclick="openLesson('./French/010. french-colours.html')">
-                    <h3 class="lesson-title">French Colours</h3>
-                    <p class="lesson-description">
-                        Master French colour vocabulary and learn agreement rules for masculine, feminine, singular, and
-                        plural forms. Understand invariable colours and special cases.
-                    </p>
-                    <div class="lesson-topics">
-                        <span class="topic-tag">Colours</span>
-                        <span class="topic-tag">Agreement</span>
-                        <span class="topic-tag">Gender</span>
-                        <span class="topic-tag">Invariable</span>
-                    </div>
-                    <button class="lesson-button">Start Learning</button>
-                </div>
+                        <a class="grammar-card" href="./French/08. french_avoir_negation.html" data-topic="verbs">
+                            <div class="card-header">
+                                <h3>Avoir & Negation</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Master the essential verb AVOIR (to have) and learn how to make negative sentences in French with ne...pas.</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="exercise-btn">Avoir</span>
+                                <span class="exercise-btn">Negation</span>
+                                <span class="exercise-btn">Articles</span>
+                            </div>
+                        </a>
 
-                <!-- 011. French Adjectives -->
-                <div class="lesson-card grammar" onclick="openLesson('./French/011. Adjectives.html')">
-                    <h3 class="lesson-title">French Adjectives</h3>
-                    <p class="lesson-description">
-                        Learn French adjectives and their placement rules. Master the BANGS system (Beauty, Age, Number,
-                        Goodness, Size) and understand adjective agreement with nouns.
-                    </p>
-                    <div class="lesson-topics">
-                        <span class="topic-tag">BANGS</span>
-                        <span class="topic-tag">Agreement</span>
-                        <span class="topic-tag">Placement</span>
-                        <span class="topic-tag">Gender & Number</span>
-                    </div>
-                    <button class="lesson-button">Start Learning</button>
-                </div>
+                        <a class="grammar-card" href="./French/09. questions_prepositions.html" data-topic="grammar">
+                            <div class="card-header">
+                                <h3>Questions & Prepositions</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Learn how to ask questions in French using intonation and Est-ce que, and master prepositions of place (à, en, au, chez).</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="exercise-btn">Intonation</span>
+                                <span class="exercise-btn">Est-ce que</span>
+                                <span class="exercise-btn">Prepositions</span>
+                                <span class="exercise-btn">Places</span>
+                            </div>
+                        </a>
 
-                <!-- 012. French Possessive Adjectives -->
-                <div class="lesson-card grammar" onclick="openLesson('./French/012. possessive_adjectives.html')">
-                    <h3 class="lesson-title">Possessive Adjectives</h3>
-                    <p class="lesson-description">
-                        Learn how to express ownership in French using possessive adjectives (mon, ton, son, notre,
-                        votre, leur) and understand how they agree with the thing owned, not the owner.
-                    </p>
-                    <div class="lesson-topics">
-                        <span class="topic-tag">Mon/Ma/Mes</span>
-                        <span class="topic-tag">Ton/Ta/Tes</span>
-                        <span class="topic-tag">Son/Sa/Ses</span>
-                        <span class="topic-tag">Notre/Votre/Leur</span>
+                        <a class="grammar-card" href="./French/010. french-colours.html" data-topic="basics">
+                            <div class="card-header">
+                                <h3>French Colours</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Master French colour vocabulary and learn agreement rules for masculine, feminine, singular, and plural forms. Understand invariable colours and special cases.</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="exercise-btn">Colours</span>
+                                <span class="exercise-btn">Agreement</span>
+                                <span class="exercise-btn">Gender</span>
+                                <span class="exercise-btn">Invariable</span>
+                            </div>
+                        </a>
+
+                        <a class="grammar-card" href="./French/011. Adjectives.html" data-topic="grammar">
+                            <div class="card-header">
+                                <h3>French Adjectives</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Learn French adjectives and their placement rules. Master the BANGS system (Beauty, Age, Number, Goodness, Size) and understand adjective agreement with nouns.</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="exercise-btn">BANGS</span>
+                                <span class="exercise-btn">Agreement</span>
+                                <span class="exercise-btn">Placement</span>
+                                <span class="exercise-btn">Gender & Number</span>
+                            </div>
+                        </a>
+
+                        <a class="grammar-card" href="./French/012. possessive_adjectives.html" data-topic="grammar">
+                            <div class="card-header">
+                                <h3>Possessive Adjectives</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Learn how to express ownership in French using possessive adjectives (mon, ton, son, notre, votre, leur) and understand how they agree with the thing owned, not the owner.</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="exercise-btn">Mon/Ma/Mes</span>
+                                <span class="exercise-btn">Ton/Ta/Tes</span>
+                                <span class="exercise-btn">Son/Sa/Ses</span>
+                                <span class="exercise-btn">Notre/Votre/Leur</span>
+                            </div>
+                        </a>
                     </div>
-                    <button class="lesson-button">Start Learning</button>
+
+                    <p class="no-results" id="noResults">Aucun résultat — essayez une autre recherche.<br>Ничего не найдено — попробуй другой запрос или включи больше тем.</p>
                 </div>
             </div>
         </div>
     </div>
 
-
-
     <script>
-        function openLesson(filename) {
-            window.location.href = filename;
+
+        // Nav: floating pill once the page is scrolled
+        const navbar = document.getElementById('navbar');
+        const onScroll = () => navbar.classList.toggle('scrolled', window.scrollY > 20);
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        // Language dropdown
+        const languageSwitcher = document.querySelector('.language-switcher');
+        const languageBtn = languageSwitcher.querySelector('.language-btn');
+        languageBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const open = languageSwitcher.classList.toggle('open');
+            languageBtn.setAttribute('aria-expanded', open);
+        });
+        document.addEventListener('click', (e) => {
+            if (!languageSwitcher.contains(e.target)) {
+                languageSwitcher.classList.remove('open');
+                languageBtn.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        // Mobile menu
+        const mobileMenu = document.getElementById('mobileMenu');
+        const setMenu = (open) => {
+            mobileMenu.classList.toggle('open', open);
+            document.body.classList.toggle('menu-open', open);
+        };
+        document.getElementById('burger').addEventListener('click', () => setMenu(true));
+        document.getElementById('mobClose').addEventListener('click', () => setMenu(false));
+        mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                setMenu(false);
+                languageSwitcher.classList.remove('open');
+            }
+        });
+
+
+        // Filters: level buttons, topic checkboxes, search
+        const cards = [...document.querySelectorAll('.grammar-card')];
+        const searchInput = document.getElementById('searchInput');
+        const noResults = document.getElementById('noResults');
+        let activeLevel = 'all';
+
+        function applyFilters() {
+            const q = searchInput.value.trim().toLowerCase();
+            const boxes = [...document.querySelectorAll('.topic-checkbox')];
+            const topics = new Set(boxes.filter(c => c.checked).map(c => c.dataset.topic));
+            let visible = 0;
+            cards.forEach(card => {
+                const okLevel = activeLevel === 'all' || card.dataset.level === activeLevel;
+                const okTopic = boxes.length === 0 || topics.has(card.dataset.topic);
+                const okText = !q || card.textContent.toLowerCase().includes(q);
+                const show = okLevel && okTopic && okText;
+                card.classList.toggle('hidden', !show);
+                if (show) visible++;
+            });
+            noResults.classList.toggle('show', visible === 0);
         }
 
-        // Add some interactive effects
-        document.addEventListener('DOMContentLoaded', function () {
-            const cards = document.querySelectorAll('.lesson-card');
-
-            cards.forEach(card => {
-                card.addEventListener('mouseenter', function () {
-                    this.style.transform = 'translateY(-10px) rotate(1deg)';
-                });
-
-                card.addEventListener('mouseleave', function () {
-                    this.style.transform = 'translateY(0) rotate(0)';
-                });
-
-                // Add click animation
-                card.addEventListener('click', function () {
-                    this.style.transform = 'scale(0.98)';
-                    setTimeout(() => {
-                        this.style.transform = '';
-                    }, 150);
-                });
+        document.querySelectorAll('.level-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.level-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeLevel = btn.dataset.level;
+                applyFilters();
             });
         });
+        document.querySelectorAll('.topic-checkbox').forEach(cb => cb.addEventListener('change', applyFilters));
+        searchInput.addEventListener('input', applyFilters);
 
-        // Add floating animation to header icons
-        document.addEventListener('DOMContentLoaded', function () {
-            const floatingIcons = document.querySelectorAll('.floating-icon');
-
-            floatingIcons.forEach((icon, index) => {
-                icon.style.animationDelay = `${index * 0.5}s`;
-            });
-        });
-    </script>
-
-    <!--  ==============================
-    Mobile Nav. menu
-    ============================== -->
-    <!-- <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const mobileMenuButton = document.getElementById('mobileMenu');
-            const navigationMenu = document.querySelector('.nav-links');
-            const navButtons = document.querySelector('.nav-buttons');
-            const languageSwitcher = document.querySelector('.language-switcher');
-
-            // Create mobile overlay
-            let mobileOverlay = document.querySelector('.mobile-overlay');
-            if (!mobileOverlay) {
-                mobileOverlay = document.createElement('div');
-                mobileOverlay.className = 'mobile-overlay';
-                document.body.appendChild(mobileOverlay);
-            }
-
-            // Check if elements exist
-            if (!mobileMenuButton || !navigationMenu) {
-                console.error('Mobile menu elements not found');
-                return;
-            }
-
-            // Toggle mobile menu
-            function toggleMobileMenu(e) {
-                e.preventDefault();
-                e.stopPropagation();
-
-                const isOpen = navigationMenu.classList.contains('mobile-active');
-
-                if (isOpen) {
-                    closeMobileMenu();
-                } else {
-                    openMobileMenu();
-                }
-            }
-
-            // Open mobile menu
-            function openMobileMenu() {
-                // Сначала показываем overlay
-                mobileOverlay.style.display = 'block';
-                mobileOverlay.classList.add('active');
-
-                // Затем активируем меню
-                navigationMenu.classList.add('mobile-active');
-                mobileMenuButton.classList.add('active');
-
-                // Show buttons and language switcher on mobile
-                if (navButtons) {
-                    navButtons.classList.add('mobile-active');
-                }
-                if (languageSwitcher) {
-                    languageSwitcher.classList.add('mobile-active');
-                }
-
-                // Prevent background scroll
-                document.body.style.overflow = 'hidden';
-            }
-
-            // Close mobile menu
-            function closeMobileMenu() {
-                navigationMenu.classList.remove('mobile-active');
-                mobileMenuButton.classList.remove('active');
-                mobileOverlay.classList.remove('active');
-
-                // Hide buttons and language switcher
-                if (navButtons) {
-                    navButtons.classList.remove('mobile-active');
-                }
-                if (languageSwitcher) {
-                    languageSwitcher.classList.remove('mobile-active');
-                }
-
-                // Restore background scroll
-                document.body.style.overflow = '';
-
-                // Hide overlay after animation
-                setTimeout(() => {
-                    if (!mobileOverlay.classList.contains('active')) {
-                        mobileOverlay.style.display = 'none';
-                    }
-                }, 300);
-            }
-
-            // Event listeners
-            mobileMenuButton.addEventListener('click', toggleMobileMenu);
-
-            // Close menu when clicking on navigation links
-            navigationMenu.addEventListener('click', function (e) {
-                if (e.target.tagName === 'A') {
-                    closeMobileMenu();
-                }
-            });
-
-            // Close menu when clicking on nav buttons
-            if (navButtons) {
-                navButtons.addEventListener('click', function (e) {
-                    if (e.target.tagName === 'A') {
-                        closeMobileMenu();
-                    }
-                });
-            }
-
-            // Close menu when clicking on overlay
-            mobileOverlay.addEventListener('click', closeMobileMenu);
-
-            // Close menu on window resize to desktop
-            window.addEventListener('resize', function () {
-                if (window.innerWidth > 768) {
-                    closeMobileMenu();
-                }
-            });
-
-            // Handle escape key
-            document.addEventListener('keydown', function (e) {
-                if (e.key === 'Escape' && navigationMenu.classList.contains('mobile-active')) {
-                    closeMobileMenu();
-                }
-            });
-
-            // Ensure overlay is properly hidden on page load
-            mobileOverlay.style.display = 'none';
-        });
-
-        // Navbar scroll effect (keep existing)
-        window.addEventListener('scroll', () => {
-            const navbar = document.getElementById('navbar');
-            if (navbar) {
-                if (window.scrollY > 100) {
-                    navbar.classList.add('scrolled');
-                } else {
-                    navbar.classList.remove('scrolled');
-                }
-            }
-        });
-    </script> -->
-
-    <script>
-        // Mobile Menu Toggle
-        document.addEventListener('DOMContentLoaded', function () {
-            const mobileMenu = document.getElementById('mobileMenu');
-            const navLinks = document.querySelector('.nav-links');
-            const navButtons = document.querySelector('.nav-buttons');
-            const languageSwitcher = document.querySelector('.language-switcher');
-            const body = document.body;
-
-            if (mobileMenu) {
-                mobileMenu.addEventListener('click', function () {
-                    this.classList.toggle('active');
-
-                    if (navLinks) navLinks.classList.toggle('mobile-active');
-                    if (navButtons) navButtons.classList.toggle('mobile-active');
-                    if (languageSwitcher) languageSwitcher.classList.toggle('mobile-active');
-
-                    // Prevent body scroll when menu is open
-                    if (this.classList.contains('active')) {
-                        body.style.overflow = 'hidden';
-                    } else {
-                        body.style.overflow = '';
-                    }
-                });
-            }
-
-            // Close menu when clicking on a link
-            const allNavLinks = document.querySelectorAll('.nav-links a, .nav-buttons a, .language-switcher a');
-            allNavLinks.forEach(link => {
-                link.addEventListener('click', function () {
-                    if (mobileMenu && mobileMenu.classList.contains('active')) {
-                        mobileMenu.classList.remove('active');
-                        if (navLinks) navLinks.classList.remove('mobile-active');
-                        if (navButtons) navButtons.classList.remove('mobile-active');
-                        if (languageSwitcher) languageSwitcher.classList.remove('mobile-active');
-                        body.style.overflow = '';
-                    }
-                });
-            });
-
-            // Close menu on ESC key
-            document.addEventListener('keydown', function (e) {
-                if (e.key === 'Escape' && mobileMenu && mobileMenu.classList.contains('active')) {
-                    mobileMenu.classList.remove('active');
-                    if (navLinks) navLinks.classList.remove('mobile-active');
-                    if (navButtons) navButtons.classList.remove('mobile-active');
-                    if (languageSwitcher) languageSwitcher.classList.remove('mobile-active');
-                    body.style.overflow = '';
-                }
+        // Cursor-follow glow on cards
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const r = card.getBoundingClientRect();
+                card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+                card.style.setProperty('--my', `${e.clientY - r.top}px`);
             });
         });
     </script>
 </body>
-
 </html>

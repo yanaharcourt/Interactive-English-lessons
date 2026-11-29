@@ -8,10 +8,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/new-presentation-styles.css">
+    <link rel="stylesheet" href="../assets/new-presentation-styles.css?v=20261129">
 </head>
 
 <body>
+    <a class="home-link" href="../index-es.html" title="На главную / Home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg><span>Home</span></a>
     <div class="presentation">
         <!-- Слайд 1: Введение -->
         <div class="slide active">
@@ -927,6 +928,7 @@
         }
 
         document.addEventListener('keydown', function (e) {
+            if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return; // typing: don't switch slides
             if (e.key === 'ArrowLeft') changeSlide(-1);
             if (e.key === 'ArrowRight') changeSlide(1);
         });
@@ -1470,12 +1472,12 @@
                         const correctZone = this.dataset.type === draggedElement.dataset.type;
                         if (correctZone) {
                             droppedWord.classList.add('correct');
-                            droppedWord.style.borderColor = '#27ae60';
-                            droppedWord.style.backgroundColor = '#d5f4e6';
+                            droppedWord.style.borderColor = '#0d9488';
+                            droppedWord.style.backgroundColor = '#edfaf6';
                         } else {
                             droppedWord.classList.add('incorrect');
-                            droppedWord.style.borderColor = '#e74c3c';
-                            droppedWord.style.backgroundColor = '#ffeaea';
+                            droppedWord.style.borderColor = '#e53e3a';
+                            droppedWord.style.backgroundColor = '#fff1f0';
                         }
 
                         droppedWord.addEventListener('click', function () {
@@ -1739,7 +1741,7 @@
 
             const checkBtn = document.getElementById('checkStoryBtn');
             if (storyData.completed === storyData.total) {
-                checkBtn.style.background = '#27ae60';
+                checkBtn.style.background = '#0d9488';
                 checkBtn.textContent = 'Проверить';
             }
         }

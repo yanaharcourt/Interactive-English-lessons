@@ -1,3 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* =================================================================
+   BOOK READER — EnglishPlay light theme
+   Same palette, radii and glass elements as the home page.
+   Wide reading page, round page-turn buttons on both sides,
+   page counter at the bottom, "back to Bookshelf" at the top.
+   ================================================================= */
+
 @font-face {
     font-family: 'Green Love';
     src: url('../assets/Green Love otf.otf') format('opentype');
@@ -5,155 +14,177 @@
     font-style: normal;
 }
 
-/* =================================================================
-VARIABLES 
-================================================================= */
-/* :root {
-    --font-family: 'Comic Neue', cursive;
-    --font-family-secondary: 'Poppins', sans-serif;
-    --font-family-book-body: 'EB Garamond', sans-serif;
-
-    --primary-color: #ff6b6b;
-    --secondary-color: #4ecdc4;
-    --accent-color: #ffe66d;
-    --purple-color: #9b59b6;
-    --past-color: #e67e22;
-
-    --text-dark: #2c3e50;
-    --text-light: #34495e;
-    --text-muted: #7f8c8d;
-
-    --background-main: #f8f6f0;
-    --background-presentation: #faf8f3;
-    --background-white: #ffffff;
-    --background-light: #f8f9fa;
-
-    --border-light: #dee2e6;
-    --border-medium: #bdc3c7;
-    --border-dark: #e8e4d9;
-    --border-radius-small: 8px;
-    --border-radius-medium: 15px;
-    --border-radius-large: 20px;
-    --border-radius-xl: 25px;
-
-    --shadow-light: 0 2px 10px rgba(0, 0, 0, 0.1);
-    --shadow-medium: 0 5px 20px rgba(0, 0, 0, 0.15);
-    --shadow-dark: 0 8px 20px rgba(0, 0, 0, 0.2);
-
-    --transition-fast: 0.2s ease;
-    --transition-medium: 0.3s ease;
-    --transition-slow: 0.5s ease;
-} */
 :root {
-    /* Font Variables */
-    --font-family: 'Quicksand', sans-serif;
-    --font-family-secondary: 'Inter', sans-serif;
-    --font-family-book-body: 'EB Garamond', sans-serif;
+    /* Fonts */
+    --font-family: 'Plus Jakarta Sans', 'Quicksand', sans-serif;
+    --font-family-book-body: 'EB Garamond', Georgia, serif;
 
-    /* Basic Colors  */
-    --primary-color: #667eea;           
-    --secondary-color: #f1c40f;        
-    --accent-color: #667eea;            
-    --purple-color: #764ba2;            
-    --past-color: #f1c40f;              
+    /* Home page palette */
+    --primary-color: #5254e8;
+    --primary-hover: #4042d4;
+    --accent-color: #5254e8;
+    --secondary-color: #c17d0a;
+    --text-dark: #24244a;
+    --text-light: #3a3a60;
+    --text-muted: #6860a0;
+    --background-main: #f4f4fb;
+    --background-white: #ffffff;
+    --background-light: #f0effa;
+    --background-presentation: #f9f9fe;
+    --border-light: #e0dff5;
+    --border-medium: #cccae6;
+    --border-dark: #d8d7f0;
+    --glass: rgba(244, 244, 251, 0.82);
 
-    /* Text Colors */
-    --text-dark: #2c3e50;               
-    --text-light: #7f8c8d;              
-    --text-muted: #95a5a6;              
+    /* Sizes */
+    --book-width: 46rem;
+    --radius-sm: 0.625rem;
+    --radius-md: 1.125rem;
+    --radius-lg: 1.5rem;
 
-    /* Background Colors */
-    --background-main: #e1e8f7;         
-    --background-presentation: #f8f9ff; 
-    --background-white: #ffffff;        
-    --background-light: #f8f9ff;       
-
-    /* Border & Utils */
-    --border-light: #e8ecff;           
-    --border-medium: #d1d8ff;          
-    --border-dark: #c5ceff;            
-    --border-radius-small: 8px;
-    --border-radius-medium: 15px;
-    --border-radius-large: 20px;
-    --border-radius-xl: 25px;
+    /* kept for old inline styles */
+    --border-radius-small: 0.625rem;
+    --border-radius-medium: 1.125rem;
+    --border-radius-large: 1.5rem;
+    --border-radius-xl: 2rem;
 
     /* Shadows */
-    --shadow-light: 0 2px 10px rgba(0, 0, 0, 0.1);
-    --shadow-medium: 0 5px 20px rgba(0, 0, 0, 0.15);
-    --shadow-dark: 0 8px 20px rgba(0, 0, 0, 0.2);
+    --shadow-light: 0 1px 4px rgba(82, 84, 232, 0.06), 0 2px 8px rgba(0, 0, 0, 0.04);
+    --shadow-medium: 0 4px 16px rgba(82, 84, 232, 0.1), 0 8px 32px rgba(0, 0, 0, 0.06);
+    --shadow-dark: 0 8px 32px rgba(82, 84, 232, 0.12), 0 16px 48px rgba(0, 0, 0, 0.08);
 
-    /* Transitions */
     --transition-fast: 0.2s ease;
     --transition-medium: 0.3s ease;
     --transition-slow: 0.5s ease;
 }
 
 /* =================================================================
-RESET & BASE STYLES - БАЗОВЫЕ СТИЛИ
-================================================================= */
-body {
-    background: var(--background-main);
-    margin: 0;
-    padding: 20px;
-    font-family: var(--font-family-book-body);
-    font-style: normal;
+   PAGE
+   ================================================================= */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
 
-.book-container {
-    width: 595px;
-    height: 842px;
-    margin: 0px auto 10px auto;
+body {
+    margin: 0;
+    padding: 4.5rem 1rem 6rem;
+    min-height: 100vh;
+    font-family: var(--font-family-book-body);
+    color: var(--text-light);
+    background-color: var(--background-main);
+    background-image:
+        radial-gradient(ellipse 70% 40% at 15% -5%, rgba(82, 84, 232, 0.06) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 35% at 85% 105%, rgba(193, 125, 10, 0.04) 0%, transparent 60%);
+    background-attachment: fixed;
+}
+
+/* back to Bookshelf — same pill as "Home" in the presentations */
+.home-link {
+    position: fixed;
+    top: 0.875rem;
+    left: 0.875rem;
+    z-index: 1100;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.9rem 0.45rem 0.7rem;
+    background: var(--glass);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border: 1px solid var(--border-light);
+    border-radius: 2.25rem;
+    box-shadow: var(--shadow-light);
+    color: var(--text-light);
+    font-family: var(--font-family);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.home-link svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+.home-link:hover {
+    color: var(--primary-color);
+    border-color: rgba(82, 84, 232, 0.28);
     background: var(--background-white);
-    border-radius: var(--border-radius-small);
-    box-shadow: var(--shadow-light), inset 0 0 0 1px rgba(0, 0, 0, 0.1);
-    overflow: hidden;
+}
+
+/* =================================================================
+   BOOK
+   ================================================================= */
+.book-container {
     position: relative;
     display: flex;
+    width: 100%;
+    max-width: var(--book-width);
+    min-height: calc(100vh - 10.5rem);
+    margin: 0 auto;
+    background: var(--background-white);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-medium);
+    overflow: hidden;
 }
 
+/* thin accent line instead of the dark spine */
 .book-spine {
-    width: 20px;
-    background: linear-gradient(to bottom, var(--text-dark), var(--text-light));
-    box-shadow: inset -2px 0 5px rgba(0, 0, 0, 0.3);
+    width: 4px;
     flex-shrink: 0;
+    background: linear-gradient(180deg, var(--primary-color), #a5a6f8);
 }
 
 .book-content {
     position: relative;
+    flex: 1;
+    min-width: 0;
 }
 
 .book-page {
     display: none;
-    position: absolute;
-    background: var(--background-white);
-    top: 0;
-    left: 0;
     width: 100%;
-    height: 100%;
-    z-index: 0;
+    background: var(--background-white);
 }
 
 .book-page.active {
     display: block;
-    z-index: 5;
+    animation: pageIn 0.35s ease;
 }
 
-.cover-page {
-    display: block;
-    background-size: fill;
-    background-position: top;
-    background-repeat: no-repeat;
-    color: var(--background-white);
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    align-items: center;
+/* some covers carry inline display:flex — keep inactive pages hidden */
+.book-page:not(.active) {
+    display: none !important;
+}
+
+/* cover: the picture fills the page */
+.book-page.cover-page,
+.book-page.cover-page.active {
+    display: none;
     padding: 0;
-    position: relative;
-    width: 595px;
-    height: 842px;
-    z-index: 1;
+    width: 100% !important;
+    height: auto !important;
+    background: var(--background-presentation);
+}
+
+.book-page.cover-page.active {
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+}
+
+.cover-page img {
+    display: block;
+    width: 100%;
+    max-width: 100% !important;
+    max-height: calc(100vh - 10.5rem) !important;
+    height: auto;
+    object-fit: contain !important;
+    margin: 0 auto;
 }
 
 .cover-title {
@@ -161,220 +192,246 @@ body {
     bottom: 40px;
     left: 50%;
     transform: translateX(-50%);
-    font-family: 'Green Love', 'Comic Neue', cursive;
+    font-family: 'Green Love', var(--font-family);
     font-size: 3em;
-    text-shadow: var(--shadow-light);
     color: var(--background-white);
     font-weight: normal;
-    text-align: center;
     white-space: nowrap;
     max-width: 90%;
     line-height: 1.2;
-    padding-bottom: 5px;
 }
 
-
+/* text pages: wide, airy */
 .book-page:not(.cover-page) {
-    padding: 30px 40px 50px 40px;
-    width: 495px;
-    height: 842px;
-}
-
-.page-text {
-    font-size: 24px;
-    line-height: 1.8;
-    color: var(--text-dark);
-    text-align: left;
-    margin-bottom: 20px;
-    font-family: var(--font-family-book-body);
-}
-
-.page-text p {
-    margin-bottom: 15px;
-    font-size: 24px;
-    font-family: var(--font-family-book-body);
-}
-
-.page-content {
-    font-size: 24px;
-    font-family: var(--font-family-book-body);
-    line-height: 1.8;
-    color: var(--text-dark);
-    text-align: left;
-    margin-bottom: 20px;
-}
-
-.page-content p {
-    margin: 6px auto;
-    font-size: 24px;
-    font-family: var(--font-family-book-body);
+    padding: 3rem 3.75rem 3.5rem;
 }
 
 .book-page:not(.cover-page) h2 {
-    font-size: 24px;
+    margin: 0 0 1.75rem;
+    font-family: var(--font-family);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
     text-align: center;
     color: var(--text-dark);
-    margin-bottom: 30px;
+}
+
+.book-page h3 {
+    font-family: var(--font-family);
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin: 1.5rem 0 0.75rem;
+}
+
+.page-text,
+.page-content {
+    font-family: var(--font-family-book-body);
+    font-size: 1.375rem;
+    line-height: 1.75;
+    color: var(--text-light);
+    text-align: left;
+    margin-bottom: 1.25rem;
+}
+
+.page-text p,
+.page-content p {
+    margin: 0.4rem 0 0.9rem;
+    font-size: inherit;
+    font-family: inherit;
 }
 
 .page-image {
-    width: 100%;
-    max-width: 400px;
-    height: auto;
-    border-radius: var(--border-radius-medium);
-    margin: 20px auto;
     display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 26rem;
+    height: auto;
+    margin: 1.5rem auto;
+    border-radius: var(--radius-md);
+}
+
+.book-page ol,
+.book-page ul:not(.contents-list) {
+    margin: 0 0 1em;
+    padding-left: 1.5em;
+}
+
+/* contents */
+.contents-page h2 {
+    letter-spacing: 0.08em !important;
 }
 
 .contents-title {
     text-align: center;
-    font-size: 2em;
-    font-weight: bold;
-    margin-bottom: 40px;
+    font-family: var(--font-family);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
     color: var(--text-dark);
-    letter-spacing: 3px;
 }
 
 .contents-list {
     list-style: none;
     padding: 0;
-    font-size: 1.1em;
-    line-height: 2;
+    margin: 0;
 }
 
-.contents-list li {
+.contents-list li,
+.contents-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 8px 0;
-    border-bottom: 1px dotted var(--border-medium);
-    border-radius: 0px;
+    gap: 1rem;
+    margin: 0.25rem 0;
+    padding: 0.75rem 1rem;
+    border: 1px solid transparent;
+    border-bottom: 1px solid var(--border-light);
+    border-radius: 0.75rem;
+    cursor: pointer;
+    transition: background var(--transition-fast), border-color var(--transition-fast);
 }
 
 .contents-list li:last-child {
-    border-bottom: none;
-}
-
-.book-page ol {
-    margin-top: 0;      
-    margin-bottom: 1em; 
-    padding-left: 1.5em; 
-}
-
-.contents-item {
-     cursor: pointer;
-    transition: all 0.3s ease;
-    border-radius: 8px;
-    padding: 8px 12px;
-    margin: 4px 0;
+    border-bottom-color: transparent;
 }
 
 .contents-item:hover {
-    background-color: var(--border-light);
-    transform: translateX(5px);
+    background: var(--background-light);
+    border-color: var(--border-dark);
 }
 
 .contents-item .chapter-title {
+    font-size: 1.25rem;
+    font-weight: 500;
     color: var(--text-dark);
-    font-weight: 600;
 }
 
 .contents-item:hover .chapter-title {
-    color: var(--accent-color);
+    color: var(--primary-color);
 }
 
-.contents-item .page-number {
-    color: var(--text-muted);
-    font-weight: bold;
-}
+.contents-item .page-number,
 .page-number {
-    position: static;
-    bottom: 20px;
-    right: 50px;
-    font-size: 1.1em;
-    font-weight: bold;
+    font-family: var(--font-family);
+    font-size: 0.9375rem;
+    font-weight: 600;
     color: var(--text-muted);
 }
 
+/* =================================================================
+   NAVIGATION — round buttons on the sides, counter at the bottom
+   ================================================================= */
 .book-navigation {
-    position: relative;
-    bottom: auto;
-    left: auto;
-    transform: none;
-    margin: 0 auto;
-    margin-top: 10px;
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    align-items: center;
-    background: rgba(255, 255, 255, 0.95);
-    padding: 15px 25px;
-    border-radius: var(--border-radius-xl);
-    box-shadow: var(--shadow-medium);
-    backdrop-filter: blur(10px);
-    width: 545px;
+    display: contents;
 }
 
 .nav-button {
-    background: var(--primary-color);
-    color: var(--background-white);
-    border: none;
-    padding: 12px 20px;
-    border-radius: var(--border-radius-large);
-    font-family: var(--font-family);
-    font-size: 1em;
-    font-weight: 700;
+    position: fixed;
+    top: 50%;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid transparent;
+    background: linear-gradient(135deg, var(--primary-color), #7577f5);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(82, 84, 232, 0.3);
     cursor: pointer;
-    transition: var(--transition-medium);
-    min-width: 80px;
+    transform: translateY(-50%);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+}
+
+.nav-button svg {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+#prevBtn {
+    left: max(1rem, calc(50% - var(--book-width) / 2 - 5.5rem));
+}
+
+#nextBtn {
+    right: max(1rem, calc(50% - var(--book-width) / 2 - 5.5rem));
 }
 
 .nav-button:hover:not(:disabled) {
-    transform: translateY(-2px);
+    transform: translateY(-50%) scale(1.06);
+    box-shadow: 0 6px 22px rgba(82, 84, 232, 0.38);
+}
+
+.nav-button:focus-visible {
+    outline: 3px solid rgba(82, 84, 232, 0.35);
+    outline-offset: 3px;
 }
 
 .nav-button:disabled {
-    background: var(--border-medium);
-    cursor: not-allowed;
-    transform: none;
+    background: var(--background-white);
+    border-color: var(--border-light);
+    color: var(--border-medium);
+    box-shadow: var(--shadow-light);
+    cursor: default;
 }
 
 .page-indicator {
-    font-weight: 700;
-    color: var(--text-dark);
-    font-size: 1em;
+    position: fixed;
+    bottom: 1.25rem;
+    left: 50%;
+    z-index: 1000;
+    transform: translateX(-50%);
+    padding: 0.5rem 1.1rem;
+    background: var(--glass);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border: 1px solid var(--border-light);
+    border-radius: 2.25rem;
+    box-shadow: var(--shadow-light);
+    font-family: var(--font-family);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-light);
+    white-space: nowrap;
 }
 
+/* =================================================================
+   TRANSLATABLE WORDS
+   ================================================================= */
 .translatable-word {
     position: relative;
     cursor: help;
-    border-bottom: 1px dotted var(--accent-color);
-    transition: var(--transition-medium);
+    border-bottom: 1px dotted rgba(82, 84, 232, 0.55);
+    border-radius: 2px;
+    transition: background var(--transition-fast), border-color var(--transition-fast);
 }
 
 .translatable-word:hover {
-    background-color: rgba(78, 205, 196, 0.1);
-    border-bottom-color: var(--secondary-color);
-    border-bottom-style: solid;
+    background: rgba(82, 84, 232, 0.08);
+    border-bottom: 1px solid var(--primary-color);
 }
 
 .translation-tooltip {
     position: absolute;
-    bottom: 100%;
+    bottom: calc(100% + 6px);
     left: 50%;
     transform: translateX(-50%);
-    background: var(--text-dark);
-    color: var(--background-white);
-    padding: 8px 12px;
-    border-radius: var(--border-radius-small);
-    font-size: 16px;
+    z-index: 1000;
+    padding: 0.4rem 0.75rem;
+    background: var(--background-white);
+    color: var(--text-dark);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-medium);
+    font-family: var(--font-family);
+    font-size: 0.9375rem;
+    font-weight: 600;
     white-space: nowrap;
     opacity: 0;
     visibility: hidden;
-    transition: var(--transition-medium);
-    z-index: 1000;
-    box-shadow: var(--shadow-light);
-    font-weight: 600;
+    transition: opacity var(--transition-fast), visibility var(--transition-fast);
 }
 
 .translation-tooltip::after {
@@ -383,8 +440,8 @@ body {
     top: 100%;
     left: 50%;
     transform: translateX(-50%);
-    border: 5px solid transparent;
-    border-top-color: var(--text-dark);
+    border: 6px solid transparent;
+    border-top-color: var(--background-white);
 }
 
 .translatable-word:hover .translation-tooltip {
@@ -392,21 +449,215 @@ body {
     visibility: visible;
 }
 
-.translation-tooltip {
-    background: var(--background-presentation); 
-    color: var(--text-dark);
-    border: 1px solid var(--primary-color);
-    box-shadow: var(--shadow-medium);
-}
-
-@keyframes pageFlip {
-    0% {
-        transform: rotateY(-10deg);
-        opacity: 0.8;
+@keyframes pageIn {
+    from {
+        opacity: 0;
+        transform: translateX(12px);
     }
 
-    100% {
-        transform: rotateY(0deg);
+    to {
         opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* =================================================================
+   SMALL SCREENS — buttons move to the bottom corners
+   ================================================================= */
+@media (max-width: 62rem) {
+    .nav-button {
+        top: auto;
+        bottom: 1rem;
+        transform: none;
+        width: 3rem;
+        height: 3rem;
+    }
+
+    .nav-button:hover:not(:disabled) {
+        transform: scale(1.06);
+    }
+
+    #prevBtn {
+        left: 1rem;
+    }
+
+    #nextBtn {
+        right: 1rem;
+    }
+
+    .page-indicator {
+        bottom: 1.6rem;
+    }
+}
+
+@media (max-width: 40rem) {
+    body {
+        padding: 3.75rem 0.5rem 5.5rem;
+    }
+
+    .book-page:not(.cover-page) {
+        padding: 1.75rem 1.25rem 2rem;
+    }
+
+    .page-text,
+    .page-content {
+        font-size: 1.1875rem;
+    }
+
+    .contents-item .chapter-title {
+        font-size: 1.0625rem;
+    }
+
+    .home-link {
+        top: 0.5rem;
+        left: 0.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .book-page.active {
+        animation: none;
+    }
+}
+
+/* =================================================================
+   ONE PAGE = ONE SCREEN
+   The book is exactly as tall as the window. On every page the
+   picture takes whatever space the text leaves, and book-fit.js
+   shrinks the text a little if a page still doesn't fit.
+   ================================================================= */
+:root {
+    --book-h: calc(100vh - 8.25rem);
+    --book-h: calc(100dvh - 8.25rem);
+}
+
+body {
+    padding: 4rem 1rem 4.25rem;
+}
+
+.book-container {
+    height: var(--book-h);
+    min-height: 0;
+}
+
+.book-content {
+    height: 100%;
+}
+
+.book-page:not(.cover-page).active {
+    display: flex !important;
+    flex-direction: column;
+    height: 100%;
+    padding: 2rem 3.25rem 1.75rem;
+    overflow: hidden;
+}
+
+.book-page:not(.cover-page) h2 {
+    flex: none;
+    margin-bottom: 1rem;
+    font-size: calc(1.5rem * var(--fit, 1));
+}
+
+.book-page > *:not(.page-image):not(.page-content):not(.contents-page) {
+    flex: none;
+}
+
+.page-content,
+.page-text {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: 0;
+    font-size: calc(1.375rem * var(--fit, 1));
+    line-height: 1.65;
+}
+
+.page-content > *:not(.page-image) {
+    flex: none;
+}
+
+.page-content p,
+.page-text p {
+    margin: 0.25rem 0 0.6rem;
+}
+
+/* pictures fill the free space and shrink when the text needs room */
+.page-content > .page-image,
+.book-page > .page-image {
+    flex: 1 1 0;
+    min-height: 6rem;
+    width: 100%;
+    max-width: 100%;
+    max-height: none;
+    object-fit: contain;
+    margin: 0.75rem auto;
+    border-radius: 0;
+}
+
+.book-page h3 {
+    font-size: calc(1.125rem * var(--fit, 1));
+    margin: 0.75rem 0 0.5rem;
+}
+
+/* contents page */
+.contents-page {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.contents-list li,
+.contents-item {
+    padding: calc(0.6rem * var(--fit, 1)) 1rem;
+}
+
+.contents-item .chapter-title {
+    font-size: calc(1.25rem * var(--fit, 1));
+}
+
+/* cover */
+.book-page.cover-page.active {
+    height: 100% !important;
+}
+
+.cover-page img {
+    width: auto;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    height: 100%;
+    object-fit: contain !important;
+}
+
+@media (max-width: 62rem) {
+    body {
+        padding-bottom: 5rem;
+    }
+
+    :root {
+        --book-h: calc(100vh - 9rem);
+        --book-h: calc(100dvh - 9rem);
+    }
+}
+
+@media (max-width: 40rem) {
+    :root {
+        --book-h: calc(100vh - 8.5rem);
+        --book-h: calc(100dvh - 8.5rem);
+    }
+
+    body {
+        padding: 3.5rem 0.5rem 5rem;
+    }
+
+    .book-page:not(.cover-page).active {
+        padding: 1.25rem 1.1rem 1rem;
+        overflow-y: auto;   /* phones: very long pages may still scroll inside the book */
+    }
+
+    .page-content,
+    .page-text {
+        font-size: calc(1.125rem * var(--fit, 1));
     }
 }

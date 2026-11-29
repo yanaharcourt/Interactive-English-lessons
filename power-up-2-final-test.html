@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./assets/new-presentation-styles.css">
+    <link rel="stylesheet" href="./assets/new-presentation-styles.css?v=20261129">
     
     <style>
         .audio-player-container {
@@ -60,7 +60,7 @@
         .audio-time {
             font-size: 14px;
             font-weight: 600;
-            color: var(--color-primary, #6366f1);
+            color: var(--color-primary, #5254e8);
             min-width: 45px;
             text-align: center;
         }
@@ -86,11 +86,11 @@
             top: 0;
             left: 0;
             height: 100%;
-            background: linear-gradient(90deg, #818cf8, #6366f1);
+            background: linear-gradient(90deg, #818cf8, #5254e8);
             border-radius: 10px;
             width: 0%;
             transition: width 0.1s linear;
-            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.4);
+            box-shadow: 0 2px 8px rgba(82, 84, 232, 0.4);
         }
 
         .progress-handle {
@@ -100,7 +100,7 @@
             width: 16px;
             height: 16px;
             background: white;
-            border: 3px solid #6366f1;
+            border: 3px solid #5254e8;
             border-radius: 50%;
             left: 0%;
             opacity: 0;
@@ -1320,6 +1320,7 @@
         }
 
         document.addEventListener('keydown', function (e) {
+            if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return; // typing: don't switch slides
             if (e.key === 'ArrowLeft') changeSlide(-1);
             if (e.key === 'ArrowRight') changeSlide(1);
         });

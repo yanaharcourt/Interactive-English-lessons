@@ -8,10 +8,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/new-presentation-styles.css">
+    <link rel="stylesheet" href="../assets/new-presentation-styles.css?v=20261129">
 </head>
 
 <body>
+    <a class="home-link" href="../index.html" title="На главную / Home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg><span>Home</span></a>
     <div class="presentation">
         <!-- Slide 1: Introduction -->
         <div class="slide active">
@@ -401,6 +402,211 @@
             </div>
         </div>
 
+        <!-- Slide: Past Participle (V3) — theory -->
+        <div class="slide">
+            <div class="decorative-star star-1">★</div>
+            <div class="decorative-star star-2">✦</div>
+            <div class="decorative-shape shape-triangle"></div>
+            <div class="decorative-shape shape-circle"></div>
+
+            <h1 class="title-decoration">Past Participle (V3)</h1>
+            <h2>The Third Form &amp; Present Perfect / Третья форма и Present Perfect</h2>
+
+            <div class="info-box">
+                <p class="example-text">
+                    <strong class="color-primary">have / has + V3</strong> = Present Perfect<br>
+                    <span class="color-text-muted">Третья форма глагола (V3) нужна, чтобы построить <strong>Present Perfect</strong>: have / has + V3</span>
+                </p>
+            </div>
+
+            <div class="pronoun-types-grid">
+                <div class="pronoun-type-card">
+                    <h4>V2 = V3</h4>
+                    <p class="card-description">The 2nd and 3rd forms are the same / Вторая и третья формы совпадают</p>
+                    <ul class="examples-list">
+                        <li>buy → bought → <strong>bought</strong></li>
+                        <li>find → found → <strong>found</strong></li>
+                        <li>I have <strong>bought</strong> a new bike.</li>
+                    </ul>
+                </div>
+
+                <div class="pronoun-type-card">
+                    <h4>V2 ≠ V3</h4>
+                    <p class="card-description">The 3rd form is different / Третья форма отличается</p>
+                    <ul class="examples-list">
+                        <li>go → went → <strong>gone</strong></li>
+                        <li>see → saw → <strong>seen</strong></li>
+                        <li>She has <strong>gone</strong> home.</li>
+                    </ul>
+                </div>
+
+                <div class="pronoun-type-card">
+                    <h4>V1 = V2 = V3</h4>
+                    <p class="card-description">All three forms are the same / Все три формы одинаковые</p>
+                    <ul class="examples-list">
+                        <li>put → put → <strong>put</strong></li>
+                        <li>cut → cut → <strong>cut</strong></li>
+                        <li>I have <strong>cut</strong> my finger.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <p class="example-text">
+                    I / you / we / they <strong class="color-primary">have</strong> + V3 &nbsp;·&nbsp; he / she / it <strong class="color-primary">has</strong> + V3<br>
+                    <span class="color-text-muted">Часто вместе с: ever, never, just, already, yet</span>
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide: Exercise 6 — V3 quiz -->
+        <div class="slide">
+            <div class="decorative-star star-1">★</div>
+            <div class="decorative-star star-2">✦</div>
+            <div class="decorative-shape shape-square"></div>
+            <div class="decorative-shape shape-circle"></div>
+
+            <h1 class="title-decoration">Exercise 6</h1>
+            <h2>Third Form Quiz / Викторина: третья форма</h2>
+
+            <div class="info-box">
+                <p class="example-text">
+                    Choose the correct <strong class="color-primary">past participle (V3)</strong>!<br>
+                    <span class="color-text-muted">Выбери правильную <strong>третью форму (V3)</strong> глагола!</span>
+                </p>
+            </div>
+
+            <div class="category-selector">
+                <label class="category-label" for="ppCategory6">Choose Category:</label>
+                <select id="ppCategory6" class="category-select" onchange="ppQuiz6.setCategory(this.value)">
+                    <option value="0">The Most Important Ones</option>
+                    <option value="1">Movement &amp; Actions</option>
+                    <option value="2">Expanding Vocabulary</option>
+                    <option value="3">The Tricky Ones</option>
+                </select>
+            </div>
+
+            <div class="exercise-container">
+                <div class="score-board">
+                    <span>Correct: <strong id="ppScore6">0</strong>/<strong id="ppTotal6">0</strong></span>
+                    <span>Question <strong id="ppCurrent6">1</strong>/<strong id="ppMax6">0</strong></span>
+                    <button onclick="ppQuiz6.reset()" class="reset-btn">Reset</button>
+                </div>
+
+                <div class="current-word-display">
+                    <div id="ppWord6" class="current-word"></div>
+                    <div id="ppHint6" class="word-translation"></div>
+                </div>
+
+                <div id="ppOptions6" class="options-grid"></div>
+
+                <div class="question-navigation">
+                    <button onclick="ppQuiz6.prev()" class="nav-question-btn" id="ppPrev6">← Back</button>
+                    <button onclick="ppQuiz6.next()" class="nav-question-btn" id="ppNext6">Next →</button>
+                </div>
+
+                <div id="ppFeedback6"></div>
+            </div>
+        </div>
+
+        <!-- Slide: Exercise 7 — Present Perfect sentences -->
+        <div class="slide">
+            <div class="decorative-star star-1">★</div>
+            <div class="decorative-star star-2">✦</div>
+            <div class="decorative-shape shape-triangle"></div>
+            <div class="decorative-shape shape-square"></div>
+
+            <h1 class="title-decoration">Exercise 7</h1>
+            <h2>Present Perfect Sentences / Предложения в Present Perfect</h2>
+
+            <div class="info-box">
+                <p class="example-text">
+                    Complete the sentence: <strong class="color-primary">have / has + V3</strong><br>
+                    <span class="color-text-muted">Заверши предложение правильной <strong>третьей формой</strong> глагола!</span>
+                </p>
+            </div>
+
+            <div class="category-selector">
+                <label class="category-label" for="ppCategory7">Choose Category:</label>
+                <select id="ppCategory7" class="category-select" onchange="ppQuiz7.setCategory(this.value)">
+                    <option value="0">The Most Important Ones</option>
+                    <option value="1">Movement &amp; Actions</option>
+                    <option value="2">Expanding Vocabulary</option>
+                    <option value="3">The Tricky Ones</option>
+                </select>
+            </div>
+
+            <div class="exercise-container">
+                <div class="score-board">
+                    <span>Correct: <strong id="ppScore7">0</strong>/<strong id="ppTotal7">0</strong></span>
+                    <span>Question <strong id="ppCurrent7">1</strong>/<strong id="ppMax7">0</strong></span>
+                    <button onclick="ppQuiz7.reset()" class="reset-btn">Reset</button>
+                </div>
+
+                <div class="current-word-display">
+                    <div id="ppWord7" class="current-word current-sentence"></div>
+                    <div id="ppHint7" class="word-translation"></div>
+                </div>
+
+                <div id="ppOptions7" class="options-grid"></div>
+
+                <div class="question-navigation">
+                    <button onclick="ppQuiz7.prev()" class="nav-question-btn" id="ppPrev7">← Back</button>
+                    <button onclick="ppQuiz7.next()" class="nav-question-btn" id="ppNext7">Next →</button>
+                </div>
+
+                <div id="ppFeedback7"></div>
+            </div>
+        </div>
+
+        <!-- Slide: Exercise 8 — write the V3 -->
+        <div class="slide">
+            <div class="decorative-star star-1">★</div>
+            <div class="decorative-star star-2">✦</div>
+            <div class="decorative-shape shape-square"></div>
+            <div class="decorative-shape shape-circle"></div>
+
+            <h1 class="title-decoration">Exercise 8</h1>
+            <h2>Write the Third Form / Напиши третью форму</h2>
+
+            <div class="info-box">
+                <p class="example-text">
+                    Type the <strong class="color-primary">V3</strong> of every verb, then press <strong>Check</strong>.<br>
+                    <span class="color-text-muted">Впиши <strong>третью форму</strong> каждого глагола и нажми <strong>Check</strong>.</span>
+                </p>
+            </div>
+
+            <div class="category-selector">
+                <label class="category-label" for="ppCategory8">Choose Category:</label>
+                <select id="ppCategory8" class="category-select" onchange="ppWrite8.setCategory(this.value)">
+                    <option value="0">The Most Important Ones</option>
+                    <option value="1">Movement &amp; Actions</option>
+                    <option value="2">Expanding Vocabulary</option>
+                    <option value="3">The Tricky Ones</option>
+                </select>
+            </div>
+
+            <div class="exercise-container">
+                <div class="score-board">
+                    <span>Correct: <strong id="ppScore8">0</strong>/<strong id="ppTotal8">0</strong></span>
+                    <button onclick="ppWrite8.reset()" class="reset-btn">Reset</button>
+                </div>
+
+                <div class="forms-table" id="ppTable8">
+                    <div class="forms-row forms-head">
+                        <span>V1</span><span>V2</span><span>V3</span>
+                    </div>
+                </div>
+
+                <div class="choice-buttons">
+                    <button class="check-btn" onclick="ppWrite8.check()">Check / Проверить</button>
+                    <button class="hint-btn" onclick="ppWrite8.reveal()">Show answers / Показать ответы</button>
+                </div>
+
+                <div id="ppFeedback8"></div>
+            </div>
+        </div>
+
         <!-- Slide 11: Summary & Celebration -->
         <div class="slide">
             <div class="decorative-star star-1">★</div>
@@ -466,7 +672,7 @@
         <div class="navigation">
             <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">← Back</button>
             <span class="slide-counter">
-                <span id="currentSlide">1</span> of <span id="totalSlides">11</span>
+                <span id="currentSlide">1</span> of <span id="totalSlides">15</span>
             </span>
             <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Next →</button>
         </div>
@@ -2032,6 +2238,7 @@
 
         // Keyboard navigation
         document.addEventListener('keydown', function (e) {
+            if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return; // typing: don't switch slides
             if (e.key === 'ArrowLeft') changeSlide(-1);
             if (e.key === 'ArrowRight') changeSlide(1);
         });
@@ -2898,6 +3105,321 @@
             initExercise4();
             initExercise5();
         });
+    </script>
+    <!-- =================================================================
+         PAST PARTICIPLE (V3) PRACTICE — exercises 6, 7, 8
+         Uses irregularVerbs / verbCategories from the main script.
+         ================================================================= -->
+    <script>
+    (function () {
+        // Present Perfect sentence for every verb: [sentence, translation]
+        const ppSentences = {
+            'be': ["I have never _____ to London.", "Я никогда не был в Лондоне."],
+            'have': ["We have just _____ lunch.", "Мы только что пообедали."],
+            'do': ["She has already _____ her homework.", "Она уже сделала домашнее задание."],
+            'say': ["He has _____ sorry three times today.", "Сегодня он уже трижды извинился."],
+            'go': ["Mum has _____ to the shop.", "Мама ушла в магазин."],
+            'get': ["I have _____ a letter from my grandma.", "Я получил письмо от бабушки."],
+            'make': ["Dad has _____ pancakes for breakfast.", "Папа приготовил блины на завтрак."],
+            'know': ["I have _____ Tom since 2020.", "Я знаю Тома с 2020 года."],
+            'think': ["Have you _____ about your answer?", "Ты подумал над своим ответом?"],
+            'take': ["Someone has _____ my pencil!", "Кто-то взял мой карандаш!"],
+            'see': ["I have _____ this film twice.", "Я видел этот фильм дважды."],
+            'come': ["Look! Our guests have _____.", "Смотри! Наши гости пришли."],
+            'give': ["My friend has _____ me a present.", "Мой друг подарил мне подарок."],
+            'find': ["I have _____ my lost keys!", "Я нашёл потерянные ключи!"],
+            'tell': ["Has she _____ you the news?", "Она рассказала тебе новость?"],
+            'feel': ["I have never _____ so happy.", "Я никогда не чувствовал себя таким счастливым."],
+            'leave': ["The train has already _____.", "Поезд уже ушёл."],
+            'put': ["Where have you _____ my phone?", "Куда ты положил мой телефон?"],
+            'bring': ["Vadim has _____ his football to school.", "Вадим принёс в школу свой мяч."],
+            'begin': ["The lesson has just _____.", "Урок только что начался."],
+            'keep': ["She has _____ all her old toys.", "Она сохранила все свои старые игрушки."],
+            'hear': ["Have you _____ this song?", "Ты слышал эту песню?"],
+            'let': ["Mum has _____ us stay up late tonight.", "Мама разрешила нам сегодня лечь спать поздно."],
+            'meet': ["I have never _____ a famous person.", "Я никогда не встречал знаменитость."],
+            'read': ["I have _____ all the Harry Potter books.", "Я прочитал все книги о Гарри Поттере."],
+            'become': ["My brother has _____ a doctor.", "Мой брат стал врачом."],
+            'pay': ["Have you _____ for the tickets?", "Ты заплатил за билеты?"],
+            'beat': ["Our team has _____ them three times this year.", "В этом году наша команда обыграла их три раза."],
+            'dig': ["The dog has _____ a big hole in the garden.", "Собака выкопала большую яму в саду."],
+            'run': ["I have _____ five kilometres today.", "Сегодня я пробежал пять километров."],
+            'swim': ["Have you ever _____ in the sea?", "Ты когда-нибудь плавал в море?"],
+            'fly': ["I have never _____ in a plane.", "Я никогда не летал на самолёте."],
+            'drive': ["Dad has _____ this car for ten years.", "Папа водит эту машину уже десять лет."],
+            'ride': ["Have you ever _____ a horse?", "Ты когда-нибудь ездил верхом на лошади?"],
+            'throw': ["Who has _____ the ball over the fence?", "Кто перебросил мяч через забор?"],
+            'catch': ["The cat has _____ a mouse!", "Кошка поймала мышь!"],
+            'hold': ["She has never _____ a snake.", "Она никогда не держала в руках змею."],
+            'break': ["Oh no! I have _____ my glasses.", "О нет! Я разбил очки."],
+            'build': ["They have _____ a new school in our town.", "В нашем городе построили новую школу."],
+            'buy': ["Mum has _____ me new trainers.", "Мама купила мне новые кроссовки."],
+            'sell': ["We have _____ our old car.", "Мы продали нашу старую машину."],
+            'fight': ["The two cats have _____ again.", "Два кота снова подрались."],
+            'win': ["Our class has _____ the competition!", "Наш класс выиграл соревнование!"],
+            'lose': ["I have _____ my keys again.", "Я снова потерял ключи."],
+            'send': ["Have you _____ the message yet?", "Ты уже отправил сообщение?"],
+            'spend': ["I have _____ all my pocket money.", "Я потратил все карманные деньги."],
+            'stand': ["We have _____ in this queue for an hour.", "Мы стоим в этой очереди уже час."],
+            'sit': ["I have _____ here all morning.", "Я сижу здесь всё утро."],
+            'fall': ["Oh no, Ben has _____ off his bike!", "О нет, Бен упал с велосипеда!"],
+            'rise': ["Prices have _____ again.", "Цены снова выросли."],
+            'grow': ["Wow, you have _____ so much!", "Ого, как ты вырос!"],
+            'cut': ["I have _____ my finger.", "Я порезал палец."],
+            'hit': ["The ball has _____ the window!", "Мяч попал в окно!"],
+            'shut': ["Has anyone _____ the door?", "Кто-нибудь закрыл дверь?"],
+            'shoot': ["He has _____ a great video for his blog.", "Он снял отличное видео для своего блога."],
+            'sink': ["The old boat has _____.", "Старая лодка утонула."],
+            'swing': ["The door has _____ open in the wind.", "Дверь распахнулась от ветра."],
+            'stick': ["The gum has _____ to my shoe!", "Жвачка прилипла к моему ботинку!"],
+            'sweep': ["Have you _____ the floor yet?", "Ты уже подмёл пол?"],
+            'bend': ["Someone has _____ my spoon!", "Кто-то согнул мою ложку!"],
+            'write': ["I have _____ a letter to Santa.", "Я написал письмо Деду Морозу."],
+            'draw': ["Look! I have _____ a dragon.", "Смотри! Я нарисовал дракона."],
+            'speak': ["Have you _____ to your teacher?", "Ты поговорил со своим учителем?"],
+            'sing': ["She has _____ in a choir for two years.", "Она поёт в хоре уже два года."],
+            'ring': ["The bell has already _____.", "Звонок уже прозвенел."],
+            'drink': ["Who has _____ all the milk?", "Кто выпил всё молоко?"],
+            'eat': ["I have never _____ sushi.", "Я никогда не ел суши."],
+            'sleep': ["The baby has _____ for three hours.", "Малыш спит уже три часа."],
+            'wake': ["Shh! The baby has _____ up.", "Тсс! Малыш проснулся."],
+            'wear': ["I have never _____ a suit.", "Я никогда не носил костюм."],
+            'tear': ["Oh no, I have _____ my jeans!", "О нет, я порвал джинсы!"],
+            'steal': ["Someone has _____ my bike!", "Кто-то украл мой велосипед!"],
+            'choose': ["Have you _____ a book for the holidays?", "Ты выбрал книгу на каникулы?"],
+            'hide': ["Where have you _____ the chocolate?", "Куда ты спрятал шоколадку?"],
+            'show': ["Has she _____ you her new phone?", "Она показала тебе свой новый телефон?"],
+            'blow': ["The wind has _____ the leaves away.", "Ветер сдул листья."],
+            'lead': ["Our captain has _____ the team to victory.", "Наш капитан привёл команду к победе."],
+            'feed': ["Have you _____ the cat today?", "Ты сегодня покормил кота?"],
+            'bleed': ["My knee has _____ a little.", "Моя коленка немного кровоточила."],
+            'speed': ["A police car has just _____ past us.", "Мимо нас только что промчалась полицейская машина."],
+            'breed': ["Our neighbours have _____ rabbits for years.", "Наши соседи много лет разводят кроликов."],
+            'freeze': ["The lake has _____.", "Озеро замёрзло."],
+            'mean': ["This word has _____ different things over the years.", "Это слово в разные времена означало разное."],
+            'learn': ["I have _____ twenty new words today.", "Сегодня я выучил двадцать новых слов."],
+            'burn': ["Oh no! I have _____ the toast.", "О нет! Я сжёг тост."],
+            'shine': ["The sun has _____ all day.", "Солнце светило весь день."],
+            'lay': ["Dad has _____ the table for dinner.", "Папа накрыл на стол к ужину."],
+            'lend': ["I have _____ my bike to Max.", "Я одолжил свой велосипед Максу."],
+            'lean': ["Someone has _____ a ladder against the wall.", "Кто-то прислонил лестницу к стене."],
+            'spill': ["Oops! I have _____ my juice.", "Ой! Я пролил сок."],
+            'dream': ["I have always _____ of a puppy.", "Я всегда мечтал о щенке."],
+            'teach': ["Ms Smith has _____ us a lot this year.", "В этом году мисс Смит многому нас научила."],
+            'forget': ["I have _____ my homework at home!", "Я забыл домашнее задание дома!"],
+            'forgive': ["Has your sister _____ you?", "Сестра тебя простила?"],
+            'forbid': ["Mum has _____ us to play in the street.", "Мама запретила нам играть на улице."],
+            'understand': ["Have you _____ the rule?", "Ты понял правило?"],
+            'overcome': ["She has _____ her fear of dogs.", "Она преодолела свой страх перед собаками."],
+            'withdraw': ["Dad has _____ some money from the bank.", "Папа снял немного денег в банке."],
+            'mistake': ["I think you have _____ me for my brother.", "Кажется, вы приняли меня за моего брата."],
+            'awake': ["The noise has _____ the whole house.", "Шум разбудил весь дом."],
+            'shake': ["The earthquake has _____ the town.", "Землетрясение потрясло город."],
+            'bite': ["Ouch! A mosquito has _____ me.", "Ай! Меня укусил комар."],
+            'split': ["We have _____ the pizza into eight pieces.", "Мы разделили пиццу на восемь кусков."],
+            'spread': ["The news has _____ around the school.", "Новость разлетелась по всей школе."],
+            'quit': ["My uncle has _____ smoking.", "Мой дядя бросил курить."],
+            'hurt': ["Have you _____ your leg?", "Ты повредил ногу?"],
+            'cost': ["This trip has _____ us a lot of money.", "Эта поездка стоила нам много денег."],
+            'bet': ["I have _____ my friend that I can win.", "Я поспорил с другом, что смогу выиграть."],
+            'set': ["Have you _____ your alarm for tomorrow?", "Ты поставил будильник на завтра?"],
+            'upset': ["The bad news has _____ everyone.", "Плохие новости всех расстроили."],
+            'shrink': ["Oh no, my jumper has _____ in the wash!", "О нет, мой свитер сел после стирки!"],
+            'sting': ["A bee has _____ me!", "Меня ужалила пчела!"],
+            'stink': ["Your trainers have _____ all week!", "Твои кроссовки воняют всю неделю!"],
+            'swear': ["He has _____ to tell the truth.", "Он поклялся говорить правду."]
+        };
+
+        // Other accepted spellings of V3 (British / American)
+        const ppAlternatives = {
+            learnt: ['learned'], burnt: ['burned'], leant: ['leaned'], spilt: ['spilled'],
+            dreamt: ['dreamed'], got: ['gotten'], sped: ['speeded'], shone: ['shined']
+        };
+
+        const categoryKeys = Object.keys(verbCategories);
+        const verbsIn = (i) => getVerbsByCategory(categoryKeys[i]);
+        const esc = (t) => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+        // Three answer choices: V3 + two typical mistakes (V2, V1, V1+ed …)
+        function ppOptions(verb) {
+            const v3 = verb.pastParticiple;
+            const pool = [verb.past.split('/')[0], verb.infinitive, verb.infinitive + 'ed', verb.infinitive + 's'];
+            const wrong = [];
+            pool.forEach(o => { if (o !== v3 && !wrong.includes(o) && wrong.length < 2) wrong.push(o); });
+            return shuffleArray([v3, ...wrong]);
+        }
+
+        // ---------------------------------------------------------- multiple-choice quiz
+        function makeQuiz(n, buildQuestion) {
+            const $ = (id) => document.getElementById(id + n);
+            const state = { cat: 0, index: 0, score: 0, questions: [], answers: [] };
+
+            function load() {
+                state.questions = verbsIn(state.cat).map(buildQuestion);
+                state.answers = Array(state.questions.length).fill(null);
+                state.index = 0;
+                state.score = 0;
+                $('ppTotal').textContent = state.questions.length;
+                $('ppMax').textContent = state.questions.length;
+                $('ppScore').textContent = 0;
+                render();
+            }
+
+            function render() {
+                const q = state.questions[state.index];
+                const answer = state.answers[state.index];
+                $('ppWord').innerHTML = q.prompt;
+                $('ppHint').textContent = q.hint;
+                $('ppCurrent').textContent = state.index + 1;
+
+                const box = $('ppOptions');
+                box.innerHTML = '';
+                q.options.forEach(opt => {
+                    const el = document.createElement('div');
+                    el.className = 'option-card';
+                    el.textContent = opt;
+                    if (answer !== null) {
+                        el.classList.add('disabled');
+                        if (opt === q.correct) el.classList.add('correct');
+                        else if (opt === answer) el.classList.add('incorrect');
+                    } else {
+                        el.onclick = () => choose(opt);
+                    }
+                    box.appendChild(el);
+                });
+
+                const fb = $('ppFeedback');
+                if (answer === null) {
+                    fb.innerHTML = '';
+                } else {
+                    const ok = answer === q.correct;
+                    fb.innerHTML = `<div class="feedback ${ok ? 'correct' : 'incorrect'}">${ok ? 'Correct!' : 'Not quite!'} ${esc(q.explain)}</div>`;
+                    if (state.answers.every(a => a !== null)) {
+                        fb.innerHTML += `<div class="feedback-summary">Category completed! Score: ${state.score}/${state.questions.length}</div>`;
+                    }
+                }
+                $('ppPrev').disabled = state.index === 0;
+                $('ppNext').disabled = state.index === state.questions.length - 1;
+            }
+
+            function choose(opt) {
+                if (state.answers[state.index] !== null) return;
+                state.answers[state.index] = opt;
+                if (opt === state.questions[state.index].correct) {
+                    state.score++;
+                    $('ppScore').textContent = state.score;
+                }
+                render();
+            }
+
+            return {
+                load,
+                setCategory(v) { state.cat = parseInt(v, 10) || 0; load(); },
+                reset: load,
+                next() { if (state.index < state.questions.length - 1) { state.index++; render(); } },
+                prev() { if (state.index > 0) { state.index--; render(); } }
+            };
+        }
+
+        window.ppQuiz6 = makeQuiz(6, (verb) => ({
+            prompt: esc(verb.infinitive),
+            hint: `${verb.translation} · ${verb.infinitive} → ${verb.past} → ?`,
+            correct: verb.pastParticiple,
+            options: ppOptions(verb),
+            explain: `${verb.infinitive} → ${verb.past} → ${verb.pastParticiple}`
+        }));
+
+        window.ppQuiz7 = makeQuiz(7, (verb) => {
+            const [sentence, translation] = ppSentences[verb.infinitive] || [`I have _____ it.`, verb.translation];
+            return {
+                prompt: esc(sentence),
+                hint: `${translation} (${verb.infinitive})`,
+                correct: verb.pastParticiple,
+                options: ppOptions(verb),
+                explain: sentence.replace('_____', verb.pastParticiple)
+            };
+        });
+
+        // ---------------------------------------------------------- write the V3
+        window.ppWrite8 = (function () {
+            const state = { cat: 0 };
+            const table = () => document.getElementById('ppTable8');
+
+            function accepted(verb) {
+                const v3 = verb.pastParticiple.toLowerCase();
+                return [v3, ...(ppAlternatives[v3] || [])];
+            }
+
+            function load() {
+                const t = table();
+                t.querySelectorAll('.forms-row:not(.forms-head)').forEach(r => r.remove());
+                verbsIn(state.cat).forEach((verb, i) => {
+                    const row = document.createElement('div');
+                    row.className = 'forms-row';
+                    row.innerHTML = `
+                        <span class="forms-v1" title="${esc(verb.translation)}">${esc(verb.infinitive)}<small>${esc(verb.translation)}</small></span>
+                        <span class="forms-v2">${esc(verb.past)}</span>
+                        <input class="correction-input forms-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+                               aria-label="V3 of ${esc(verb.infinitive)}" data-i="${i}">`;
+                    t.appendChild(row);
+                });
+                document.getElementById('ppTotal8').textContent = verbsIn(state.cat).length;
+                document.getElementById('ppScore8').textContent = 0;
+                document.getElementById('ppFeedback8').innerHTML = '';
+            }
+
+            function check() {
+                const verbs = verbsIn(state.cat);
+                let score = 0, empty = 0;
+                table().querySelectorAll('.forms-input').forEach(inp => {
+                    const verb = verbs[+inp.dataset.i];
+                    const val = inp.value.trim().toLowerCase();
+                    inp.classList.remove('correct', 'incorrect');
+                    if (!val) { empty++; return; }
+                    if (accepted(verb).includes(val)) { inp.classList.add('correct'); score++; }
+                    else inp.classList.add('incorrect');
+                });
+                document.getElementById('ppScore8').textContent = score;
+                const total = verbs.length;
+                const msg = score === total
+                    ? `Excellent! All ${total} correct! / Отлично, всё верно!`
+                    : `${score}/${total} correct${empty ? ` · ${empty} empty / пустых: ${empty}` : ''}`;
+                document.getElementById('ppFeedback8').innerHTML =
+                    `<div class="feedback ${score === total ? 'correct' : 'incorrect'}">${msg}</div>`;
+            }
+
+            function reveal() {
+                const verbs = verbsIn(state.cat);
+                table().querySelectorAll('.forms-input').forEach(inp => {
+                    const verb = verbs[+inp.dataset.i];
+                    if (!accepted(verb).includes(inp.value.trim().toLowerCase())) {
+                        inp.value = verb.pastParticiple;
+                        inp.classList.remove('correct', 'incorrect');
+                        inp.classList.add('revealed');
+                    }
+                });
+            }
+
+            return {
+                load,
+                check,
+                reveal,
+                reset: load,
+                setCategory(v) { state.cat = parseInt(v, 10) || 0; load(); }
+            };
+        })();
+
+        document.addEventListener('DOMContentLoaded', () => {
+            ppQuiz6.load();
+            ppQuiz7.load();
+            ppWrite8.load();
+            // typing: arrow keys move the cursor (not the slides), Enter checks
+            document.getElementById('ppTable8').addEventListener('keydown', (e) => {
+                e.stopPropagation();
+                if (e.key === 'Enter') ppWrite8.check();
+            });
+        });
+    })();
     </script>
 </body>
 

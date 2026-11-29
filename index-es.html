@@ -1,683 +1,572 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Interactive English Lessons</title>
+    <title>Lecciones interactivas de español</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&subset=cyrillic,latin&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/styles.css">
+    <link rel="stylesheet" href="assets/englishplay-light.css?v=20261129">
 </head>
-<body> 
+<body>
     <!-- =================================
-    Navigation 
+    Navigation
     ================================= -->
-    <!-- <div class="nav-section">
-        <div class="container">
-            <div class="nav-content">
-                <div class="nav-buttons">
-                    <a href="./index-es.html" class="nav-btn active">Home</a>
-                    <a href="bookshelf.html" class="nav-btn">Bookshelf</a>
-                    <a href="https://yanaharcourt.dev/cambridge_voca/" class="nav-btn">Vocabulary</a>
-                
-                    <div class="language-switcher">
-                        <a href="./index.html" class="language-btn" title="Swith to English">
-                        <span class="language-text">EN</span>
-                        </a>
-                    </div>
-                </div>
-                
-                <button class="burger-btn" id="burgerBtn">
-                    <span class="burger-line"></span>
-                    <span class="burger-line"></span>
-                    <span class="burger-line"></span>
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <div class="mobile-menu" id="mobileMenu">
-        <div class="mobile-nav-links">
-            <a href="#" class="mobile-nav-btn active">Home</a>
-            <a href="bookshelf.html" class="mobile-nav-btn">Bookshelf</a>
-            <a href="https://yanaharcourt.dev/cambridge_voca/" class="mobile-nav-btn">Vocabulary</a>
-        </div>
-        <a href="./index-es.html" class="mobile-language-btn">ES</a>
-    </div>
-
-    <div class="menu-overlay" id="menuOverlay"></div> -->
-
     <nav class="nav" id="navbar">
-        <div class="nav-container">
-            <a href="./index-es.html" class="logo">
-                <img src="./assets/img/spanish.svg" alt="Logo" class="logo-image">
-                <!-- Yana -->
-            </a>
-            <ul class="nav-links">
-                <li><a href="./index-es.html" class="active">Home</a></li>
-                <li><a href="bookshelf.html">Bookshelf</a></li>
-                <li><a href="https://yanaharcourt.dev/cambridge_voca/">Vocabulary</a></li>
+        <a href="./index-es.html" class="nav-logo">
+            <img src="./assets/img/spanish.svg" alt="Logo">
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="./index-es.html" class="active">Home</a></li>
+            <li><a href="bookshelf.html">Bookshelf</a></li>
+            <li><a href="https://yanaharcourt.dev/cambridge_voca/">Vocabulary</a></li>
+        </ul>
+
+        <div class="language-switcher">
+            <button class="language-btn" aria-haspopup="true" aria-expanded="false">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/><path d="M2 12h20M12 2c2.5 2.7 3.8 6.1 3.8 10S14.5 19.3 12 22c-2.5-2.7-3.8-6.1-3.8-10S9.5 4.7 12 2Z" stroke="currentColor" stroke-width="1.5"/></svg>
+                <span class="language-text">ES</span>
+            </button>
+            <ul class="language-dropdown">
+                <li><a href="./index.html">EN</a></li>
+                <li><a href="./index-es.html" class="current">ES</a></li>
+                <li><a href="./index-fr.html">FR</a></li>
             </ul>
-            <!-- <ul class="nav-buttons">
-                <div class="language-switcher">
-                    <a href="./index-es.html" class="language-btn" title="Cambiar a Español">
-                        <span class="language-text">ES</span>
-                    </a>
-                </div>
-            </ul> -->
-            <ul class="nav-buttons">
-                <li class="language-switcher">
-                    <button class="language-btn" aria-haspopup="true">
-                    <span class="language-text">ES</span>
-                    </button>
-
-                    <ul class="language-dropdown">
-                        <li>
-                            <a href="./index.html">EN</a>
-                        </li>
-                        <li>
-                            <a href="./index-es.html">ES</a>
-                        </li>
-                        <li>
-                            <a href="./index-fr.html">FR</a>
-                        </li>
-                    </ul>
-                </li>
-            </ul>
-
-
-            <div class="mobile-menu" id="mobileMenu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
         </div>
-        <script>
-            const languageBtn = document.querySelector('.language-btn');
-                const languageSwitcher = document.querySelector('.language-switcher');
 
-                languageBtn.addEventListener('click', () => {
-                languageSwitcher.classList.toggle('open');
-                });
-
-                // закрытие по клику вне меню
-                document.addEventListener('click', (e) => {
-                if (!languageSwitcher.contains(e.target)) {
-                    languageSwitcher.classList.remove('open');
-                }
-                });
-
-        </script>
-
-            <div class="mobile-menu" id="mobileMenu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </div>
+        <button class="burger" id="burger" aria-label="Open menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
     </nav>
 
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mob-header">
+            <a href="./index-es.html"><img src="./assets/img/spanish.svg" alt="Logo"></a>
+            <button class="mob-close" id="mobClose" aria-label="Close menu">&#x2715;</button>
+        </div>
+        <a href="./index-es.html" class="mob-link active">Home</a>
+        <a href="bookshelf.html" class="mob-link">Bookshelf</a>
+        <a href="https://yanaharcourt.dev/cambridge_voca/" class="mob-link">Vocabulary</a>
+        <div class="mob-langs">
+            <a href="./index.html">EN</a>
+            <a href="./index-es.html" class="current">ES</a>
+            <a href="./index-fr.html">FR</a>
+        </div>
+    </div>
+
     <!-- =================================
-    Main 
+    Hero
+    ================================= -->
+    <section class="hero">
+        <h1>Seleccione una <em>presentación</em> para estudiar</h1>
+        <p class="tagline">Lecciones interactivas de español con ejercicios</p>
+    </section>
+
+    <!-- =================================
+    Main
     ================================= -->
     <div class="main-content">
         <div class="container">
-            <div class="intro-section">
-                <h2>Seleccione una presentación para estudiar</h2>
-            </div>
+            <div class="grammar-container">
+                <aside class="filters-container">
+                    <div class="topic-filters">
+                        <h3>Topics<span class="ru">Темы</span></h3>
+                        <div class="topic-list">
+                            <label class="topic-item">
+                                <input type="checkbox" checked class="topic-checkbox" data-topic="basics">
+                                <span class="topic-label">Greetings &amp; Basics<span class="ru">Приветствия и основы</span></span>
+                            </label>
+                            <label class="topic-item">
+                                <input type="checkbox" checked class="topic-checkbox" data-topic="grammar">
+                                <span class="topic-label">Grammar<span class="ru">Грамматика</span></span>
+                            </label>
+                            <label class="topic-item">
+                                <input type="checkbox" checked class="topic-checkbox" data-topic="verbs">
+                                <span class="topic-label">Verbs<span class="ru">Глаголы</span></span>
+                            </label>
+                            <label class="topic-item">
+                                <input type="checkbox" checked class="topic-checkbox" data-topic="people">
+                                <span class="topic-label">People &amp; Home<span class="ru">Люди и дом</span></span>
+                            </label>
+                            <label class="topic-item">
+                                <input type="checkbox" checked class="topic-checkbox" data-topic="city">
+                                <span class="topic-label">City &amp; Free Time<span class="ru">Город и досуг</span></span>
+                            </label>
+                            <label class="topic-item">
+                                <input type="checkbox" checked class="topic-checkbox" data-topic="school">
+                                <span class="topic-label">School<span class="ru">Школа</span></span>
+                            </label>
+                        </div>
+                    </div>
+                </aside>
+                <div class="grammar-content">
+                    <div class="search-container">
+                        <input type="search" class="search-input" id="searchInput" placeholder="Buscar tema… / Поиск по теме…" aria-label="Buscar tema">
+                    </div>
 
-            <div class="lessons-grid">
-                <!-- 000. Presentaciones y Saludos -->
-                <div class="lesson-card grammar" onclick="openLesson('./Spanish presentations/000. Presentaciones.html')">
-                    <h3 class="lesson-title">Presentaciones y Saludos</h3>
-                    <p class="lesson-description">Learn to introduce yourself and greet others. Master "¿Cómo te llamas?", "Me llamo...", nationalities, and where you're from (Soy de Ucrania).</p>
-                    <div class="lesson-topics">
-                        <span class="topic-tag">Greetings & Introductions</span>
-                        <span class="topic-tag">Countries & Nationalities</span>
-                        <span class="topic-tag">Soy de...</span>
-                    </div>
-                    <button class="lesson-button">Start Learning</button>
-                </div>
-                
-                <!-- Colores y Posesión -->
-                <div class="lesson-card grammar" onclick="openLesson('./Spanish presentations/001. Colores.html')">
-                    <h3 class="lesson-title">Colores y posesión</h3>
-                    <p class="lesson-description">Learn Spanish colors and how to express location. Master the pronunciation of C (hard [K] vs soft [S]) and use prepositions to describe where things are.</p>
-                    <div class="lesson-topics">
-                        <span class="topic-tag">CA/CO/CU vs CE/CI</span>
-                        <span class="topic-tag">Colors & Agreement</span>
-                        <span class="topic-tag">Prepositions of Place</span>
-                    </div>
-                    <button class="lesson-button">Start Learning</button>
-                </div>
-                
-                <!-- possessive-adjectives -->
-                <div class="lesson-card grammar" onclick="openLesson('./Spanish presentations/002. possessive-adjectives.html')">
-                    <h3 class="lesson-title">Possessive Adjectives</h3>
-                    <p class="lesson-description">Learn Spanish possessive adjectives to show ownership. Master the difference between one owner (mi, tu, su) and multiple owners (nuestro, vuestro) forms.</p>
-                    <div class="lesson-topics">
-                        <span class="topic-tag">Un poseedor</span>
-                        <span class="topic-tag">Varios poseedores</span>
-                        <span class="topic-tag">Gender & Number Agreement</span>
-                    </div>
-                    <button class="lesson-button">Start Learning</button>
-                </div>
+                    <div class="grammar-cards">
+                        <a class="grammar-card" href="./Spanish presentations/000. Presentaciones.html" data-topic="basics">
+                            <div class="card-header">
+                                <h3>Presentaciones y Saludos</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Learn to introduce yourself and greet others. Master "¿Cómo te llamas?", "Me llamo...", nationalities, and where you're from (Soy de Ucrania).</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="exercise-btn">Greetings & Introductions</span>
+                                <span class="exercise-btn">Countries & Nationalities</span>
+                                <span class="exercise-btn">Soy de...</span>
+                            </div>
+                        </a>
 
-                <!-- Artículos y Demostrativos -->
-                <div class="lesson-card grammar" onclick="openLesson('./Spanish presentations/003. Articulos-Demostrativos.html')">
-                    <h3 class="lesson-title">Artículos y Demostrativos</h3>
-                    <p class="lesson-description">Learn Spanish articles and demonstratives with animals. Master definite/indefinite articles (el/la/un/una) and demonstratives (este/ese/aquel) to point out specific things.</p>
-                    <div class="lesson-topics">
-                        <span class="topic-tag">Definite Articles (el/la/los/las)</span>
-                        <span class="topic-tag">Indefinite Articles (un/una/unos/unas)</span>
-                    </div>
-                    <button class="lesson-button">Start Learning</button>
-                </div>
+                        <a class="grammar-card" href="./Spanish presentations/001. Colores.html" data-topic="basics">
+                            <div class="card-header">
+                                <h3>Colores y posesión</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Learn Spanish colors and how to express location. Master the pronunciation of C (hard [K] vs soft [S]) and use prepositions to describe where things are.</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="exercise-btn">CA/CO/CU vs CE/CI</span>
+                                <span class="exercise-btn">Colors & Agreement</span>
+                                <span class="exercise-btn">Prepositions of Place</span>
+                            </div>
+                        </a>
 
-                <!-- La Familia -->
-                <div class="lesson-card grammar" onclick="openLesson('./Spanish presentations/004. La-Familia.html')">
-                    <h3 class="lesson-title">La Familia - Family Members</h3>
-                    <p class="lesson-description">Learn to name family members in Spanish and talk about your family. Master immediate family and extended family.</p>
-                    <div class="lesson-topics">
-                        <span class="topic-tag">Familia Cercana</span>
-                        <span class="topic-tag">Familia Extendida</span>
-                        <span class="topic-tag">Family Relationships</span>
-                    </div>
-                    <button class="lesson-button">Start Learning</button>
-                </div>
+                        <a class="grammar-card" href="./Spanish presentations/002. possessive-adjectives.html" data-topic="grammar">
+                            <div class="card-header">
+                                <h3>Possessive Adjectives</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Learn Spanish possessive adjectives to show ownership. Master the difference between one owner (mi, tu, su) and multiple owners (nuestro, vuestro) forms.</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="exercise-btn">Un poseedor</span>
+                                <span class="exercise-btn">Varios poseedores</span>
+                                <span class="exercise-btn">Gender & Number Agreement</span>
+                            </div>
+                        </a>
 
-                <!-- La Casa -->
-                <div class="lesson-card grammar" onclick="openLesson('./Spanish presentations/005. La-Casa.html')">
-                    <h3 class="lesson-title">La casa - House & Rooms</h3>
-                    <p class="lesson-description">Learn the names of rooms and furniture in Spanish. Describe your house and say what is located where using HAY.</p>
-                    <div class="lesson-topics">
-                        <span class="topic-tag">Rooms</span>
-                        <span class="topic-tag">Furniture</span>
-                        <span class="topic-tag">HAY construction</span>
-                    </div>
-                    <button class="lesson-button">Start Learning</button>
-                </div>
+                        <a class="grammar-card" href="./Spanish presentations/003. Articulos-Demostrativos.html" data-topic="grammar">
+                            <div class="card-header">
+                                <h3>Artículos y Demostrativos</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Learn Spanish articles and demonstratives with animals. Master definite/indefinite articles (el/la/un/una) and demonstratives (este/ese/aquel) to point out specific things.</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="exercise-btn">Definite Articles (el/la/los/las)</span>
+                                <span class="exercise-btn">Indefinite Articles (un/una/unos/unas)</span>
+                            </div>
+                        </a>
 
-                <!-- 006. Los Números y La Edad -->
-                <div class="lesson-card grammar" onclick="openLesson('./Spanish presentations/006. Los-Numeros.html')">
-                    <h3 class="lesson-title">Los Números 1-100 & La Edad</h3>
-                    <p class="lesson-description">Master numbers 1-100 and express age. Learn counting, basic math operations (más, menos), and how to say "Tengo 8 años"</p>
-                    <div class="lesson-topics">
-                        <span class="topic-tag">Numbers 1-100</span>
-                        <span class="topic-tag">Tengo + edad</span>
-                        <span class="topic-tag">Math Operations</span>
-                    </div>
-                    <button class="lesson-button">Start Learning</button>
-                </div>
+                        <a class="grammar-card" href="./Spanish presentations/004. La-Familia.html" data-topic="people">
+                            <div class="card-header">
+                                <h3>La Familia - Family Members</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Learn to name family members in Spanish and talk about your family. Master immediate family and extended family.</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="exercise-btn">Familia Cercana</span>
+                                <span class="exercise-btn">Familia Extendida</span>
+                                <span class="exercise-btn">Family Relationships</span>
+                            </div>
+                        </a>
 
-                <!-- 007. La Comida y Me Gusta -->
-                <div class="lesson-card grammar" onclick="openLesson('./Spanish presentations/007. La-Comida.html')">
-                    <h3 class="lesson-title">La Comida - Food & "Me Gusta"</h3>
-                    <p class="lesson-description">Learn food vocabulary and express your preferences. Master fruits, vegetables, meals, and how to say what you like/don't like with "me gusta/no me gusta".</p>
-                    <div class="lesson-topics">
-                        <span class="topic-tag">Frutas y Verduras</span>
-                        <span class="topic-tag">Comidas y Bebidas</span>
-                        <span class="topic-tag">Me gusta / No me gusta</span>
-                    </div>
-                    <button class="lesson-button">Start Learning</button>
-                </div>
+                        <a class="grammar-card" href="./Spanish presentations/005. La-Casa.html" data-topic="people">
+                            <div class="card-header">
+                                <h3>La casa - House & Rooms</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Learn the names of rooms and furniture in Spanish. Describe your house and say what is located where using HAY.</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="exercise-btn">Rooms</span>
+                                <span class="exercise-btn">Furniture</span>
+                                <span class="exercise-btn">HAY construction</span>
+                            </div>
+                        </a>
 
-                <!-- 008. La Ropa y El Tiempo -->
-                <div class="lesson-card grammar" onclick="openLesson('./Spanish presentations/008. La-Ropa.html')">
-                    <h3 class="lesson-title">La Ropa - Clothing & Weather</h3>
-                    <p class="lesson-description">Learn clothing vocabulary combined with weather and colors. Master what to wear in different weather conditions using "llevar" and describe your outfit.</p>
-                    <div class="lesson-topics">
-                        <span class="topic-tag">Clothing Vocabulary</span>
-                        <span class="topic-tag">Weather (hace frío/calor)</span>
-                        <span class="topic-tag">Llevar + Colors</span>
-                    </div>
-                    <button class="lesson-button">Start Learning</button>
-                </div>
+                        <a class="grammar-card" href="./Spanish presentations/006. Los-Numeros.html" data-topic="basics">
+                            <div class="card-header">
+                                <h3>Los Números 1-100 & La Edad</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Master numbers 1-100 and express age. Learn counting, basic math operations (más, menos), and how to say "Tengo 8 años"</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="exercise-btn">Numbers 1-100</span>
+                                <span class="exercise-btn">Tengo + edad</span>
+                                <span class="exercise-btn">Math Operations</span>
+                            </div>
+                        </a>
 
-                <!-- 009. El Cuerpo y La Salud -->
-                <div class="lesson-card grammar" onclick="openLesson('./Spanish presentations/009. El-Cuerpo.html')">
-                    <h3 class="lesson-title">El Cuerpo - Body Parts & Health</h3>
-                    <p class="lesson-description">Learn body parts and express health issues. Master "me duele/me duelen" to say what hurts and basic health expressions like "estoy enfermo".</p>
-                    <div class="lesson-topics">
-                        <span class="topic-tag">Body Parts</span>
-                        <span class="topic-tag">Me duele/duelen</span>
-                        <span class="topic-tag">Health Expressions</span>
-                    </div>
-                    <button class="lesson-button">Start Learning</button>
-                </div>
+                        <a class="grammar-card" href="./Spanish presentations/007. La-Comida.html" data-topic="people">
+                            <div class="card-header">
+                                <h3>La Comida - Food & "Me Gusta"</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Learn food vocabulary and express your preferences. Master fruits, vegetables, meals, and how to say what you like/don't like with "me gusta/no me gusta".</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="exercise-btn">Frutas y Verduras</span>
+                                <span class="exercise-btn">Comidas y Bebidas</span>
+                                <span class="exercise-btn">Me gusta / No me gusta</span>
+                            </div>
+                        </a>
 
-                <!-- 010. Los Días, Meses y Estaciones -->
-                <div class="lesson-card grammar" onclick="openLesson('./Spanish presentations/010. Dias-Meses.html')">
-                    <h3 class="lesson-title">Días, Meses y Estaciones</h3>
-                    <p class="lesson-description">Learn days of the week, months, and seasons. Master expressing dates (el 15 de mayo) and seasonal activities.</p>
-                    <div class="lesson-topics">
-                        <span class="topic-tag">Days of the Week</span>
-                        <span class="topic-tag">Months & Dates</span>
-                        <span class="topic-tag">Seasons</span>
-                    </div>
-                    <button class="lesson-button">Start Learning</button>
-                </div>
+                        <a class="grammar-card" href="./Spanish presentations/008. La-Ropa.html" data-topic="people">
+                            <div class="card-header">
+                                <h3>La Ropa - Clothing & Weather</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Learn clothing vocabulary combined with weather and colors. Master what to wear in different weather conditions using "llevar" and describe your outfit.</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="exercise-btn">Clothing Vocabulary</span>
+                                <span class="exercise-btn">Weather (hace frío/calor)</span>
+                                <span class="exercise-btn">Llevar + Colors</span>
+                            </div>
+                        </a>
 
-                <!-- 011. La Hora y La Rutina -->
-                <div class="lesson-card grammar" onclick="openLesson('./Spanish presentations/011. La-Hora.html')">
-                    <h3 class="lesson-title">La Hora - Time & Daily Routine</h3>
-                    <p class="lesson-description">Learn to tell time and describe your daily routine. Master "¿Qué hora es?" (What time is it?).</p>
-                    <div class="lesson-topics">
-                        <span class="topic-tag">¿Qué hora es?</span>
-                        <span class="topic-tag">Es la/Son las</span>
-                        <span class="topic-tag">Daily Routine</span>
-                    </div>
-                    <button class="lesson-button">Start Learning</button>
-                </div>
+                        <a class="grammar-card" href="./Spanish presentations/009. El-Cuerpo.html" data-topic="people">
+                            <div class="card-header">
+                                <h3>El Cuerpo - Body Parts & Health</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Learn body parts and express health issues. Master "me duele/me duelen" to say what hurts and basic health expressions like "estoy enfermo".</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="exercise-btn">Body Parts</span>
+                                <span class="exercise-btn">Me duele/duelen</span>
+                                <span class="exercise-btn">Health Expressions</span>
+                            </div>
+                        </a>
 
-                <!-- 012. Verbos -AR + Actividades -->
-                <div class="lesson-card grammar" onclick="openLesson('./Spanish presentations/012. Verbos-AR.html')">
-                    <h3 class="lesson-title">Verbos -AR - Present Tense</h3>
-                    <p class="lesson-description">Master -AR verbs in present tense with daily activities. Learn conjugation patterns (hablar, estudiar, trabajar) and express what you do every day.</p>
-                    <div class="lesson-topics">
-                        <span class="topic-tag">-AR Conjugation</span>
-                        <span class="topic-tag">Daily Activities</span>
-                        <span class="topic-tag">Yo/Tú/Él/Nosotros</span>
-                    </div>
-                    <button class="lesson-button">Start Learning</button>
-                </div>
+                        <a class="grammar-card" href="./Spanish presentations/010. Dias-Meses.html" data-topic="basics">
+                            <div class="card-header">
+                                <h3>Días, Meses y Estaciones</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Learn days of the week, months, and seasons. Master expressing dates (el 15 de mayo) and seasonal activities.</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="exercise-btn">Days of the Week</span>
+                                <span class="exercise-btn">Months & Dates</span>
+                                <span class="exercise-btn">Seasons</span>
+                            </div>
+                        </a>
 
-                <!-- 013. Verbos -ER/-IR + La Escuela -->
-                <div class="lesson-card grammar" onclick="openLesson('./Spanish presentations/013. Verbos-ER-IR.html')">
-                    <h3 class="lesson-title">Verbos -ER/-IR - Present Tense</h3>
-                    <p class="lesson-description">Master -ER and -IR verbs with school vocabulary. Learn conjugation patterns (comer, leer, escribir, vivir) and school-related actions.</p>
-                    <div class="lesson-topics">
-                        <span class="topic-tag">-ER/-IR Conjugation</span>
-                        <span class="topic-tag">School Actions</span>
-                        <span class="topic-tag">Regular Verbs</span>
-                    </div>
-                    <button class="lesson-button">Start Learning</button>
-                </div>
+                        <a class="grammar-card" href="./Spanish presentations/011. La-Hora.html" data-topic="basics">
+                            <div class="card-header">
+                                <h3>La Hora - Time & Daily Routine</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Learn to tell time and describe your daily routine. Master "¿Qué hora es?" (What time is it?).</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="exercise-btn">¿Qué hora es?</span>
+                                <span class="exercise-btn">Es la/Son las</span>
+                                <span class="exercise-btn">Daily Routine</span>
+                            </div>
+                        </a>
 
-                <!-- Los Verbos Regulares -->
-                <div class="lesson-card grammar" onclick="openLesson('./Spanish presentations/013. Conjugación_verbos_regulares.html')">
-                    <h3 class="lesson-title">Conjugación - AR, ER, IR</h3>
-                    <p class="lesson-description">Master regular verb conjugation in present tense. Learn -AR, -ER, -IR verb endings and irregular verbs (ser, estar, hacer, querer, poder).</p>
-                    <div class="lesson-topics">
-                        <span class="topic-tag">Verbos -AR</span>
-                        <span class="topic-tag">Verbos -ER / -IR</span>
-                        <span class="topic-tag">Irregulares (E→IE, O→UE)</span>
-                    </div>
-                    <button class="lesson-button">Start Learning</button>
-                </div>
+                        <a class="grammar-card" href="./Spanish presentations/012. Verbos-AR.html" data-topic="verbs">
+                            <div class="card-header">
+                                <h3>Verbos -AR - Present Tense</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Master -AR verbs in present tense with daily activities. Learn conjugation patterns (hablar, estudiar, trabajar) and express what you do every day.</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="exercise-btn">-AR Conjugation</span>
+                                <span class="exercise-btn">Daily Activities</span>
+                                <span class="exercise-btn">Yo/Tú/Él/Nosotros</span>
+                            </div>
+                        </a>
 
-                <!-- 014. Verbos Irregulares Básicos -->
-                <div class="lesson-card grammar" onclick="openLesson('./Spanish presentations/014. Verbos-Irregulares.html')">
-                    <h3 class="lesson-title">Verbos Irregulares Básicos</h3>
-                    <p class="lesson-description">Master essential irregular verbs. Learn IR (go), TENER (have), HACER (do/make), PODER (can), QUERER (want) - the most common verbs in Spanish.</p>
-                    <div class="lesson-topics">
-                        <span class="topic-tag">IR, TENER, HACER</span>
-                        <span class="topic-tag">PODER, QUERER</span>
-                        <span class="topic-tag">Irregular Patterns</span>
-                    </div>
-                    <button class="lesson-button">Start Learning</button>
-                </div>
+                        <a class="grammar-card" href="./Spanish presentations/013. Verbos-ER-IR.html" data-topic="verbs">
+                            <div class="card-header">
+                                <h3>Verbos -ER/-IR - Present Tense</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Master -ER and -IR verbs with school vocabulary. Learn conjugation patterns (comer, leer, escribir, vivir) and school-related actions.</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="exercise-btn">-ER/-IR Conjugation</span>
+                                <span class="exercise-btn">School Actions</span>
+                                <span class="exercise-btn">Regular Verbs</span>
+                            </div>
+                        </a>
 
-                <!-- 015. SER vs ESTAR -->
-                <div class="lesson-card grammar" onclick="openLesson('./Spanish presentations/015. Ser_estar.html')">
-                    <h3 class="lesson-title">Ser vs Estar</h3>
-                    <p class="lesson-description">Learn the difference between two Spanish verbs "to be" - SER for permanent qualities and ESTAR for temporary states.</p>
-                    <div class="lesson-topics">
-                        <span class="topic-tag">SER - Permanent</span>
-                        <span class="topic-tag">ESTAR - Temporary</span>
-                        <span class="topic-tag">Conjugations</span>
-                    </div>
-                    <button class="lesson-button">Start Learning</button>
-                </div>
+                        <a class="grammar-card" href="./Spanish presentations/013. Conjugación_verbos_regulares.html" data-topic="verbs">
+                            <div class="card-header">
+                                <h3>Conjugación - AR, ER, IR</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Master regular verb conjugation in present tense. Learn -AR, -ER, -IR verb endings and irregular verbs (ser, estar, hacer, querer, poder).</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="exercise-btn">Verbos -AR</span>
+                                <span class="exercise-btn">Verbos -ER / -IR</span>
+                                <span class="exercise-btn">Irregulares (E→IE, O→UE)</span>
+                            </div>
+                        </a>
 
-                <!-- 016. Presente Continuo -->
-                <div class="lesson-card grammar" onclick="openLesson('./Spanish presentations/016. Presente-Continuo.html')">
-                    <h3 class="lesson-title">Presente Continuo</h3>
-                    <p class="lesson-description">Learn to express actions happening now. Master "estar + gerundio" to say what you're doing right now.</p>
-                    <div class="lesson-topics">
-                        <span class="topic-tag">Estar + Gerundio</span>
-                        <span class="topic-tag">-ando/-iendo</span>
-                        <span class="topic-tag">¿Qué estás haciendo?</span>
-                    </div>
-                    <button class="lesson-button">Start Learning</button>
-                </div>
+                        <a class="grammar-card" href="./Spanish presentations/014. Verbos-Irregulares.html" data-topic="verbs">
+                            <div class="card-header">
+                                <h3>Verbos Irregulares Básicos</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Master essential irregular verbs. Learn IR (go), TENER (have), HACER (do/make), PODER (can), QUERER (want) - the most common verbs in Spanish.</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="exercise-btn">IR, TENER, HACER</span>
+                                <span class="exercise-btn">PODER, QUERER</span>
+                                <span class="exercise-btn">Irregular Patterns</span>
+                            </div>
+                        </a>
 
-                <!-- La Ciudad y Los Lugares -->
-                <div class="lesson-card grammar" onclick="openLesson('./Spanish presentations/017. la_ciudad.html')">
-                    <h3 class="lesson-title">La Ciudad y Los Lugares - City</h3>
-                    <p class="lesson-description">Learn places in the city and how to say where you're going. Master the verb IR, the contraction AL (a+el), and ask ¿Dónde está?</p>
-                    <div class="lesson-topics">
-                        <span class="topic-tag">Places (parque, cine, tienda)</span>
-                        <span class="topic-tag">IR A + lugar</span>
-                        <span class="topic-tag">A + EL = AL</span>
-                    </div>
-                    <button class="lesson-button">Start Learning</button>
-                </div>
+                        <a class="grammar-card" href="./Spanish presentations/015. Ser_estar.html" data-topic="grammar">
+                            <div class="card-header">
+                                <h3>Ser vs Estar</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Learn the difference between two Spanish verbs "to be" - SER for permanent qualities and ESTAR for temporary states.</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="exercise-btn">SER - Permanent</span>
+                                <span class="exercise-btn">ESTAR - Temporary</span>
+                                <span class="exercise-btn">Conjugations</span>
+                            </div>
+                        </a>
 
-                <!-- Los Transportes -->
-                <div class="lesson-card grammar" onclick="openLesson('./Spanish presentations/018. Los_Transportes.html')">
-                    <h3 class="lesson-title">Los Transportes - Transport</h3>
-                    <p class="lesson-description">Learn different types of transport and how to say how you travel. Master the verb IR, the preposition EN for transport, and ask ¿Cómo vas a...?</p>
-                    <div class="lesson-topics">
-                        <span class="topic-tag">Transport (coche, autobús, tren)</span>
-                        <span class="topic-tag">IR EN + transporte</span>
-                    </div>
-                    <button class="lesson-button">Start Learning</button>
-                </div>
+                        <a class="grammar-card" href="./Spanish presentations/016. Presente-Continuo.html" data-topic="verbs">
+                            <div class="card-header">
+                                <h3>Presente Continuo</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Learn to express actions happening now. Master "estar + gerundio" to say what you're doing right now.</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="exercise-btn">Estar + Gerundio</span>
+                                <span class="exercise-btn">-ando/-iendo</span>
+                                <span class="exercise-btn">¿Qué estás haciendo?</span>
+                            </div>
+                        </a>
 
-                <!-- Las Direcciones -->
-                <div class="lesson-card grammar" onclick="openLesson('./Spanish presentations/019. Las_Direcciones.html')">
-                    <h3 class="lesson-title">Las Direcciones - Directions</h3>
-                    <p class="lesson-description">Learn how to ask for and give directions in Spanish. Master basic directions, cardinal points, prepositions of place, and how to explain routes step by step.</p>
-                    <div class="lesson-topics">
-                        <span class="topic-tag">Directions</span>
-                        <span class="topic-tag">Prepositions</span>
-                    </div>
-                    <button class="lesson-button">Start Learning</button>
-                </div>
+                        <a class="grammar-card" href="./Spanish presentations/017. la_ciudad.html" data-topic="city">
+                            <div class="card-header">
+                                <h3>La Ciudad y Los Lugares - City</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Learn places in the city and how to say where you're going. Master the verb IR, the contraction AL (a+el), and ask ¿Dónde está?</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="exercise-btn">Places (parque, cine, tienda)</span>
+                                <span class="exercise-btn">IR A + lugar</span>
+                                <span class="exercise-btn">A + EL = AL</span>
+                            </div>
+                        </a>
 
-                <!-- Los Pasatiempos -->
-                <div class="lesson-card grammar" onclick="openLesson('./Spanish presentations/020. Los_Pasatiempos.html')">
-                    <h3 class="lesson-title">Los Pasatiempos - Hobbies</h3>
-                    <p class="lesson-description">Learn how to talk about hobbies and free time activities in Spanish. Master the difference between JUGAR (play sports), TOCAR (play instruments), and PRACTICAR (practice/do).</p>
-                    <div class="lesson-topics">
-                        <span class="topic-tag">JUGAR vs TOCAR vs PRACTICAR</span>
-                        <span class="topic-tag">Hobbies & Activities</span>
-                    </div>
-                    <button class="lesson-button">Start Learning</button>
-                </div>
+                        <a class="grammar-card" href="./Spanish presentations/018. Los_Transportes.html" data-topic="city">
+                            <div class="card-header">
+                                <h3>Los Transportes - Transport</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Learn different types of transport and how to say how you travel. Master the verb IR, the preposition EN for transport, and ask ¿Cómo vas a...?</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="exercise-btn">Transport (coche, autobús, tren)</span>
+                                <span class="exercise-btn">IR EN + transporte</span>
+                            </div>
+                        </a>
 
-                <!-- Preguntas y Ubicación -->
-                <div class="lesson-card grammar" onclick="openLesson('./Spanish presentations/021. Preguntas_y_Ubicacion.html')">
-                    <h3 class="lesson-title">Preguntas y Ubicación</h3>
-                    <p class="lesson-description">Learn how to ask questions in Spanish and describe where objects are located. Question words (Qué, Quién, Dónde) and prepositions of place (encima de, debajo de, dentro de).</p>
-                    <div class="lesson-topics">
-                        <span class="topic-tag">¿Qué? ¿Quién? ¿Dónde?</span>
-                        <span class="topic-tag">Prepositions of Place</span>
-                    </div>
-                    <button class="lesson-button">Start Learning</button>
-                </div>
+                        <a class="grammar-card" href="./Spanish presentations/019. Las_Direcciones.html" data-topic="city">
+                            <div class="card-header">
+                                <h3>Las Direcciones - Directions</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Learn how to ask for and give directions in Spanish. Master basic directions, cardinal points, prepositions of place, and how to explain routes step by step.</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="exercise-btn">Directions</span>
+                                <span class="exercise-btn">Prepositions</span>
+                            </div>
+                        </a>
 
-                <!-- Los Deportes -->
-                <div class="lesson-card grammar" onclick="openLesson('./Spanish presentations/022. Los_Deportes.html')">
-                    <h3 class="lesson-title">Los Deportes</h3>
-                    <p class="lesson-description">Learn how to talk about sports in Spanish. Master the verbs JUGAR AL, PRACTICAR, and HACER to describe different sports activities and physical exercises.</p>
-                    <div class="lesson-topics">
-                        <span class="topic-tag">Sports Vocabulary</span>
-                        <span class="topic-tag">JUGAR AL vs PRACTICAR vs HACER</span>
-                    </div>
-                    <button class="lesson-button">Start Learning</button>
-                </div>
+                        <a class="grammar-card" href="./Spanish presentations/020. Los_Pasatiempos.html" data-topic="city">
+                            <div class="card-header">
+                                <h3>Los Pasatiempos - Hobbies</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Learn how to talk about hobbies and free time activities in Spanish. Master the difference between JUGAR (play sports), TOCAR (play instruments), and PRACTICAR (practice/do).</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="exercise-btn">JUGAR vs TOCAR vs PRACTICAR</span>
+                                <span class="exercise-btn">Hobbies & Activities</span>
+                            </div>
+                        </a>
 
-                <!-- La Escuela - Las Asignaturas -->
-                <div class="lesson-card grammar" onclick="openLesson('./Spanish presentations/023. spanish-school-subjects.html')">
-                    <h3 class="lesson-title">La Escuela - School Subjects</h3>
-                    <p class="lesson-description">Learn how to talk about school subjects and your favorite classes in Spanish. Master the difference between ESTUDIAR (study a subject) and APRENDER (learn a skill).</p>
-                    <div class="lesson-topics">
-                        <span class="topic-tag">ESTUDIAR vs APRENDER</span>
-                        <span class="topic-tag">School Subjects</span>
-                        <span class="topic-tag">Mi asignatura favorita...</span>
-                    </div>
-                    <button class="lesson-button">Start Learning</button>
-                </div>
+                        <a class="grammar-card" href="./Spanish presentations/021. Preguntas_y_Ubicacion.html" data-topic="grammar">
+                            <div class="card-header">
+                                <h3>Preguntas y Ubicación</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Learn how to ask questions in Spanish and describe where objects are located. Question words (Qué, Quién, Dónde) and prepositions of place (encima de, debajo de, dentro de).</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="exercise-btn">¿Qué? ¿Quién? ¿Dónde?</span>
+                                <span class="exercise-btn">Prepositions of Place</span>
+                            </div>
+                        </a>
 
-                <!-- Los Útiles Escolares -->
-                <div class="lesson-card grammar" onclick="openLesson('./Spanish presentations/024. spanish-school-supplies.html')">
-                    <h3 class="lesson-title"><!-- Los Útiles Escolares -  -->School Supplies</h3>
-                    <p class="lesson-description">Learn the names of school supplies and how to say what you need or have. Master the verbs NECESITAR (need) and TENER (have)</p>
-                    <div class="lesson-topics">
-                        <span class="topic-tag">NECESITAR vs TENER</span>
-                        <span class="topic-tag">School Supplies</span>
-                        <span class="topic-tag">En mi mochila hay...</span>
-                    </div>
-                    <button class="lesson-button">Start Learning</button>
-                </div>
+                        <a class="grammar-card" href="./Spanish presentations/022. Los_Deportes.html" data-topic="city">
+                            <div class="card-header">
+                                <h3>Los Deportes</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Learn how to talk about sports in Spanish. Master the verbs JUGAR AL, PRACTICAR, and HACER to describe different sports activities and physical exercises.</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="exercise-btn">Sports Vocabulary</span>
+                                <span class="exercise-btn">JUGAR AL vs PRACTICAR vs HACER</span>
+                            </div>
+                        </a>
 
-                <!-- En la Clase -->
-                <div class="lesson-card grammar" onclick="openLesson('./Spanish presentations/025. spanish_classroom_presentation.html')">
-                    <h3 class="lesson-title">In the Classroom</h3>
-                    <p class="lesson-description">Learn classroom vocabulary and useful phrases for communicating in class. Master asking for permission and understanding teacher commands.</p>
-                    <div class="lesson-topics">
-                        <span class="topic-tag">Classroom Objects</span>
-                        <span class="topic-tag">¿Puedo...?</span>
-                        <span class="topic-tag">Useful Phrases</span>
+                        <a class="grammar-card" href="./Spanish presentations/023. spanish-school-subjects.html" data-topic="school">
+                            <div class="card-header">
+                                <h3>La Escuela - School Subjects</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Learn how to talk about school subjects and your favorite classes in Spanish. Master the difference between ESTUDIAR (study a subject) and APRENDER (learn a skill).</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="exercise-btn">ESTUDIAR vs APRENDER</span>
+                                <span class="exercise-btn">School Subjects</span>
+                                <span class="exercise-btn">Mi asignatura favorita...</span>
+                            </div>
+                        </a>
+
+                        <a class="grammar-card" href="./Spanish presentations/024. spanish-school-supplies.html" data-topic="school">
+                            <div class="card-header">
+                                <h3><!-- Los Útiles Escolares - -->School Supplies</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Learn the names of school supplies and how to say what you need or have. Master the verbs NECESITAR (need) and TENER (have)</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="exercise-btn">NECESITAR vs TENER</span>
+                                <span class="exercise-btn">School Supplies</span>
+                                <span class="exercise-btn">En mi mochila hay...</span>
+                            </div>
+                        </a>
+
+                        <a class="grammar-card" href="./Spanish presentations/025. spanish_classroom_presentation.html" data-topic="school">
+                            <div class="card-header">
+                                <h3>In the Classroom</h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Learn classroom vocabulary and useful phrases for communicating in class. Master asking for permission and understanding teacher commands.</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="exercise-btn">Classroom Objects</span>
+                                <span class="exercise-btn">¿Puedo...?</span>
+                                <span class="exercise-btn">Useful Phrases</span>
+                            </div>
+                        </a>
                     </div>
-                    <button class="lesson-button">Start Learning</button>
+
+                    <p class="no-results" id="noResults">No se encontró nada — prueba otra búsqueda.<br>Ничего не найдено — попробуй другой запрос или включи больше тем.</p>
                 </div>
-                
             </div>
         </div>
     </div>
 
-
     <script>
-        function openLesson(filename) {
-            window.location.href = filename;
+
+        // Nav: floating pill once the page is scrolled
+        const navbar = document.getElementById('navbar');
+        const onScroll = () => navbar.classList.toggle('scrolled', window.scrollY > 20);
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        // Language dropdown
+        const languageSwitcher = document.querySelector('.language-switcher');
+        const languageBtn = languageSwitcher.querySelector('.language-btn');
+        languageBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const open = languageSwitcher.classList.toggle('open');
+            languageBtn.setAttribute('aria-expanded', open);
+        });
+        document.addEventListener('click', (e) => {
+            if (!languageSwitcher.contains(e.target)) {
+                languageSwitcher.classList.remove('open');
+                languageBtn.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        // Mobile menu
+        const mobileMenu = document.getElementById('mobileMenu');
+        const setMenu = (open) => {
+            mobileMenu.classList.toggle('open', open);
+            document.body.classList.toggle('menu-open', open);
+        };
+        document.getElementById('burger').addEventListener('click', () => setMenu(true));
+        document.getElementById('mobClose').addEventListener('click', () => setMenu(false));
+        mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                setMenu(false);
+                languageSwitcher.classList.remove('open');
+            }
+        });
+
+
+        // Filters: level buttons, topic checkboxes, search
+        const cards = [...document.querySelectorAll('.grammar-card')];
+        const searchInput = document.getElementById('searchInput');
+        const noResults = document.getElementById('noResults');
+        let activeLevel = 'all';
+
+        function applyFilters() {
+            const q = searchInput.value.trim().toLowerCase();
+            const boxes = [...document.querySelectorAll('.topic-checkbox')];
+            const topics = new Set(boxes.filter(c => c.checked).map(c => c.dataset.topic));
+            let visible = 0;
+            cards.forEach(card => {
+                const okLevel = activeLevel === 'all' || card.dataset.level === activeLevel;
+                const okTopic = boxes.length === 0 || topics.has(card.dataset.topic);
+                const okText = !q || card.textContent.toLowerCase().includes(q);
+                const show = okLevel && okTopic && okText;
+                card.classList.toggle('hidden', !show);
+                if (show) visible++;
+            });
+            noResults.classList.toggle('show', visible === 0);
         }
 
-        // Add some interactive effects
-        document.addEventListener('DOMContentLoaded', function() {
-            const cards = document.querySelectorAll('.lesson-card');
-            
-            cards.forEach(card => {
-                card.addEventListener('mouseenter', function() {
-                    this.style.transform = 'translateY(-10px) rotate(1deg)';
-                });
-                
-                card.addEventListener('mouseleave', function() {
-                    this.style.transform = 'translateY(0) rotate(0)';
-                });
-                
-                // Add click animation
-                card.addEventListener('click', function() {
-                    this.style.transform = 'scale(0.98)';
-                    setTimeout(() => {
-                        this.style.transform = '';
-                    }, 150);
-                });
+        document.querySelectorAll('.level-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.level-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeLevel = btn.dataset.level;
+                applyFilters();
             });
         });
+        document.querySelectorAll('.topic-checkbox').forEach(cb => cb.addEventListener('change', applyFilters));
+        searchInput.addEventListener('input', applyFilters);
 
-        // Add floating animation to header icons
-        document.addEventListener('DOMContentLoaded', function() {
-            const floatingIcons = document.querySelectorAll('.floating-icon');
-            
-            floatingIcons.forEach((icon, index) => {
-                icon.style.animationDelay = `${index * 0.5}s`;
-            });
-        });
-    </script>
-
-    <!--  ==============================
-    Mobile Nav. menu
-    ============================== -->
-    <!-- <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const mobileMenuButton = document.getElementById('mobileMenu');
-            const navigationMenu = document.querySelector('.nav-links');
-            const navButtons = document.querySelector('.nav-buttons');
-            const languageSwitcher = document.querySelector('.language-switcher');
-
-            // Create mobile overlay
-            let mobileOverlay = document.querySelector('.mobile-overlay');
-            if (!mobileOverlay) {
-                mobileOverlay = document.createElement('div');
-                mobileOverlay.className = 'mobile-overlay';
-                document.body.appendChild(mobileOverlay);
-            }
-
-            // Check if elements exist
-            if (!mobileMenuButton || !navigationMenu) {
-                console.error('Mobile menu elements not found');
-                return;
-            }
-
-            // Toggle mobile menu
-            function toggleMobileMenu(e) {
-                e.preventDefault();
-                e.stopPropagation();
-
-                const isOpen = navigationMenu.classList.contains('mobile-active');
-
-                if (isOpen) {
-                    closeMobileMenu();
-                } else {
-                    openMobileMenu();
-                }
-            }
-
-            // Open mobile menu
-            function openMobileMenu() {
-                // Сначала показываем overlay
-                mobileOverlay.style.display = 'block';
-                mobileOverlay.classList.add('active');
-
-                // Затем активируем меню
-                navigationMenu.classList.add('mobile-active');
-                mobileMenuButton.classList.add('active');
-
-                // Show buttons and language switcher on mobile
-                if (navButtons) {
-                    navButtons.classList.add('mobile-active');
-                }
-                if (languageSwitcher) {
-                    languageSwitcher.classList.add('mobile-active');
-                }
-
-                // Prevent background scroll
-                document.body.style.overflow = 'hidden';
-            }
-
-            // Close mobile menu
-            function closeMobileMenu() {
-                navigationMenu.classList.remove('mobile-active');
-                mobileMenuButton.classList.remove('active');
-                mobileOverlay.classList.remove('active');
-
-                // Hide buttons and language switcher
-                if (navButtons) {
-                    navButtons.classList.remove('mobile-active');
-                }
-                if (languageSwitcher) {
-                    languageSwitcher.classList.remove('mobile-active');
-                }
-
-                // Restore background scroll
-                document.body.style.overflow = '';
-
-                // Hide overlay after animation
-                setTimeout(() => {
-                    if (!mobileOverlay.classList.contains('active')) {
-                        mobileOverlay.style.display = 'none';
-                    }
-                }, 300);
-            }
-
-            // Event listeners
-            mobileMenuButton.addEventListener('click', toggleMobileMenu);
-
-            // Close menu when clicking on navigation links
-            navigationMenu.addEventListener('click', function (e) {
-                if (e.target.tagName === 'A') {
-                    closeMobileMenu();
-                }
-            });
-
-            // Close menu when clicking on nav buttons
-            if (navButtons) {
-                navButtons.addEventListener('click', function (e) {
-                    if (e.target.tagName === 'A') {
-                        closeMobileMenu();
-                    }
-                });
-            }
-
-            // Close menu when clicking on overlay
-            mobileOverlay.addEventListener('click', closeMobileMenu);
-
-            // Close menu on window resize to desktop
-            window.addEventListener('resize', function () {
-                if (window.innerWidth > 768) {
-                    closeMobileMenu();
-                }
-            });
-
-            // Handle escape key
-            document.addEventListener('keydown', function (e) {
-                if (e.key === 'Escape' && navigationMenu.classList.contains('mobile-active')) {
-                    closeMobileMenu();
-                }
-            });
-
-            // Ensure overlay is properly hidden on page load
-            mobileOverlay.style.display = 'none';
-        });
-
-        // Navbar scroll effect (keep existing)
-        window.addEventListener('scroll', () => {
-            const navbar = document.getElementById('navbar');
-            if (navbar) {
-                if (window.scrollY > 100) {
-                    navbar.classList.add('scrolled');
-                } else {
-                    navbar.classList.remove('scrolled');
-                }
-            }
-        });
-    </script> -->
-
-    <script>
-        // Mobile Menu Toggle
-        document.addEventListener('DOMContentLoaded', function() {
-            const mobileMenu = document.getElementById('mobileMenu');
-            const navLinks = document.querySelector('.nav-links');
-            const navButtons = document.querySelector('.nav-buttons');
-            const languageSwitcher = document.querySelector('.language-switcher');
-            const body = document.body;
-
-            if (mobileMenu) {
-                mobileMenu.addEventListener('click', function() {
-                    this.classList.toggle('active');
-                    
-                    if (navLinks) navLinks.classList.toggle('mobile-active');
-                    if (navButtons) navButtons.classList.toggle('mobile-active');
-                    if (languageSwitcher) languageSwitcher.classList.toggle('mobile-active');
-                    
-                    // Prevent body scroll when menu is open
-                    if (this.classList.contains('active')) {
-                        body.style.overflow = 'hidden';
-                    } else {
-                        body.style.overflow = '';
-                    }
-                });
-            }
-
-            // Close menu when clicking on a link
-            const allNavLinks = document.querySelectorAll('.nav-links a, .nav-buttons a, .language-switcher a');
-            allNavLinks.forEach(link => {
-                link.addEventListener('click', function() {
-                    if (mobileMenu && mobileMenu.classList.contains('active')) {
-                        mobileMenu.classList.remove('active');
-                        if (navLinks) navLinks.classList.remove('mobile-active');
-                        if (navButtons) navButtons.classList.remove('mobile-active');
-                        if (languageSwitcher) languageSwitcher.classList.remove('mobile-active');
-                        body.style.overflow = '';
-                    }
-                });
-            });
-
-            // Close menu on ESC key
-            document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape' && mobileMenu && mobileMenu.classList.contains('active')) {
-                    mobileMenu.classList.remove('active');
-                    if (navLinks) navLinks.classList.remove('mobile-active');
-                    if (navButtons) navButtons.classList.remove('mobile-active');
-                    if (languageSwitcher) languageSwitcher.classList.remove('mobile-active');
-                    body.style.overflow = '';
-                }
+        // Cursor-follow glow on cards
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const r = card.getBoundingClientRect();
+                card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+                card.style.setProperty('--my', `${e.clientY - r.top}px`);
             });
         });
     </script>

@@ -6,111 +6,89 @@
     <title>Bookshelf - English Stories</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&subset=cyrillic,latin&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/styles.css">
+    <link rel="stylesheet" href="assets/englishplay-light.css?v=20261129">
 </head>
 <body>
     <!-- =================================
-    Navigation 
+    Navigation
     ================================= -->
-    <!-- <div class="nav-section">
-        <div class="container">
-            <div class="nav-content">
-                <div class="nav-buttons">
-                    <a href="./index.html" class="nav-btn">Home</a>
-                    <a href="bookshelf.html" class="nav-btn active">Bookshelf</a>
-                    <a href="https://yanaharcourt.dev/cambridge_voca/" class="nav-btn">Vocabulary</a>
-                
-                    <div class="language-switcher">
-                        <a href="./index-es.html" class="language-btn" title="Cambiar a Español">
-                            <span class="language-text">ES</span>
-                        </a>
-                    </div>
-                </div>
-                
-                <button class="burger-btn" id="burgerBtn">
-                    <span class="burger-line"></span>
-                    <span class="burger-line"></span>
-                    <span class="burger-line"></span>
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <div class="mobile-menu" id="mobileMenu">
-        <div class="mobile-nav-links">
-            <a href="./index.html" class="mobile-nav-btn">Home</a>
-            <a href="bookshelf.html" class="mobile-nav-btn active">Bookshelf</a>
-            <a href="https://yanaharcourt.dev/cambridge_voca/" class="mobile-nav-btn">Vocabulary</a>
-        </div>
-        <a href="./index-es.html" class="mobile-language-btn">ES</a>
-    </div>
-
-    <div class="menu-overlay" id="menuOverlay"></div> -->
-
     <nav class="nav" id="navbar">
-        <div class="nav-container">
-            <a href="./index.html" class="logo">
-                <img src="./assets/img/logo.png" alt="Logo" class="logo-image">
-                <!-- Yana -->
-            </a>
-            <ul class="nav-links">
-                <li><a href="./index.html">Home</a></li>
-                <li><a href="bookshelf.html" class="active">Bookshelf</a></li>
-                <li><a href="https://yanaharcourt.dev/cambridge_voca/">Vocabulary</a></li>
-            </ul>
-            <ul class="nav-buttons">
-                <div class="language-switcher">
-                    <a href="bookshelf.html" class="language-btn" title="Cambiar a Español">
-                        <span class="language-text">ES</span>
-                    </a>
-                </div>
-            </ul>
+        <a href="./index.html" class="nav-logo">
+            <img src="./assets/img/english.svg" alt="Logo">
+        </a>
 
-            <div class="mobile-menu" id="mobileMenu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
+        <ul class="nav-links">
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="bookshelf.html" class="active">Bookshelf</a></li>
+            <li><a href="https://yanaharcourt.dev/cambridge_voca/">Vocabulary</a></li>
+        </ul>
+
+        <div class="language-switcher">
+            <button class="language-btn" aria-haspopup="true" aria-expanded="false">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/><path d="M2 12h20M12 2c2.5 2.7 3.8 6.1 3.8 10S14.5 19.3 12 22c-2.5-2.7-3.8-6.1-3.8-10S9.5 4.7 12 2Z" stroke="currentColor" stroke-width="1.5"/></svg>
+                <span class="language-text">EN</span>
+            </button>
+            <ul class="language-dropdown">
+                <li><a href="./index.html">EN</a></li>
+                <li><a href="./index-es.html">ES</a></li>
+                <li><a href="./index-fr.html">FR</a></li>
+            </ul>
         </div>
+
+        <button class="burger" id="burger" aria-label="Open menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
     </nav>
+
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mob-header">
+            <a href="./index.html"><img src="./assets/img/english.svg" alt="Logo"></a>
+            <button class="mob-close" id="mobClose" aria-label="Close menu">&#x2715;</button>
+        </div>
+        <a href="./index.html" class="mob-link">Home</a>
+        <a href="bookshelf.html" class="mob-link active">Bookshelf</a>
+        <a href="https://yanaharcourt.dev/cambridge_voca/" class="mob-link">Vocabulary</a>
+        <div class="mob-langs">
+            <a href="./index.html">EN</a>
+            <a href="./index-es.html">ES</a>
+            <a href="./index-fr.html">FR</a>
+        </div>
+    </div>
+
     <!-- =================================
-    Main 
+    Hero
+    ================================= -->
+    <section class="hero">
+        <h1>Читай <em>истории</em> на английском</h1>
+        <p class="tagline">Короткие иллюстрированные книги для начинающих</p>
+    </section>
+
+    <!-- =================================
+    Main
     ================================= -->
     <div class="main-content">
         <div class="container">
-            <!-- <div class="intro-section">
-                <h2>Можешь выбрать уровень книги</h2>
-            </div>
-
-            <div class="level-filters">
-                <div class="level-filter active" data-level="all">All Levels</div>
-                <div class="level-filter" data-level="beginner">Beginner</div>
-                <div class="level-filter" data-level="elementary">Elementary</div>
-                <div class="level-filter" data-level="intermediate">Intermediate</div>
-                <div class="level-filter" data-level="advanced">Advanced</div>
-                <div class="level-filter" data-level="expert">Expert</div>
-            </div> -->
-
             <div class="books-grid" id="booksGrid">
                 <!-- Beginner Level Books -->
 
                 <!-- Vadim's Green Quest -->
                 <div class="book-card beginner" data-level="beginner">
                     <div class="book-cover">
-                        <div class="level-badge">Beginner</div>
+                        <img src="./assets/books img/Vadim's Green Quest/cover.png" alt="Vadim's Green Quest" loading="lazy">
                     </div>
+                    <span class="level-badge">Beginner</span>
                     <div class="book-content">
                         <h3 class="book-title">Vadim's Green Quest</h3>
                         <p class="book-description">
                             Join 9-year-old Vadim on his eco-adventure! After saving a bird, he learns about recycling, water conservation, and protecting nature...
                         </p>
                         <div class="book-stats">
-                            <div class="book-stat">⏱️ 15 min</div>
-                            <div class="book-stat">📄 19 pages</div>
-                            <div class="book-stat">🔤 ~250 words</div>
+                            <div class="book-stat">15 min</div>
+                            <div class="book-stat">19 pages</div>
+                            <div class="book-stat">~250 words</div>
                         </div>
                         <button class="read-button" onclick="openBook('./Bookshelf/00. vadims-green-quest.html')">Read Story</button>
                     </div>
@@ -119,17 +97,18 @@
                 <!-- Abigail Adams -->
                 <div class="book-card beginner" data-level="beginner">
                     <div class="book-cover">
-                        <div class="level-badge">Beginner</div>
+                        <img src="./assets/books img/Abigail-Adams/cover.png" alt="Abigail Adams" loading="lazy">
                     </div>
+                    <span class="level-badge">Beginner</span>
                     <div class="book-content">
                         <h3 class="book-title">Abigail Adams</h3>
                         <p class="book-description">
                             Meet Abigail Adams, the smart and brave First Lady! Learn about her life, her ideas for a better country, and how she helped shape America...
                         </p>
                         <div class="book-stats">
-                            <div class="book-stat">⏱️ 12 min</div>
-                            <div class="book-stat">📄 17 pages</div>
-                            <div class="book-stat">🔤 ~236 words</div>
+                            <div class="book-stat">12 min</div>
+                            <div class="book-stat">17 pages</div>
+                            <div class="book-stat">~236 words</div>
                         </div>
                         <button class="read-button" onclick="openBook('./Bookshelf/001. abigail-adams.html')">Read Story</button>
                     </div>
@@ -138,17 +117,18 @@
                 <!-- DONE Anna and the Dancing Goose -->
                 <div class="book-card beginner" data-level="beginner">
                     <div class="book-cover">
-                        <div class="level-badge">Beginner</div>
+                        <img src="./assets/books img/Anna-Dancing-Goose/cover.png" alt="Anna and the Dancing Goose" loading="lazy">
                     </div>
+                    <span class="level-badge">Beginner</span>
                     <div class="book-content">
                         <h3 class="book-title">Anna and the Dancing Goose</h3>
                         <p class="book-description">
                             Anna loves Easter and receives a special music box with a dancing goose inside. Her grandmother ...
                         </p>
                         <div class="book-stats">
-                            <div class="book-stat">⏱️ 14 min</div>
-                            <div class="book-stat">📄 17 pages</div>
-                            <div class="book-stat">🔤 ~291 words</div>
+                            <div class="book-stat">14 min</div>
+                            <div class="book-stat">17 pages</div>
+                            <div class="book-stat">~291 words</div>
                         </div>
                         <button class="read-button" onclick="openBook('./Bookshelf/002. anna-dancing-goose.html')">Read Story</button>
                     </div>
@@ -157,17 +137,18 @@
                 <!-- DONE Blizzard Blackout -->
                 <div class="book-card beginner" data-level="beginner">
                     <div class="book-cover">
-                        <div class="level-badge">Beginner</div>
+                        <img src="./assets/books img/Blizzard-blackout/cover.png" alt="Blizzard Blackout" loading="lazy">
                     </div>
+                    <span class="level-badge">Beginner</span>
                     <div class="book-content">
                         <h3 class="book-title">Blizzard Blackout</h3>
                         <p class="book-description">
                             When a winter storm causes a power outage, Ellie and her family find creative ways to stay warm and entertained without electricity...
                         </p>
                         <div class="book-stats">
-                            <div class="book-stat">⏱️ 10 min</div>
-                            <div class="book-stat">📄 17 pages</div>
-                            <div class="book-stat">🔤 ~204 words</div>
+                            <div class="book-stat">10 min</div>
+                            <div class="book-stat">17 pages</div>
+                            <div class="book-stat">~204 words</div>
                         </div>
                         <button class="read-button" onclick="openBook('./Bookshelf/003. blizzard-blackout.html')">Read Story</button>
                     </div>
@@ -176,17 +157,18 @@
                 <!-- DONE Brainstorm Bear -->
                 <div class="book-card beginner" data-level="beginner">
                     <div class="book-cover">
-                        <div class="level-badge">Beginner</div>
+                        <img src="./assets/books img/Brainstorm-Bear/cover.png" alt="Brainstorm Bear" loading="lazy">
                     </div>
+                    <span class="level-badge">Beginner</span>
                     <div class="book-content">
                         <h3 class="book-title">Brainstorm Bear</h3>
                         <p class="book-description">
                             The Miller family discovers a bear in their tree before a yard sale! Join Sam and his family as they brainstorm creative solutions to get it down...
                         </p>
                         <div class="book-stats">
-                            <div class="book-stat">⏱️ 11 min</div>
-                            <div class="book-stat">📄 18 pages</div>
-                            <div class="book-stat">🔤 ~225 words</div>
+                            <div class="book-stat">11 min</div>
+                            <div class="book-stat">18 pages</div>
+                            <div class="book-stat">~225 words</div>
                         </div>
                         <button class="read-button" onclick="openBook('./Bookshelf/004. brainstorm-bear.html')">Read Story</button>
                     </div>
@@ -195,17 +177,18 @@
                 <!-- DONE Brother Messy, Brother Neat -->
                 <div class="book-card beginner" data-level="beginner">
                     <div class="book-cover">
-                        <div class="level-badge">Beginner</div>
+                        <img src="./assets/books img/Brother-Messy-Neat/cover.png" alt="Brother Messy, Brother Neat" loading="lazy">
                     </div>
+                    <span class="level-badge">Beginner</span>
                     <div class="book-content">
                         <h3 class="book-title">Brother Messy, Brother Neat</h3>
                         <p class="book-description">
                             Pablo is messy, Nico is neat. When they must share a room, chaos erupts! Follow their hilarious journey to find a solution that works for both...
                         </p>
                         <div class="book-stats">
-                            <div class="book-stat">⏱️ 10 min</div>
-                            <div class="book-stat">📄 17 pages</div>
-                            <div class="book-stat">🔤 ~205 words</div>
+                            <div class="book-stat">10 min</div>
+                            <div class="book-stat">17 pages</div>
+                            <div class="book-stat">~205 words</div>
                         </div>
                         <button class="read-button" onclick="openBook('./Bookshelf/005. brother-messy-neat.html')">Read Story</button>
                     </div>
@@ -214,17 +197,18 @@
                 <!-- DONE Butterfly Café -->
                 <div class="book-card beginner" data-level="beginner">
                     <div class="book-cover">
-                        <div class="level-badge">Beginner</div>
+                        <img src="./assets/books img/Butterfly-Cafe/cover.png" alt="Butterfly Café" loading="lazy">
                     </div>
+                    <span class="level-badge">Beginner</span>
                     <div class="book-content">
                         <h3 class="book-title">Butterfly Café</h3>
                         <p class="book-description">
                             A young girl plants seeds and creates a special café for monarch butterflies! Watch as her garden grows and becomes a butterfly haven...
                         </p>
                         <div class="book-stats">
-                            <div class="book-stat">⏱️ 9 min</div>
-                            <div class="book-stat">📄 17 pages</div>
-                            <div class="book-stat">🔤 ~180 words</div>
+                            <div class="book-stat">9 min</div>
+                            <div class="book-stat">17 pages</div>
+                            <div class="book-stat">~180 words</div>
                         </div>
                         <button class="read-button" onclick="openBook('./Bookshelf/006. butterfly-cafe.html')">Read Story</button>
                     </div>
@@ -233,17 +217,18 @@
                 <!-- DONE City Falcons -->
                 <div class="book-card beginner" data-level="beginner">
                     <div class="book-cover">
-                        <div class="level-badge">Beginner</div>
+                        <img src="./assets/books img/City-Falcons/cover.png" alt="City Falcons" loading="lazy">
                     </div>
+                    <span class="level-badge">Beginner</span>
                     <div class="book-content">
                         <h3 class="book-title">City Falcons</h3>
                         <p class="book-description">
                             Meet Fran and Fred, city falcons raising their chicks on a bridge! Discover how people help keep these amazing birds safe with nest boxes and webcams...
                         </p>
                         <div class="book-stats">
-                            <div class="book-stat">⏱️ 10 min</div>
-                            <div class="book-stat">📄 17 pages</div>
-                            <div class="book-stat">🔤 ~208 words</div>
+                            <div class="book-stat">10 min</div>
+                            <div class="book-stat">17 pages</div>
+                            <div class="book-stat">~208 words</div>
                         </div>
                         <button class="read-button" onclick="openBook('./Bookshelf/007. city-falcons.html')">Read Story</button>
                     </div>
@@ -252,17 +237,18 @@
                 <!-- DONE The Day I Needed Help -->
                 <div class="book-card beginner" data-level="beginner">
                     <div class="book-cover">
-                        <div class="level-badge">Beginner</div>
+                        <img src="./assets/books img/Day-I-Needed-Help/cover.png" alt="The Day I Needed Help" loading="lazy">
                     </div>
+                    <span class="level-badge">Beginner</span>
                     <div class="book-content">
                         <h3 class="book-title">The Day I Needed Help</h3>
                         <p class="book-description">
                             A boy falls and hurts his ankle while following a butterfly in the woods. Meet the Search and Rescue team, including Goldie the rescue dog, who save the day...
                         </p>
                         <div class="book-stats">
-                            <div class="book-stat">⏱️ 11 min</div>
-                            <div class="book-stat">📄 13 pages</div>
-                            <div class="book-stat">🔤 ~232 words</div>
+                            <div class="book-stat">11 min</div>
+                            <div class="book-stat">13 pages</div>
+                            <div class="book-stat">~232 words</div>
                         </div>
                         <button class="read-button" onclick="openBook('./Bookshelf/008. day-needed-help.html')">Read Story</button>
                     </div>
@@ -271,18 +257,18 @@
                 <!-- DONE The Drum -->
                 <div class="book-card beginner" data-level="beginner">
                     <div class="book-cover">
-                        <div class="book-cover-icon"></div>
-                        <div class="level-badge">Beginner</div>
+                        <img src="./assets/books img/The-drum/Cover.png" alt="The Drum" loading="lazy">
                     </div>
+                    <span class="level-badge">Beginner</span>
                     <div class="book-content">
                         <h3 class="book-title">The Drum</h3>
                         <p class="book-description">
                             A poor Indian boy dreams of a drum. Through acts of kindness, he helps others and discovers that good deeds come back to you...
                         </p>
                         <div class="book-stats">
-                            <div class="book-stat">⏱️ 11 min</div>
-                            <div class="book-stat">📄 17 pages</div>
-                            <div class="book-stat">🔤 ~227 words</div>
+                            <div class="book-stat">11 min</div>
+                            <div class="book-stat">17 pages</div>
+                            <div class="book-stat">~227 words</div>
                         </div>
                         <button class="read-button" onclick="openBook('./Bookshelf/009. the-drum.html')">Read Story</button>
                     </div>
@@ -291,18 +277,18 @@
                 <!-- DONE The Empty Pot -->
                 <div class="book-card beginner" data-level="beginner">
                     <div class="book-cover">
-                        <div class="book-cover-icon"></div>
-                        <div class="level-badge">Beginner</div>
+                        <img src="./assets/books img/The-Empty-Pot/cover.png" alt="The Empty Pot" loading="lazy">
                     </div>
+                    <span class="level-badge">Beginner</span>
                     <div class="book-content">
                         <h3 class="book-title">The Empty Pot</h3>
                         <p class="book-description">
                             Chen receives a seed from the Emperor of China, but it won't grow. Learn how honesty helped him become the next emperor...
                         </p>
                         <div class="book-stats">
-                            <div class="book-stat">⏱️ 12 min</div>
-                            <div class="book-stat">📄 17 pages</div>
-                            <div class="book-stat">🔤 ~239 words</div>
+                            <div class="book-stat">12 min</div>
+                            <div class="book-stat">17 pages</div>
+                            <div class="book-stat">~239 words</div>
                         </div>
                         <button class="read-button" onclick="openBook('./Bookshelf/010. the-empty-pot.html')">Read Story</button>
                     </div>
@@ -311,18 +297,18 @@
                 <!-- DONE The Five Brothers -->
                 <div class="book-card beginner" data-level="beginner">
                     <div class="book-cover">
-                        <div class="book-cover-icon"></div>
-                        <div class="level-badge">Beginner</div>
+                        <img src="./assets/books img/The-Five-Brothers/cover.png" alt="The Five Brothers" loading="lazy">
                     </div>
+                    <span class="level-badge">Beginner</span>
                     <div class="book-content">
                         <h3 class="book-title">The Five Brothers</h3>
                         <p class="book-description">
                             Five Chinese brothers with special powers unite to save their youngest brother from the magistrate. A tale of family and teamwork...
                         </p>
                         <div class="book-stats">
-                            <div class="book-stat">⏱️ 13 min</div>
-                            <div class="book-stat">📄 17 pages</div>
-                            <div class="book-stat">🔤 ~266 words</div>
+                            <div class="book-stat">13 min</div>
+                            <div class="book-stat">17 pages</div>
+                            <div class="book-stat">~266 words</div>
                         </div>
                         <button class="read-button" onclick="openBook('./Bookshelf/011. the-five-brothers.html')">Read Story</button>
                     </div>
@@ -331,17 +317,18 @@
                 <!-- DONE My Bones -->
                 <div class="book-card beginner" data-level="beginner">
                     <div class="book-cover">
-                        <div class="level-badge">Beginner</div>
+                        <img src="./assets/books img/My-bones/cover.png" alt="My Bones" loading="lazy">
                     </div>
+                    <span class="level-badge">Beginner</span>
                     <div class="book-content">
                         <h3 class="book-title">My Bones</h3>
                         <p class="book-description">
                             Discover the amazing skeleton inside you! Learn about 206 bones, their shapes, and how they support and protect your body...
                         </p>
                         <div class="book-stats">
-                            <div class="book-stat">⏱️ 9 min</div>
-                            <div class="book-stat">📄 17 pages</div>
-                            <div class="book-stat">🔤 ~185 words</div>
+                            <div class="book-stat">9 min</div>
+                            <div class="book-stat">17 pages</div>
+                            <div class="book-stat">~185 words</div>
                         </div>
                         <button class="read-button" onclick="openBook('./Bookshelf/012. my-bones.html')">Read Story</button>
                     </div>
@@ -350,18 +337,18 @@
                 <!-- DONE Grounded to Earth -->
                 <div class="book-card beginner" data-level="beginner">
                     <div class="book-cover">
-                        <div class="book-cover-icon"></div>
-                        <div class="level-badge">Beginner</div>
+                        <img src="./assets/books img/Grounded-to-Earth/cover.png" alt="Grounded to Earth" loading="lazy">
                     </div>
+                    <span class="level-badge">Beginner</span>
                     <div class="book-content">
                         <h3 class="book-title">Grounded to Earth</h3>
                         <p class="book-description">
                             Zorb the alien wants to use Earth as a ball! When his parents teach him a lesson, he discovers the joy of friendship and playing kickball with human kids...
                         </p>
                         <div class="book-stats">
-                            <div class="book-stat">⏱️ 11 min</div>
-                            <div class="book-stat">📄 17 pages</div>
-                            <div class="book-stat">🔤 ~231 words</div>
+                            <div class="book-stat">11 min</div>
+                            <div class="book-stat">17 pages</div>
+                            <div class="book-stat">~231 words</div>
                         </div>
                         <button class="read-button" onclick="openBook('./Bookshelf/013. Grounded to Earth.html')">Read Story</button>
                     </div>
@@ -370,18 +357,18 @@
                 <!-- DONE Molly's New Home -->
                 <div class="book-card beginner" data-level="beginner">
                     <div class="book-cover">
-                        <div class="book-cover-icon"></div>
-                        <div class="level-badge">Beginner</div>
+                        <img src="./assets/books img/mollys-new-home/cover.png" alt="Molly's New Home" loading="lazy">
                     </div>
+                    <span class="level-badge">Beginner</span>
                     <div class="book-content">
                         <h3 class="book-title">Molly's New Home</h3>
                         <p class="book-description">
                             When Molly moves from the country to the city, she misses her old home. Everything changes when she meets Nina, a new friend who shows her the city...
                         </p>
                         <div class="book-stats">
-                            <div class="book-stat">⏱️ 10 min</div>
-                            <div class="book-stat">📄 17 pages</div>
-                            <div class="book-stat">🔤 ~207 words</div>
+                            <div class="book-stat">10 min</div>
+                            <div class="book-stat">17 pages</div>
+                            <div class="book-stat">~207 words</div>
                         </div>
                         <button class="read-button" onclick="openBook('./Bookshelf/014. mollys-new-home.html')">Read Story</button>
                     </div>
@@ -390,18 +377,18 @@
                 <!-- DONE My Eid al-Fitr -->
                 <div class="book-card beginner" data-level="beginner">
                     <div class="book-cover">
-                        <div class="book-cover-icon"></div>
-                        <div class="level-badge">Beginner</div>
+                        <img src="./assets/books img/My-Eid-al-Fitr/cover.png" alt="My Eid al-Fitr" loading="lazy">
                     </div>
+                    <span class="level-badge">Beginner</span>
                     <div class="book-content">
                         <h3 class="book-title">My Eid al-Fitr</h3>
                         <p class="book-description">
                             A heartwarming story about friendship and sharing! When a new neighbor arrives, a girl shares her Eid al-Fitr gifts and invites him to the Eid fair...
                         </p>
                         <div class="book-stats">
-                            <div class="book-stat">⏱️ 11 min</div>
-                            <div class="book-stat">📄 18 pages</div>
-                            <div class="book-stat">🔤 ~227 words</div>
+                            <div class="book-stat">11 min</div>
+                            <div class="book-stat">18 pages</div>
+                            <div class="book-stat">~227 words</div>
                         </div>
                         <button class="read-button" onclick="openBook('./Bookshelf/015. my-eid-al-fitr.html')">Read Story</button>
                     </div>
@@ -410,18 +397,18 @@
                 <!-- DONE Nami's Gifts -->
                 <div class="book-card beginner" data-level="beginner">
                     <div class="book-cover">
-                        <div class="book-cover-icon"></div>
-                        <div class="level-badge">Beginner</div>
+                        <img src="./assets/books img/Namis-Gifts/cover.png" alt="Nami's Gifts" loading="lazy">
                     </div>
+                    <span class="level-badge">Beginner</span>
                     <div class="book-content">
                         <h3 class="book-title">Nami's Gifts</h3>
                         <p class="book-description">
                             It's Nami's family tradition to make special gifts for everyone! She knows what each person loves, but what will she make for Aunt Hoshi?
                         </p>
                         <div class="book-stats">
-                            <div class="book-stat">⏱️ 11 min</div>
-                            <div class="book-stat">📄 17 pages</div>
-                            <div class="book-stat">🔤 ~220 words</div>
+                            <div class="book-stat">11 min</div>
+                            <div class="book-stat">17 pages</div>
+                            <div class="book-stat">~220 words</div>
                         </div>
                         <button class="read-button" onclick="openBook('./Bookshelf/016. namis-gifts.html')">Read Story</button>
                     </div>
@@ -430,18 +417,18 @@
                 <!-- DONE My First Library Card -->
                 <div class="book-card beginner" data-level="beginner">
                     <div class="book-cover">
-                        <div class="book-cover-icon"></div>
-                        <div class="level-badge">Beginner</div>
+                        <img src="./assets/books img/My-First-Library-Card/cover.png" alt="My First Library Card" loading="lazy">
                     </div>
+                    <span class="level-badge">Beginner</span>
                     <div class="book-content">
                         <h3 class="book-title">My First Library Card</h3>
                         <p class="book-description">
                             Follow a young girl's exciting journey as she gets her very first library card! Learn the steps to get a card and discover the joy of borrowing books and movies...
                         </p>
                         <div class="book-stats">
-                            <div class="book-stat">⏱️ 10 min</div>
-                            <div class="book-stat">📄 17 pages</div>
-                            <div class="book-stat">🔤 ~217 words</div>
+                            <div class="book-stat">10 min</div>
+                            <div class="book-stat">17 pages</div>
+                            <div class="book-stat">~217 words</div>
                         </div>
                         <button class="read-button" onclick="openBook('./Bookshelf/017. my-first-library-card.html')">Read Story</button>
                     </div>
@@ -450,18 +437,18 @@
                 <!-- DONE Statues in the Ice -->
                 <div class="book-card beginner" data-level="beginner">
                     <div class="book-cover">
-                        <div class="book-cover-icon"></div>
-                        <div class="level-badge">Beginner</div>
+                        <img src="./assets/books img/Statues-in-Ice/cover.png" alt="Statues in the Ice" loading="lazy">
                     </div>
+                    <span class="level-badge">Beginner</span>
                     <div class="book-content">
                         <h3 class="book-title">Statues in the Ice</h3>
                         <p class="book-description">
                             Discover the amazing world of ice sculptures! Learn how ice artists use special tools to create beautiful statues from giant blocks of ice...
                         </p>
                         <div class="book-stats">
-                            <div class="book-stat">⏱️ 12 min</div>
-                            <div class="book-stat">📄 19 pages</div>
-                            <div class="book-stat">🔤 ~215 words</div>
+                            <div class="book-stat">12 min</div>
+                            <div class="book-stat">19 pages</div>
+                            <div class="book-stat">~215 words</div>
                         </div>
                         <button class="read-button" onclick="openBook('./Bookshelf/018. statues-in-ice.html')">Read Story</button>
                     </div>
@@ -470,18 +457,18 @@
                 <!-- DONE Statues in the Sand -->
                 <div class="book-card beginner" data-level="beginner">
                     <div class="book-cover">
-                        <div class="book-cover-icon"></div>
-                        <div class="level-badge">Beginner</div>
+                        <img src="./assets/books img/Statues-in-the-Sand/cover.png" alt="Statues in the Sand" loading="lazy">
                     </div>
+                    <span class="level-badge">Beginner</span>
                     <div class="book-content">
                         <h3 class="book-title">Statues in the Sand</h3>
                         <p class="book-description">
                             Explore the amazing art of sand sculpting! Follow sand sculptors as they create animals, famous figures, and even cities completely out of sand...
                         </p>
                         <div class="book-stats">
-                            <div class="book-stat">⏱️ 10 min</div>
-                            <div class="book-stat">📄 17 pages</div>
-                            <div class="book-stat">🔤 ~208 words</div>
+                            <div class="book-stat">10 min</div>
+                            <div class="book-stat">17 pages</div>
+                            <div class="book-stat">~208 words</div>
                         </div>
                         <button class="read-button" onclick="openBook('./Bookshelf/019. statues-in-sand-book.html')">Read Story</button>
                     </div>
@@ -583,147 +570,53 @@
     </div>
 
     <script>
-        // function of: filtering books by level
-        document.addEventListener('DOMContentLoaded', function() {
-            const levelFilters = document.querySelectorAll('.level-filter');
-            const bookCards = document.querySelectorAll('.book-card');
-
-            levelFilters.forEach(filter => {
-                filter.addEventListener('click', function() {
-                    levelFilters.forEach(f => f.classList.remove('active'));
-                    this.classList.add('active');
-                    
-                    const selectedLevel = this.getAttribute('data-level');
-                    bookCards.forEach(card => {
-                        if (selectedLevel === 'all' || card.getAttribute('data-level') === selectedLevel) {
-                            card.style.display = 'flex';
-                            card.style.animation = 'fadeIn 0.5s ease-in-out';
-                        } else {
-                            card.style.display = 'none';
-                        }
-                    });
-                });
-            });
-
-            // function of: hover animation for cards
-            bookCards.forEach(card => {
-                card.addEventListener('mouseenter', function() {
-                    if (!this.classList.contains('coming-soon')) {
-                        this.style.transform = 'translateY(-10px) rotate(1deg)';
-                    }
-                });
-                
-                card.addEventListener('mouseleave', function() {
-                    this.style.transform = 'translateY(0) rotate(0)';
-                });
-            });
-        });
-
-        // function of: opening a book
         function openBook(path) {
             window.open(path, '_blank');
         }
 
-        // function of: fade-in animation
-        const style = document.createElement('style');
-        style.textContent = `
-            @keyframes fadeIn {
-                from { opacity: 0; transform: translateY(20px); }
-                to { opacity: 1; transform: translateY(0); }
-            }
-        `;
-        document.head.appendChild(style);
-    </script>
+        // Nav: floating pill once the page is scrolled
+        const navbar = document.getElementById('navbar');
+        const onScroll = () => navbar.classList.toggle('scrolled', window.scrollY > 20);
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
 
-    <!-- =================================
-    Mobile Menu 
-    ================================= -->
-    <!-- <script>
-        const burgerBtn = document.getElementById('burgerBtn');
+        // Language dropdown
+        const languageSwitcher = document.querySelector('.language-switcher');
+        const languageBtn = languageSwitcher.querySelector('.language-btn');
+        languageBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const open = languageSwitcher.classList.toggle('open');
+            languageBtn.setAttribute('aria-expanded', open);
+        });
+        document.addEventListener('click', (e) => {
+            if (!languageSwitcher.contains(e.target)) {
+                languageSwitcher.classList.remove('open');
+                languageBtn.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        // Mobile menu
         const mobileMenu = document.getElementById('mobileMenu');
-        const menuOverlay = document.getElementById('menuOverlay');
-        const body = document.body;
-
-        function toggleMenu() {
-            burgerBtn.classList.toggle('active');
-            mobileMenu.classList.toggle('active');
-            menuOverlay.classList.toggle('active');
-            
-            if (mobileMenu.classList.contains('active')) {
-                body.style.overflow = 'hidden';
-            } else {
-                body.style.overflow = '';
-            }
-        }
-
-        burgerBtn.addEventListener('click', toggleMenu);
-        menuOverlay.addEventListener('click', toggleMenu);
-
-        const mobileNavBtns = document.querySelectorAll('.mobile-nav-btn');
-        mobileNavBtns.forEach(btn => {
-            btn.addEventListener('click', function(e) {
-                mobileNavBtns.forEach(b => b.classList.remove('active'));
-                this.classList.add('active');
-                toggleMenu();
-            });
-        });
-
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape' && mobileMenu.classList.contains('active')) {
-                toggleMenu();
+        const setMenu = (open) => {
+            mobileMenu.classList.toggle('open', open);
+            document.body.classList.toggle('menu-open', open);
+        };
+        document.getElementById('burger').addEventListener('click', () => setMenu(true));
+        document.getElementById('mobClose').addEventListener('click', () => setMenu(false));
+        mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                setMenu(false);
+                languageSwitcher.classList.remove('open');
             }
         });
-    </script> -->
 
-    <script>
-        // Mobile Menu Toggle
-        document.addEventListener('DOMContentLoaded', function() {
-            const mobileMenu = document.getElementById('mobileMenu');
-            const navLinks = document.querySelector('.nav-links');
-            const navButtons = document.querySelector('.nav-buttons');
-            const languageSwitcher = document.querySelector('.language-switcher');
-            const body = document.body;
-
-            if (mobileMenu) {
-                mobileMenu.addEventListener('click', function() {
-                    this.classList.toggle('active');
-                    
-                    if (navLinks) navLinks.classList.toggle('mobile-active');
-                    if (navButtons) navButtons.classList.toggle('mobile-active');
-                    if (languageSwitcher) languageSwitcher.classList.toggle('mobile-active');
-                    
-                    // Prevent body scroll when menu is open
-                    if (this.classList.contains('active')) {
-                        body.style.overflow = 'hidden';
-                    } else {
-                        body.style.overflow = '';
-                    }
-                });
-            }
-
-            // Close menu when clicking on a link
-            const allNavLinks = document.querySelectorAll('.nav-links a, .nav-buttons a, .language-switcher a');
-            allNavLinks.forEach(link => {
-                link.addEventListener('click', function() {
-                    if (mobileMenu && mobileMenu.classList.contains('active')) {
-                        mobileMenu.classList.remove('active');
-                        if (navLinks) navLinks.classList.remove('mobile-active');
-                        if (navButtons) navButtons.classList.remove('mobile-active');
-                        if (languageSwitcher) languageSwitcher.classList.remove('mobile-active');
-                        body.style.overflow = '';
-                    }
-                });
-            });
-
-            // Close menu on ESC key
-            document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape' && mobileMenu && mobileMenu.classList.contains('active')) {
-                    mobileMenu.classList.remove('active');
-                    if (navLinks) navLinks.classList.remove('mobile-active');
-                    if (navButtons) navButtons.classList.remove('mobile-active');
-                    if (languageSwitcher) languageSwitcher.classList.remove('mobile-active');
-                    body.style.overflow = '';
-                }
+        // Cursor-follow glow on lesson cards
+        document.querySelectorAll('.lesson-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const r = card.getBoundingClientRect();
+                card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+                card.style.setProperty('--my', `${e.clientY - r.top}px`);
             });
         });
     </script>
