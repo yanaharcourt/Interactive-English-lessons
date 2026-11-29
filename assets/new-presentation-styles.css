@@ -2017,3 +2017,326 @@ PRINT STYLES
         transform: scale(1.1);
     }
 }
+
+/* =================================================================
+   IRREGULAR VERBS PRESENTATION
+   Флеш-карточки, выбор категории, drag & drop, память, прогресс, истории
+   ================================================================= */
+
+/* ---------- Выбор категории ---------- */
+.category-selector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    margin: var(--space-sm) 0;
+    position: relative;
+    z-index: 10;
+}
+
+.category-label {
+    font-size: var(--fs-md);
+    font-weight: 700;
+    color: var(--color-text-dark);
+}
+
+.category-select {
+    padding: 0.625rem var(--space-sm);
+    border: 3px solid var(--color-accent);
+    border-radius: var(--radius-md);
+    background: var(--color-bg-white);
+    color: var(--color-text-dark);
+    font-family: var(--font-primary);
+    font-size: var(--fs-md);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.category-select:focus {
+    outline: none;
+    box-shadow: var(--shadow-md);
+}
+
+/* ---------- Флеш-карточки: три в ряд, высокие, крупный шрифт ---------- */
+.flashcards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-md);
+    margin: var(--space-md) 0;
+    position: relative;
+    z-index: 10;
+}
+
+.flashcard {
+    height: 15rem;
+    cursor: pointer;
+    perspective: 1000px;
+    position: relative;
+    transition: transform var(--transition-medium);
+}
+
+.flashcard:hover {
+    transform: translateY(-5px);
+}
+
+.flashcard-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.flashcard.flipped .flashcard-inner {
+    transform: rotateY(180deg);
+}
+
+.flashcard-front,
+.flashcard-back {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: var(--space-md);
+    border: 3px solid var(--color-accent);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-sm);
+    backface-visibility: hidden;
+    transition: box-shadow var(--transition-medium);
+}
+
+.flashcard:hover .flashcard-front,
+.flashcard:hover .flashcard-back {
+    box-shadow: var(--shadow-md);
+}
+
+.flashcard-front {
+    background: var(--color-bg-white);
+}
+
+.flashcard-back {
+    background: var(--color-border-light);
+    transform: rotateY(180deg);
+}
+
+.verb-infinitive {
+    font-size: var(--fs-3xl);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-text-dark);
+    margin-bottom: var(--space-xs);
+}
+
+.verb-translation {
+    font-size: var(--fs-xl);
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+.verb-forms {
+    font-size: var(--fs-xl);
+    line-height: 1.5;
+    text-align: center;
+    color: var(--color-text-dark);
+}
+
+.past-form {
+    font-weight: 700;
+    color: var(--color-error);
+    margin-bottom: var(--space-xs);
+}
+
+.past-participle {
+    font-weight: 700;
+    color: var(--color-success);
+}
+
+/* ---------- Упражнения: текущее предложение, блокировка, обратная связь ---------- */
+.current-word.current-sentence {
+    font-size: var(--fs-xl);
+    line-height: 1.4;
+}
+
+.option-card.disabled {
+    pointer-events: none;
+}
+
+.feedback-summary {
+    background: var(--color-success-light);
+    color: var(--color-success);
+    border: 2px solid var(--color-success);
+    border-radius: var(--radius-md);
+    padding: var(--space-sm);
+    margin-top: var(--space-sm);
+    text-align: center;
+    font-size: var(--fs-lg);
+    font-weight: 700;
+}
+
+/* ---------- Drag & Drop: глаголы -> формы прошедшего времени ---------- */
+.drop-zones {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-sm);
+    margin: var(--space-sm) 0;
+}
+
+.drop-zones .drop-zone {
+    min-height: 7.5rem;
+    justify-content: center;
+    align-items: center;
+    background: var(--color-bg-white);
+    font-size: var(--fs-lg);
+}
+
+.drop-zones .drop-zone.drag-over {
+    border-color: var(--color-accent);
+    background: var(--color-border-light);
+    transform: scale(1.02);
+}
+
+.drop-zone.correct {
+    border-style: solid;
+    border-color: var(--color-success);
+    background: var(--color-success-light);
+}
+
+.drop-zone.incorrect {
+    border-color: var(--color-error);
+    background: var(--color-error-light);
+    animation: shake 0.6s ease;
+}
+
+.drop-zone small {
+    color: var(--color-text-light);
+    font-size: var(--fs-sm);
+}
+
+/* ---------- Memory: две колонки и недостающее состояние ---------- */
+.match-column {
+    background: var(--color-bg-white);
+    border: 2px solid var(--color-border-light);
+    border-radius: var(--radius-2xl);
+    padding: var(--space-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.match-item.incorrect {
+    background: var(--color-error-light);
+    border-color: var(--color-error);
+    animation: shake 0.5s ease;
+}
+
+/* ---------- Прогресс-бар (элемент <progress>, без инлайн-стилей) ---------- */
+.progress-container {
+    background: var(--color-bg-white);
+    border: 3px solid var(--color-accent);
+    border-radius: var(--radius-xl);
+    padding: var(--space-md);
+    margin: var(--space-md) 0;
+    position: relative;
+    z-index: 10;
+    box-shadow: var(--shadow-sm);
+}
+
+.progress-bar {
+    display: block;
+    width: 100%;
+    height: 1.25rem;
+    border: none;
+    border-radius: var(--radius-md);
+    background: var(--color-border-light);
+    overflow: hidden;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.progress-bar::-webkit-progress-bar {
+    background: var(--color-border-light);
+    border-radius: var(--radius-md);
+}
+
+.progress-bar::-webkit-progress-value {
+    background: var(--color-success);
+    border-radius: var(--radius-md);
+    transition: width var(--transition-slow);
+}
+
+.progress-bar::-moz-progress-bar {
+    background: var(--color-success);
+    border-radius: var(--radius-md);
+}
+
+.progress-text {
+    text-align: center;
+    font-weight: 700;
+    color: var(--color-text-dark);
+    margin: var(--space-xs) 0 0;
+}
+
+/* ---------- История: выпадающий список вариантов ---------- */
+.story-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 8rem;
+    padding: var(--space-xs);
+    background: var(--color-bg-white);
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    z-index: 1000;
+    display: none;
+}
+
+.story-dropdown.show {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.dropdown-option {
+    display: block;
+    width: 100%;
+    padding: 0.5rem var(--space-sm);
+    background: var(--color-bg-light);
+    border: none;
+    border-radius: var(--radius-sm);
+    color: var(--color-text-dark);
+    font-family: var(--font-primary);
+    font-size: var(--fs-base);
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.dropdown-option:hover {
+    background: var(--color-accent);
+    color: var(--color-bg-white);
+    transform: translateY(-1px);
+}
+
+/* ---------- Адаптив для блока Irregular Verbs ---------- */
+@media (max-width: 1024px) {
+    .flashcards-grid,
+    .drop-zones {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .flashcards-grid,
+    .drop-zones,
+    .match-exercise {
+        grid-template-columns: 1fr;
+    }
+
+    .category-selector {
+        flex-direction: column;
+    }
+}

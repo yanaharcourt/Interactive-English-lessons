@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Cloze — слово до и после пропуска</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/new-presentation-styles.css">
+</head>
+
+<body>
+    <div class="presentation">
+        <!-- Слайд 1 -->
+        <div class="slide active">
+            <div class="decorative-star star-1">🧩</div>
+            <div class="decorative-star star-2">🔍</div>
+            <div class="decorative-shape shape-triangle"></div>
+            <div class="decorative-shape shape-circle"></div>
+
+
+            <h1 class="title-decoration">Open Cloze</h1>
+            <h2>Как найти пропущенное слово</h2>
+
+            <p class="intro-text">
+                В задании open cloze не нужно угадывать слово.<br>
+                Нужно посмотреть на слова вокруг — и понять, что должно стоять между ними!
+            </p>
+
+            <div class="pronoun-types-grid">
+                <div class="pronoun-type-card personal-pronoun-card">
+                    <h4>⬅️ Слово ПЕРЕД</h4>
+                    <p><strong>Что оно требует?</strong></p>
+                    <p class="card-subtitle">goes ___ → ?</p>
+                    <p class="card-description color-primary">He <strong>goes</strong> ___ school</p>
+                </div>
+
+                <div class="pronoun-type-card possessive-pronoun-card">
+                    <h4>➡️ Слово ПОСЛЕ</h4>
+                    <p><strong>Что оно ждёт?</strong></p>
+                    <p class="card-subtitle">___ Colombia → ?</p>
+                    <p class="card-description color-secondary">Carlos is ___ <strong>Colombia</strong></p>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h3>🌟 Главное правило</h3>
+                <p class="example-text">
+                    <span class="color-primary">слово ДО</span> + <strong>[ ? ]</strong> + <span class="color-secondary">слово ПОСЛЕ</span> = ответ найден!
+                </p>
+            </div>
+        </div>
+
+
+        <!-- Слайд 2 -->
+        <div class="slide">
+            <div class="decorative-star star-1">1️⃣</div>
+            <div class="decorative-star star-2">3️⃣</div>
+            <div class="decorative-shape shape-circle"></div>
+            <div class="decorative-shape shape-square"></div>
+
+
+            <h1 class="title-decoration">3 шага</h1>
+            <h2>Алгоритм для каждого пропуска</h2>
+
+            <div class="info-box">
+                <p class="example-text">
+                    Не торопись писать слово! Сначала определи, КАКОЙ ТИП слова нужен.
+                </p>
+            </div>
+
+            <div class="comparison-table">
+                <div class="comparison-column personal-column">
+                    <h4>Шаги</h4>
+                    <p class="section-subtitle">Делай всегда по порядку</p>
+                    <ul class="examples-list personal-examples">
+                        <li><strong>1.</strong> Посмотри на слово <strong>ПЕРЕД</strong> пропуском</li>
+                        <li><strong>2.</strong> Посмотри на слово <strong>ПОСЛЕ</strong> пропуска</li>
+                        <li><strong>3.</strong> Реши: это глагол? предлог? местоимение? артикль?</li>
+                        <li><strong>4.</strong> Только потом подбери слово</li>
+                    </ul>
+                </div>
+                <div class="comparison-column possessive-column">
+                    <h4>Пример</h4>
+                    <p class="section-subtitle">Carlos is ___ Colombia.</p>
+                    <ul class="examples-list possessive-examples">
+                        <li>⬅️ Перед: <strong>is</strong></li>
+                        <li>➡️ После: <strong>Colombia</strong> (страна)</li>
+                        <li>🧠 Между «быть» и страной нужен <strong>предлог</strong></li>
+                        <li>✅ Ответ: <strong>from</strong></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sentence-examples">
+                <div class="sentence-example">Carlos is <span class="pronoun personal">___</span> Colombia. → <span class="pronoun possessive">from</span></div>
+                <div class="sentence-example">He goes <span class="pronoun personal">___</span> high school. → <span class="pronoun possessive">to</span></div>
+            </div>
+        </div>
+
+
+        <!-- Слайд 3 -->
+        <div class="slide">
+            <div class="decorative-star star-1">🧱</div>
+            <div class="decorative-star star-2">🧩</div>
+            <div class="decorative-shape shape-square"></div>
+            <div class="decorative-shape shape-triangle"></div>
+
+
+            <h1 class="title-decoration">Какие слова бывают в пропусках</h1>
+            <h2>Шесть частых типов</h2>
+
+            <div class="info-box">
+                <p class="example-text">
+                    В open cloze почти всегда пропущены «маленькие» служебные слова.
+                </p>
+            </div>
+
+            <div class="comparison-table">
+                <div class="comparison-column personal-column">
+                    <h4>Часто пропускают</h4>
+                    <p class="section-subtitle">Тип слова → примеры</p>
+                    <ul class="examples-list personal-examples">
+                        <li>🔹 <strong>Глагол:</strong> is, are, do, does, have</li>
+                        <li>🔹 <strong>Предлог:</strong> to, from, in, at, on, of</li>
+                        <li>🔹 <strong>Местоимение:</strong> you, we, it, them, my</li>
+                    </ul>
+                </div>
+                <div class="comparison-column possessive-column">
+                    <h4>Ещё бывают</h4>
+                    <p class="section-subtitle">Тип слова → примеры</p>
+                    <ul class="examples-list possessive-examples">
+                        <li>🔸 <strong>Артикль:</strong> a, an, the</li>
+                        <li>🔸 <strong>Отрицание:</strong> not, don't, never</li>
+                        <li>🔸 <strong>Слово-связка:</strong> where, who, which, that</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sentence-examples">
+                <div class="sentence-example"><span class="pronoun personal">Нет глагола</span> в предложении? → нужен <strong>is / are / have...</strong></div>
+                <div class="sentence-example"><span class="pronoun possessive">Перед страной или местом</span> → чаще всего <strong>предлог</strong></div>
+            </div>
+        </div>
+
+
+        <!-- Слайд 4 -->
+        <div class="slide">
+            <div class="decorative-star star-1">⬅️</div>
+            <div class="decorative-star star-2">👀</div>
+            <div class="decorative-shape shape-circle"></div>
+            <div class="decorative-shape shape-square"></div>
+
+
+            <h1 class="title-decoration">Слово ПЕРЕД пропуском</h1>
+            <h2>Что оно подсказывает?</h2>
+
+            <div class="info-box">
+                <p class="example-text">
+                    Некоторые слова «тянут» за собой определённое слово. Ищи их!
+                </p>
+            </div>
+
+            <div class="comparison-table">
+                <div class="comparison-column personal-column">
+                    <h4>Слово перед</h4>
+                    <p class="section-subtitle">Что обычно дальше</p>
+                    <ul class="examples-list personal-examples">
+                        <li><strong>is / am / are</strong> → from, in, not, a, прилагательное</li>
+                        <li><strong>go / goes</strong> → to</li>
+                        <li><strong>I / we / they</strong> → глагол или not</li>
+                        <li><strong>the name of ...</strong> → is</li>
+                        <li><strong>See</strong> → you</li>
+                    </ul>
+                </div>
+                <div class="comparison-column possessive-column">
+                    <h4>Примеры</h4>
+                    <p class="section-subtitle">Слово ДО помогает</p>
+                    <ul class="examples-list possessive-examples">
+                        <li>Carlos <strong>is</strong> <u>from</u> Colombia</li>
+                        <li>He <strong>goes</strong> <u>to</u> school</li>
+                        <li>We <strong>are</strong> <u>not</u> ready</li>
+                        <li>The name of my vlog <u>is</u> ...</li>
+                        <li><strong>See</strong> <u>you</u> soon</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sentence-examples">
+                <div class="sentence-example"><span class="pronoun personal">Слово ДО:</span> goes → <span class="pronoun possessive">between:</span> to → школа</div>
+                <div class="sentence-example"><span class="pronoun personal">Слово ДО:</span> is → <span class="pronoun possessive">between:</span> from → страна</div>
+            </div>
+        </div>
+
+
+        <!-- Слайд 5 -->
+        <div class="slide">
+            <div class="decorative-star star-1">➡️</div>
+            <div class="decorative-star star-2">🔭</div>
+            <div class="decorative-shape shape-square"></div>
+            <div class="decorative-shape shape-circle"></div>
+
+
+            <h1 class="title-decoration">Слово ПОСЛЕ пропуска</h1>
+            <h2>Что оно подсказывает?</h2>
+
+            <div class="info-box">
+                <p class="example-text">
+                    Иногда слово ДО не помогает. Тогда смотри вперёд!
+                </p>
+            </div>
+
+            <div class="comparison-table">
+                <div class="comparison-column personal-column">
+                    <h4>Слово после</h4>
+                    <p class="section-subtitle">Что нужно в пропуске</p>
+                    <ul class="examples-list personal-examples">
+                        <li><strong>страна / город</strong> → from, in</li>
+                        <li><strong>school, work</strong> → to (go to school)</li>
+                        <li><strong>very good ... yet</strong> → not</li>
+                        <li><strong>I live (подлежащее + глагол)</strong> → where</li>
+                        <li><strong>soon, tomorrow</strong> → you (See you soon)</li>
+                    </ul>
+                </div>
+                <div class="comparison-column possessive-column">
+                    <h4>Примеры</h4>
+                    <p class="section-subtitle">Слово ПОСЛЕ помогает</p>
+                    <ul class="examples-list possessive-examples">
+                        <li>is <u>from</u> <strong>Colombia</strong></li>
+                        <li>goes <u>to</u> <strong>school</strong></li>
+                        <li>are <u>not</u> <strong>very good yet</strong></li>
+                        <li>clubs like that <u>where</u> <strong>I live</strong></li>
+                        <li>See <u>you</u> <strong>soon</strong></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sentence-examples">
+                <div class="sentence-example"><span class="pronoun personal">yet</span> в конце → почти всегда <span class="pronoun possessive">not</span> в пропуске: <em>We're not very good yet</em></div>
+                <div class="sentence-example"><span class="pronoun personal">I live</span> после пропуска → нужен <span class="pronoun possessive">where</span>: <em>clubs where I live</em></div>
+            </div>
+        </div>
+
+
+        <!-- Слайд 6 -->
+        <div class="slide">
+            <div class="decorative-star star-1">🔗</div>
+            <div class="decorative-star star-2">💬</div>
+            <div class="decorative-shape shape-triangle"></div>
+            <div class="decorative-shape shape-square"></div>
+
+
+            <h1 class="title-decoration">Устойчивые сочетания</h1>
+            <h2>Учим целиком, как один блок</h2>
+
+            <div class="info-box">
+                <p class="example-text">
+                    В open cloze чаще всего проверяют именно такие готовые блоки.
+                </p>
+            </div>
+
+            <div class="comparison-table">
+                <div class="comparison-column personal-column">
+                    <h4>Блоки с предлогами</h4>
+                    <p class="section-subtitle">Учим парами</p>
+                    <ul class="examples-list personal-examples">
+                        <li><strong>be from</strong> + страна</li>
+                        <li><strong>go to</strong> school / work</li>
+                        <li><strong>live in</strong> + город</li>
+                        <li><strong>good at</strong> + занятие</li>
+                        <li><strong>look at</strong> + что-то</li>
+                    </ul>
+                </div>
+                <div class="comparison-column possessive-column">
+                    <h4>Другие блоки</h4>
+                    <p class="section-subtitle">Выучи наизусть</p>
+                    <ul class="examples-list possessive-examples">
+                        <li><strong>not ... yet</strong> — ещё не</li>
+                        <li><strong>See you soon</strong> — до скорой встречи</li>
+                        <li><strong>a lot of</strong> — много</li>
+                        <li><strong>the same as</strong> — такой же, как</li>
+                        <li><strong>different kinds of</strong> — разные виды</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sentence-examples">
+                <div class="sentence-example">Carlos is <span class="pronoun personal">from</span> Colombia. = <strong>be from</strong></div>
+                <div class="sentence-example">He goes <span class="pronoun personal">to</span> high school. = <strong>go to</strong></div>
+            </div>
+        </div>
+
+
+        <!-- Слайд 7 -->
+        <div class="slide">
+            <div class="decorative-star star-1">✉️</div>
+            <div class="decorative-star star-2">🎬</div>
+            <div class="decorative-shape shape-circle"></div>
+            <div class="decorative-shape shape-triangle"></div>
+
+
+            <h1 class="title-decoration">Разбираем письмо</h1>
+            <h2>Jessica пишет Максу</h2>
+
+            <div class="info-box">
+                <p class="example-text">
+                    Для каждого пропуска назови слово ДО, слово ПОСЛЕ и тип слова.
+                </p>
+            </div>
+            <div class="sentence-examples">
+                <div class="sentence-example"><strong>1.</strong> We don't have any clubs like that <span class="pronoun personal">___</span> I live. → после: <em>I live</em> → <span class="pronoun possessive">where</span></div>
+                <div class="sentence-example"><strong>2.</strong> The name of my favourite vlog <span class="pronoun personal">___</span> Cooking with Carlos. → нет глагола → <span class="pronoun possessive">is</span></div>
+                <div class="sentence-example"><strong>3.</strong> Carlos is <span class="pronoun personal">___</span> Colombia. → be + страна → <span class="pronoun possessive">from</span></div>
+                <div class="sentence-example"><strong>4.</strong> He goes <span class="pronoun personal">___</span> high school. → go + место → <span class="pronoun possessive">to</span></div>
+                <div class="sentence-example"><strong>5.</strong> We're <span class="pronoun personal">___</span> very good yet! → yet → <span class="pronoun possessive">not</span></div>
+                <div class="sentence-example"><strong>6.</strong> See <span class="pronoun personal">___</span> soon, → устойчивая фраза → <span class="pronoun possessive">you</span></div>
+            </div>
+        </div>
+
+
+        <!-- Слайд 8 -->
+        <div class="slide">
+            <div class="decorative-star star-1">✅</div>
+            <div class="decorative-star star-2">❌</div>
+            <div class="decorative-shape shape-square"></div>
+            <div class="decorative-shape shape-circle"></div>
+
+
+            <h1 class="title-decoration">Типичные ошибки</h1>
+            <h2>Что нельзя делать</h2>
+
+            <div class="info-box">
+                <p class="example-text">
+                    Запомни эти ошибки, чтобы не повторять их!
+                </p>
+            </div>
+
+            <div class="comparison-table">
+                <div class="comparison-column personal-column">
+                    <h4>❌ Неправильно</h4>
+                    <p class="section-subtitle">Так нельзя</p>
+                    <ul class="examples-list personal-examples">
+                        <li>He goes <strong>at</strong> school ❌</li>
+                        <li>The name of my vlog Cooking with Carlos ❌ (нет глагола)</li>
+                        <li>We're <strong>no</strong> very good yet ❌</li>
+                        <li>See <strong>your</strong> soon ❌</li>
+                    </ul>
+                </div>
+                <div class="comparison-column possessive-column">
+                    <h4>✓ Правильно</h4>
+                    <p class="section-subtitle">Так надо</p>
+                    <ul class="examples-list possessive-examples">
+                        <li>He goes <strong>to</strong> school ✓</li>
+                        <li>The name of my vlog <strong>is</strong> Cooking with Carlos ✓</li>
+                        <li>We're <strong>not</strong> very good yet ✓</li>
+                        <li>See <strong>you</strong> soon ✓</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sentence-examples">
+                <div class="sentence-example"><span class="pronoun personal">Правило 1:</span> в пропуск пишем ровно ОДНО слово</div>
+                <div class="sentence-example"><span class="pronoun possessive">Правило 2:</span> прочитай предложение целиком с ответом — оно должно звучать естественно</div>
+            </div>
+        </div>
+
+
+        <!-- Слайд 9 -->
+        <div class="slide">
+            <div class="decorative-star star-1">🎯</div>
+            <div class="decorative-star star-2">🎮</div>
+            <div class="decorative-shape shape-triangle"></div>
+            <div class="decorative-shape shape-circle"></div>
+
+
+            <h1 class="title-decoration">Задание 1</h1>
+            <h2>Какой тип слова нужен?</h2>
+
+            <div class="info-box">
+                <p class="example-text">
+                    Определи тип слова: что стоит между «до» и «после»?
+                </p>
+            </div>
+
+            <div id="exercise1" class="exercise-container">
+                <div class="score-board">
+                    <span>Правильно: <strong id="score1">0</strong>/8</span>
+                    <span>Вопрос <strong id="currentQ1">1</strong>/8</span>
+                    <button onclick="resetExercise1()" class="reset-btn">Начать заново</button>
+                </div>
+
+                <div class="current-word-display">
+                    <div id="currentSentence1" class="current-word">Carlos is ___ Colombia.</div>
+                    <div id="sentenceTranslation1" class="word-translation">Перед: is. После: страна.</div>
+                </div>
+
+                <div id="options1" class="options-grid">
+                    <div class="option-card" onclick="checkAnswer1('Предлог')">Предлог</div>
+                    <div class="option-card" onclick="checkAnswer1('Глагол')">Глагол</div>
+                </div>
+                <div class="question-navigation">
+                    <button onclick="prevQuestion1()" class="nav-question-btn" id="prevQ1Btn">← Назад</button>
+                    <button onclick="nextQuestion1()" class="nav-question-btn" id="nextQ1Btn">Вперёд →</button>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Слайд 10 -->
+        <div class="slide">
+            <div class="decorative-star star-1">✏️</div>
+            <div class="decorative-star star-2">📝</div>
+            <div class="decorative-shape shape-square"></div>
+            <div class="decorative-shape shape-circle"></div>
+
+
+            <h1 class="title-decoration">Задание 2</h1>
+            <h2>Выбери слово</h2>
+
+            <div class="info-box">
+                <p class="example-text">
+                    Посмотри на слово до и после пропуска и выбери нужное слово.
+                </p>
+            </div>
+
+            <div id="exercise2" class="exercise-container">
+                <div class="score-board">
+                    <span>Правильно: <strong id="score2">0</strong>/8</span>
+                    <span>Вопрос <strong id="currentQ2">1</strong>/8</span>
+                    <button onclick="resetExercise2()" class="reset-btn">Начать заново</button>
+                </div>
+
+                <div class="current-word-display">
+                    <div id="currentSentence2" class="current-word">I'm ___ Spain.</div>
+                    <div id="sentenceTranslation2" class="word-translation">Я из Испании.</div>
+                </div>
+
+                <div id="options2" class="options-grid">
+                    <div class="option-card" onclick="checkAnswer2('from')">from</div>
+                    <div class="option-card" onclick="checkAnswer2('to')">to</div>
+                </div>
+                <div class="question-navigation">
+                    <button onclick="prevQuestion2()" class="nav-question-btn" id="prevQ2Btn">← Назад</button>
+                    <button onclick="nextQuestion2()" class="nav-question-btn" id="nextQ2Btn">Вперёд →</button>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Слайд 11 -->
+        <div class="slide">
+            <div class="decorative-star star-1">🔄</div>
+            <div class="decorative-star star-2">⭐</div>
+            <div class="decorative-shape shape-triangle"></div>
+            <div class="decorative-shape shape-square"></div>
+
+
+            <h1 class="title-decoration">Задание 3</h1>
+            <h2>Найди ошибку</h2>
+
+            <div class="info-box">
+                <p class="example-text">
+                    Проверь слово между «до» и «после»: предложение правильное или нет?
+                </p>
+            </div>
+
+            <div id="exercise3" class="exercise-container">
+                <div class="score-board">
+                    <span>Правильно: <strong id="score3">0</strong>/6</span>
+                    <button onclick="resetExercise3()" class="reset-btn">Начать заново</button>
+                </div>
+
+                <div class="current-word-display">
+                    <div id="currentSentence3" class="current-word" style="font-size: 1.8em;">He goes to school by bus.</div>
+                    <div id="sentenceTask3" class="word-translation">Правильно или нет?</div>
+                </div>
+
+                <div id="options3" class="options-grid">
+                    <div class="option-card" onclick="checkAnswer3('Правильно')">Правильно</div>
+                    <div class="option-card" onclick="checkAnswer3('Неправильно')">Неправильно</div>
+                </div>
+                <div class="question-navigation">
+                    <button onclick="prevQuestion3()" class="nav-question-btn" id="prevQ3Btn">← Назад</button>
+                    <button onclick="nextQuestion3()" class="nav-question-btn" id="nextQ3Btn">Вперёд →</button>
+                </div>
+                <div id="feedback3" class="feedback"></div>
+            </div>
+        </div>
+
+
+        <!-- Слайд 12 -->
+        <div class="slide">
+            <div class="decorative-star star-1">🏠</div>
+            <div class="decorative-star star-2">📚</div>
+            <div class="decorative-shape shape-circle"></div>
+            <div class="decorative-shape shape-triangle"></div>
+
+
+            <h1 class="title-decoration">Домашнее задание</h1>
+            <h2>Homework</h2>
+
+            <div class="homework-section">
+                <h3>📚 Задание: Дополни письмо</h3>
+                <div class="homework-task">
+                    <p class="info-sub-text">
+                        Нажми на пропуск, посмотри на слово до и после и выбери правильное слово
+                    </p>
+
+                    <div class="story-container">
+                        <div class="story-title">
+                            <h4>An email from Jessica</h4>
+                            <p class="color-text-muted">Письмо от Джессики</p>
+                        </div>
+
+                        <div class="story-text" id="storyText">
+                            <p class="story-paragraph">
+                                Thank you for sending me the article about Tubers UK. It looks really good.
+                                We don't have any clubs like that
+                                <span class="story-blank"
+                                    data-options='["where", "who", "what"]'
+                                    data-correct="where"
+                                    data-hint="после: I live → слово места">____</span>
+                                I live. I think it's a great idea.
+                            </p>
+
+                            <p class="story-paragraph">
+                                I love watching vlogs. The name of my favourite vlog
+                                <span class="story-blank"
+                                    data-options='["is", "are", "does"]'
+                                    data-correct="is"
+                                    data-hint="нет глагола">____</span>
+                                Cooking with Carlos. Carlos is
+                                <span class="story-blank"
+                                    data-options='["from", "in", "to"]'
+                                    data-correct="from"
+                                    data-hint="be + страна">____</span>
+                                Colombia.
+                            </p>
+
+                            <p class="story-paragraph">
+                                He's the same age as me and he goes
+                                <span class="story-blank"
+                                    data-options='["to", "at", "in"]'
+                                    data-correct="to"
+                                    data-hint="goes + школа">____</span>
+                                high school in Bogotá. He always cooks different kinds of dishes.
+                            </p>
+
+                            <p class="story-paragraph">
+                                We sometimes try and cook some of his dishes, but we're
+                                <span class="story-blank"
+                                    data-options='["not", "no", "don't"]'
+                                    data-correct="not"
+                                    data-hint="yet → отрицание">____</span>
+                                very good yet!
+                            </p>
+
+                            <p class="story-paragraph">
+                                See
+                                <span class="story-blank"
+                                    data-options='["you", "your", "we"]'
+                                    data-correct="you"
+                                    data-hint="See ___ soon">____</span>
+                                soon, Jessica
+                            </p>
+                        </div>
+
+                        <div class="story-controls">
+                            <div class="story-progress">
+                                <span>Заполнено: <strong id="storyProgress">0</strong>/6 пропусков</span>
+                            </div>
+
+                            <div class="story-buttons">
+                                <button onclick="checkStory()" class="check-btn" id="checkStoryBtn">Проверить</button>
+                                <button onclick="showAllHints()" class="hint-btn">Подсказки</button>
+                            </div>
+                        </div>
+
+                        <div id="storyFeedback" class="story-feedback"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Слайд 13 -->
+        <div class="slide">
+            <div class="decorative-star star-1">🎉</div>
+            <div class="decorative-star star-2">🌟</div>
+            <div class="decorative-shape shape-square"></div>
+            <div class="decorative-shape shape-circle"></div>
+
+
+            <h1 class="title-decoration">Perfect!</h1>
+            <h2>Что мы сегодня изучили</h2>
+
+            <div class="pronoun-types-grid">
+                <div class="pronoun-type-card personal-pronoun-card">
+                    <h4>Алгоритм</h4>
+                    <ul class="examples-list personal-examples">
+                        <li><strong>1.</strong> Слово ПЕРЕД пропуском</li>
+                        <li><strong>2.</strong> Слово ПОСЛЕ пропуска</li>
+                        <li><strong>3.</strong> Какой тип слова нужен?</li>
+                        <li><strong>4.</strong> Подобрать ОДНО слово</li>
+                        <li><strong>5.</strong> Прочитать предложение целиком</li>
+                    </ul>
+                </div>
+
+                <div class="pronoun-type-card possessive-pronoun-card">
+                    <h4>Примеры</h4>
+                    <ul class="examples-list possessive-examples">
+                        <li>Carlos is <strong>from</strong> Colombia</li>
+                        <li>He goes <strong>to</strong> school</li>
+                        <li>The name of my vlog <strong>is</strong> ...</li>
+                        <li>We're <strong>not</strong> very good yet</li>
+                        <li>See <strong>you</strong> soon</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <h3>🎯 Важные правила</h3>
+                <div class="sentence-examples">
+                    <div class="sentence-example"><strong>нет глагола</strong> → is / are / have</div>
+                    <div class="sentence-example"><strong>goes + место</strong> → to</div>
+                    <div class="sentence-example"><strong>yet в конце</strong> → not</div>
+                    <div class="sentence-example"><strong>одно слово</strong> на один пропуск</div>
+                </div>
+            </div>
+
+            <div class="info-box" style="margin-top: 30px;">
+                <p class="example-text">
+                    🌟 Excellent work! Теперь ты умеешь находить пропущенное слово по словам до и после!
+                </p>
+            </div>
+        </div>
+
+
+        <div class="navigation">
+            <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">← Назад</button>
+            <span class="slide-counter">
+                <span id="currentSlide">1</span> из <span id="totalSlides">13</span>
+            </span>
+            <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Вперёд →</button>
+        </div>
+    </div>
+
+    <!-- =================================================================
+    ОСНОВНАЯ НАВИГАЦИЯ ПРЕЗЕНТАЦИИ
+    ================================================================= -->
+    <script>
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[index].classList.add('active');
+
+            document.getElementById('currentSlide').textContent = index + 1;
+            document.getElementById('totalSlides').textContent = totalSlides;
+
+            document.getElementById('prevBtn').disabled = index === 0;
+            document.getElementById('nextBtn').disabled = index === totalSlides - 1;
+        }
+
+        function changeSlide(direction) {
+            currentSlideIndex += direction;
+            if (currentSlideIndex < 0) currentSlideIndex = 0;
+            if (currentSlideIndex >= totalSlides) currentSlideIndex = totalSlides - 1;
+            showSlide(currentSlideIndex);
+        }
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.options-popup').forEach(popup => popup.remove());
+            }
+        });
+
+        /* =================================================================
+        ЗАДАНИЕ 1: КАКОЙ ТИП СЛОВА НУЖЕН?
+        ================================================================= */
+        let exercise1Data = {
+            score: 0,
+            currentIndex: 0,
+            answered: Array(8).fill(false),
+            userAnswers: Array(8).fill(null),
+            questions: [
+                {
+                    sentence: "Carlos is ___ Colombia.",
+                    translation: "Перед: is. После: страна.",
+                    options: ["Предлог", "Глагол", "Артикль"],
+                    correct: "Предлог"
+                },
+                {
+                    sentence: "The name of my vlog ___ Cooking with Carlos.",
+                    translation: "В предложении нет глагола!",
+                    options: ["Глагол", "Предлог", "Местоимение"],
+                    correct: "Глагол"
+                },
+                {
+                    sentence: "See ___ soon!",
+                    translation: "Устойчивая фраза в конце письма.",
+                    options: ["Местоимение", "Предлог", "Отрицание"],
+                    correct: "Местоимение"
+                },
+                {
+                    sentence: "He goes ___ school every day.",
+                    translation: "Перед: goes. После: место.",
+                    options: ["Предлог", "Артикль", "Глагол"],
+                    correct: "Предлог"
+                },
+                {
+                    sentence: "We're ___ ready yet!",
+                    translation: "В конце стоит yet — «ещё не».",
+                    options: ["Отрицание", "Предлог", "Глагол"],
+                    correct: "Отрицание"
+                },
+                {
+                    sentence: "I have ___ new phone.",
+                    translation: "После пропуска — прилагательное + существительное.",
+                    options: ["Артикль", "Глагол", "Предлог"],
+                    correct: "Артикль"
+                },
+                {
+                    sentence: "This is the town ___ I live.",
+                    translation: "После пропуска: подлежащее + глагол (I live).",
+                    options: ["Слово места (where)", "Глагол", "Артикль"],
+                    correct: "Слово места (where)"
+                },
+                {
+                    sentence: "My friends like him. ___ often cook his dishes.",
+                    translation: "Вместо «мои друзья и я».",
+                    options: ["Местоимение", "Предлог", "Отрицание"],
+                    correct: "Местоимение"
+                }
+            ]
+        };
+
+        function initExercise1() {
+            showQuestion1();
+        }
+
+        function showQuestion1() {
+            const currentQuestion = exercise1Data.questions[exercise1Data.currentIndex];
+
+            document.getElementById('currentSentence1').textContent = currentQuestion.sentence;
+            document.getElementById('sentenceTranslation1').textContent = currentQuestion.translation;
+            document.getElementById('currentQ1').textContent = exercise1Data.currentIndex + 1;
+
+            const optionsContainer = document.getElementById('options1');
+            optionsContainer.innerHTML = '';
+
+            const shuffledOptions = [...currentQuestion.options].sort(() => Math.random() - 0.5);
+
+            shuffledOptions.forEach(option => {
+                const optionEl = document.createElement('div');
+                optionEl.className = 'option-card';
+                optionEl.textContent = option;
+                optionEl.onclick = function (event) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    checkAnswer1(option);
+                };
+
+                if (exercise1Data.answered[exercise1Data.currentIndex]) {
+                    optionEl.style.pointerEvents = 'none';
+                    if (option === currentQuestion.correct) {
+                        optionEl.classList.add('correct');
+                    } else if (option === exercise1Data.userAnswers[exercise1Data.currentIndex]) {
+                        optionEl.classList.add('incorrect');
+                    }
+                }
+
+                optionsContainer.appendChild(optionEl);
+            });
+
+            updateNavButtons1();
+        }
+
+        function checkAnswer1(selectedAnswer) {
+            if (exercise1Data.answered[exercise1Data.currentIndex]) return;
+
+            const currentQuestion = exercise1Data.questions[exercise1Data.currentIndex];
+            const correct = selectedAnswer === currentQuestion.correct;
+            const options = document.querySelectorAll('#options1 .option-card');
+
+            exercise1Data.answered[exercise1Data.currentIndex] = true;
+            exercise1Data.userAnswers[exercise1Data.currentIndex] = selectedAnswer;
+
+            options.forEach(option => {
+                option.style.pointerEvents = 'none';
+                if (option.textContent === currentQuestion.correct) {
+                    option.classList.add('correct');
+                } else if (option.textContent === selectedAnswer && !correct) {
+                    option.classList.add('incorrect');
+                }
+            });
+
+            if (correct) {
+                exercise1Data.score++;
+                document.getElementById('score1').textContent = exercise1Data.score;
+            }
+
+            updateNavButtons1();
+        }
+
+        function nextQuestion1() {
+            if (exercise1Data.currentIndex < exercise1Data.questions.length - 1) {
+                exercise1Data.currentIndex++;
+                showQuestion1();
+            }
+        }
+
+        function prevQuestion1() {
+            if (exercise1Data.currentIndex > 0) {
+                exercise1Data.currentIndex--;
+                showQuestion1();
+            }
+        }
+
+        function updateNavButtons1() {
+            const prevBtn = document.getElementById('prevQ1Btn');
+            const nextBtn = document.getElementById('nextQ1Btn');
+
+            if (prevBtn) prevBtn.disabled = exercise1Data.currentIndex === 0;
+            if (nextBtn) nextBtn.disabled = exercise1Data.currentIndex === exercise1Data.questions.length - 1;
+        }
+
+        function resetExercise1() {
+            exercise1Data.score = 0;
+            exercise1Data.currentIndex = 0;
+            exercise1Data.answered = Array(8).fill(false);
+            exercise1Data.userAnswers = Array(8).fill(null);
+
+            document.getElementById('score1').textContent = '0';
+
+            showQuestion1();
+        }
+
+        /* =================================================================
+        ЗАДАНИЕ 2: WHAT ... LIKE? ИЛИ WHAT ... LOOK LIKE?
+        ================================================================= */
+        let exercise2Data = {
+            score: 0,
+            currentIndex: 0,
+            answered: Array(8).fill(false),
+            userAnswers: Array(8).fill(null),
+            questions: [
+                {
+                    sentence: "I'm ___ Spain.",
+                    translation: "Я из Испании.",
+                    options: ["from", "to", "at"],
+                    correct: "from"
+                },
+                {
+                    sentence: "She goes ___ work by bus.",
+                    translation: "Она ездит на работу на автобусе.",
+                    options: ["to", "from", "is"],
+                    correct: "to"
+                },
+                {
+                    sentence: "Max ___ my best friend.",
+                    translation: "Макс — мой лучший друг.",
+                    options: ["is", "are", "does"],
+                    correct: "is"
+                },
+                {
+                    sentence: "My sisters ___ very tall.",
+                    translation: "Мои сёстры очень высокие.",
+                    options: ["are", "is", "do"],
+                    correct: "are"
+                },
+                {
+                    sentence: "I ___ like spicy food.",
+                    translation: "Я не люблю острую еду.",
+                    options: ["don't", "not", "no"],
+                    correct: "don't"
+                },
+                {
+                    sentence: "This is the town ___ I was born.",
+                    translation: "Это город, где я родился.",
+                    options: ["where", "who", "what"],
+                    correct: "where"
+                },
+                {
+                    sentence: "See ___ tomorrow!",
+                    translation: "До завтра!",
+                    options: ["you", "your", "yours"],
+                    correct: "you"
+                },
+                {
+                    sentence: "I'm ___ good at cooking yet.",
+                    translation: "Я ещё не очень хорошо готовлю.",
+                    options: ["not", "no", "don't"],
+                    correct: "not"
+                }
+            ]
+        };
+
+        function initExercise2() {
+            showQuestion2();
+        }
+
+        function showQuestion2() {
+            const currentQuestion = exercise2Data.questions[exercise2Data.currentIndex];
+
+            document.getElementById('currentSentence2').textContent = currentQuestion.sentence;
+            document.getElementById('sentenceTranslation2').textContent = currentQuestion.translation;
+            document.getElementById('currentQ2').textContent = exercise2Data.currentIndex + 1;
+
+            const optionsContainer = document.getElementById('options2');
+            optionsContainer.innerHTML = '';
+
+            const shuffledOptions = [...currentQuestion.options].sort(() => Math.random() - 0.5);
+
+            shuffledOptions.forEach(option => {
+                const optionEl = document.createElement('div');
+                optionEl.className = 'option-card';
+                optionEl.textContent = option;
+                optionEl.onclick = function (event) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    checkAnswer2(option);
+                };
+
+                if (exercise2Data.answered[exercise2Data.currentIndex]) {
+                    optionEl.style.pointerEvents = 'none';
+                    if (option === currentQuestion.correct) {
+                        optionEl.classList.add('correct');
+                    } else if (option === exercise2Data.userAnswers[exercise2Data.currentIndex]) {
+                        optionEl.classList.add('incorrect');
+                    }
+                }
+
+                optionsContainer.appendChild(optionEl);
+            });
+
+            updateNavButtons2();
+        }
+
+        function checkAnswer2(selectedAnswer) {
+            if (exercise2Data.answered[exercise2Data.currentIndex]) return;
+
+            const currentQuestion = exercise2Data.questions[exercise2Data.currentIndex];
+            const correct = selectedAnswer === currentQuestion.correct; const options = document.querySelectorAll('#options2 .option-card');
+
+            exercise2Data.answered[exercise2Data.currentIndex] = true;
+            exercise2Data.userAnswers[exercise2Data.currentIndex] = selectedAnswer;
+
+            options.forEach(option => {
+                option.style.pointerEvents = 'none';
+                if (option.textContent === currentQuestion.correct) {
+                    option.classList.add('correct');
+                } else if (option.textContent === selectedAnswer && !correct) {
+                    option.classList.add('incorrect');
+                }
+            });
+
+            if (correct) {
+                exercise2Data.score++;
+                document.getElementById('score2').textContent = exercise2Data.score;
+            }
+
+            updateNavButtons2();
+        }
+
+        function nextQuestion2() {
+            if (exercise2Data.currentIndex < exercise2Data.questions.length - 1) {
+                exercise2Data.currentIndex++;
+                showQuestion2();
+            }
+        }
+
+        function prevQuestion2() {
+            if (exercise2Data.currentIndex > 0) {
+                exercise2Data.currentIndex--;
+                showQuestion2();
+            }
+        }
+
+        function updateNavButtons2() {
+            const prevBtn = document.getElementById('prevQ2Btn');
+            const nextBtn = document.getElementById('nextQ2Btn');
+
+            if (prevBtn) prevBtn.disabled = exercise2Data.currentIndex === 0;
+            if (nextBtn) nextBtn.disabled = exercise2Data.currentIndex === exercise2Data.questions.length - 1;
+        }
+
+        function resetExercise2() {
+            exercise2Data.score = 0;
+            exercise2Data.currentIndex = 0;
+            exercise2Data.answered = Array(8).fill(false);
+            exercise2Data.userAnswers = Array(8).fill(null);
+
+            document.getElementById('score2').textContent = '0';
+
+            showQuestion2();
+        }
+
+        /* =================================================================
+        ЗАДАНИЕ 3: НАЙДИ ОШИБКУ
+        ================================================================= */
+        let exercise3Data = {
+            score: 0,
+            currentIndex: 0,
+            answered: [],
+            userAnswers: [],
+            questions: [
+                {
+                    original: "He goes to school by bus.",
+                    task: "Правильно или нет?",
+                    options: ["Правильно", "Неправильно"],
+                    correct: "Правильно"
+                },
+                {
+                    original: "He goes at school every day.",
+                    task: "Правильно или нет?",
+                    options: ["Правильно", "Неправильно"],
+                    correct: "Неправильно"
+                },
+                {
+                    original: "Carlos is from Colombia.",
+                    task: "Правильно или нет?",
+                    options: ["Правильно", "Неправильно"],
+                    correct: "Правильно"
+                },
+                {
+                    original: "The name of my vlog Cooking with Carlos.",
+                    task: "Правильно или нет?",
+                    options: ["Правильно", "Неправильно"],
+                    correct: "Неправильно"
+                },
+                {
+                    original: "We're not very good yet.",
+                    task: "Правильно или нет?",
+                    options: ["Правильно", "Неправильно"],
+                    correct: "Правильно"
+                },
+                {
+                    original: "See we soon!",
+                    task: "Правильно или нет?",
+                    options: ["Правильно", "Неправильно"],
+                    correct: "Неправильно"
+                }
+            ]
+        };
+
+        function initExercise3() {
+            exercise3Data.currentIndex = 0;
+            exercise3Data.score = 0;
+            exercise3Data.answered = Array(exercise3Data.questions.length).fill(false);
+            exercise3Data.userAnswers = Array(exercise3Data.questions.length).fill(null);
+            document.getElementById('score3').textContent = '0';
+            showQuestion3();
+        }
+
+        function showQuestion3() {
+            const currentQuestion = exercise3Data.questions[exercise3Data.currentIndex];
+
+            document.getElementById('currentSentence3').textContent = currentQuestion.original;
+            document.getElementById('sentenceTask3').textContent = currentQuestion.task;
+
+            const optionsContainer = document.getElementById('options3');
+            optionsContainer.innerHTML = '';
+
+            const shuffledOptions = [...currentQuestion.options].sort(() => Math.random() - 0.5);
+
+            shuffledOptions.forEach(option => {
+                const optionEl = document.createElement('div');
+                optionEl.className = 'option-card';
+                optionEl.textContent = option;
+
+                if (exercise3Data.answered[exercise3Data.currentIndex]) {
+                    optionEl.style.pointerEvents = 'none';
+                    if (option === currentQuestion.correct) {
+                        optionEl.classList.add('correct');
+                    } else if (option === exercise3Data.userAnswers[exercise3Data.currentIndex]) {
+                        optionEl.classList.add('incorrect');
+                    }
+                } else {
+                    optionEl.onclick = () => checkAnswer3(option);
+                }
+
+                optionsContainer.appendChild(optionEl);
+            });
+
+            updateFeedback3();
+            updateNavButtons3();
+        }
+
+        function checkAnswer3(selectedAnswer) {
+            if (exercise3Data.answered[exercise3Data.currentIndex]) return;
+
+            const currentQuestion = exercise3Data.questions[exercise3Data.currentIndex];
+            const correct = selectedAnswer === currentQuestion.correct;
+
+            exercise3Data.answered[exercise3Data.currentIndex] = true;
+            exercise3Data.userAnswers[exercise3Data.currentIndex] = selectedAnswer;
+
+            const options = document.querySelectorAll('#options3 .option-card');
+            options.forEach(option => {
+                option.style.pointerEvents = 'none';
+                if (option.textContent === currentQuestion.correct) {
+                    option.classList.add('correct');
+                } else if (option.textContent === selectedAnswer && !correct) {
+                    option.classList.add('incorrect');
+                }
+            });
+
+            if (correct) {
+                exercise3Data.score++;
+                document.getElementById('score3').textContent = exercise3Data.score;
+            }
+
+            updateFeedback3();
+            updateNavButtons3();
+        }
+
+        function updateFeedback3() {
+            const feedbackEl = document.getElementById('feedback3');
+            if (!feedbackEl) return;
+            feedbackEl.innerHTML = '';
+        }
+
+        function nextQuestion3() {
+            if (exercise3Data.currentIndex < exercise3Data.questions.length - 1) {
+                exercise3Data.currentIndex++;
+                showQuestion3();
+            }
+        }
+
+        function prevQuestion3() {
+            if (exercise3Data.currentIndex > 0) {
+                exercise3Data.currentIndex--;
+                showQuestion3();
+            }
+        }
+
+        function updateNavButtons3() {
+            const prevBtn = document.getElementById('prevQ3Btn');
+            const nextBtn = document.getElementById('nextQ3Btn');
+
+            if (prevBtn) prevBtn.disabled = exercise3Data.currentIndex === 0;
+            if (nextBtn) nextBtn.disabled = exercise3Data.currentIndex === exercise3Data.questions.length - 1;
+        }
+
+        function resetExercise3() {
+            exercise3Data.score = 0;
+            exercise3Data.currentIndex = 0;
+            exercise3Data.answered = Array(exercise3Data.questions.length).fill(false);
+            exercise3Data.userAnswers = Array(exercise3Data.questions.length).fill(null);
+            document.getElementById('score3').textContent = '0';
+            document.getElementById('feedback3').innerHTML = '';
+            showQuestion3();
+        }
+
+        /* =================================================================
+        ДОМАШНЕЕ ЗАДАНИЕ 3: ИСТОРИЯ С ПРОПУСКАМИ
+        ================================================================= */
+        let currentBlank = null;
+        let storyData = {
+            completed: 0,
+            total: 6,
+            score: 0
+        };
+
+        function initStory() {
+            const blanks = document.querySelectorAll('.story-blank');
+
+            blanks.forEach(blank => {
+                blank.addEventListener('click', function () {
+                    document.querySelectorAll('.options-popup').forEach(popup => {
+                        popup.remove();
+                    });
+
+                    document.querySelectorAll('.story-blank').forEach(b => b.classList.remove('selected'));
+
+                    this.classList.add('selected');
+                    currentBlank = this;
+
+                    showOptionsPopup(this);
+                });
+            });
+
+            document.addEventListener('click', function (e) {
+                if (!e.target.closest('.story-blank') && !e.target.closest('.options-popup')) {
+                    document.querySelectorAll('.options-popup').forEach(popup => {
+                        popup.remove();
+                    });
+                    document.querySelectorAll('.story-blank').forEach(blank => {
+                        blank.classList.remove('selected');
+                    });
+                }
+            });
+        }
+
+        function showOptionsPopup(blank) {
+            const options = JSON.parse(blank.dataset.options);
+
+            const popup = document.createElement('div');
+            popup.className = 'options-popup';
+
+            options.forEach(option => {
+                const optionEl = document.createElement('button');
+                optionEl.className = 'option-item';
+                optionEl.textContent = option;
+                optionEl.onclick = () => selectOption(blank, option, popup);
+                popup.appendChild(optionEl);
+            });
+
+            document.body.appendChild(popup);
+            positionPopup(blank, popup);
+
+            popup.style.opacity = '0';
+            popup.style.transform = 'scale(0.8)';
+            popup.offsetHeight;
+            popup.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+            popup.style.opacity = '1';
+            popup.style.transform = 'scale(1)';
+        }
+
+        function positionPopup(blank, popup) {
+            const blankRect = blank.getBoundingClientRect();
+            const popupRect = popup.getBoundingClientRect();
+
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const scrollLeft = window.pageXOffset || document.documentElement.scrollLeft;
+
+            let left = blankRect.left + scrollLeft + (blankRect.width / 2) - (popupRect.width / 2);
+            let top = blankRect.bottom + scrollTop + 5;
+
+            if (left + popupRect.width > windowWidth + scrollLeft) {
+                left = windowWidth + scrollLeft - popupRect.width - 10;
+            }
+
+            if (left < scrollLeft + 10) {
+                left = scrollLeft + 10;
+            }
+
+            if (top + popupRect.height > windowHeight + scrollTop) {
+                top = blankRect.top + scrollTop - popupRect.height - 5;
+
+                if (top < scrollTop + 10) {
+                    top = scrollTop + (windowHeight - popupRect.height) / 2;
+                }
+            }
+
+            popup.style.left = Math.round(left) + 'px';
+            popup.style.top = Math.round(top) + 'px';
+        }
+
+        function selectOption(blank, option, popup) {
+            const wasAlreadyFilled = blank.classList.contains('filled');
+
+            popup.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
+            popup.style.opacity = '0';
+            popup.style.transform = 'scale(0.8)';
+
+            setTimeout(() => {
+                if (popup && popup.parentNode) {
+                    popup.remove();
+                }
+            }, 200);
+
+            blank.textContent = option;
+            blank.classList.add('filled');
+            blank.classList.remove('selected');
+
+            if (!wasAlreadyFilled) {
+                updateProgress();
+            }
+        }
+
+        function handleWindowEvents() {
+            const popup = document.querySelector('.options-popup');
+            const selectedBlank = document.querySelector('.story-blank.selected');
+
+            if (popup && selectedBlank) {
+                positionPopup(selectedBlank, popup);
+            }
+        }
+
+        window.addEventListener('resize', handleWindowEvents);
+        window.addEventListener('scroll', handleWindowEvents);
+
+        function updateProgress() {
+            const filledBlanks = document.querySelectorAll('.story-blank.filled');
+            storyData.completed = filledBlanks.length;
+
+            document.getElementById('storyProgress').textContent = storyData.completed;
+
+            const checkBtn = document.getElementById('checkStoryBtn');
+            if (storyData.completed === storyData.total) {
+                checkBtn.style.background = '#27ae60';
+                checkBtn.textContent = 'Проверить';
+            }
+        }
+
+        function showAllHints() {
+            const blanks = document.querySelectorAll('.story-blank');
+
+            blanks.forEach(blank => {
+                const hint = blank.dataset.hint;
+                if (hint && !blank.classList.contains('filled')) {
+
+                    const existingHint = blank.querySelector('.hint-display');
+                    if (existingHint) {
+                        existingHint.remove();
+                        return;
+                    }
+
+                    const hintEl = document.createElement('div');
+                    hintEl.className = 'hint-display';
+                    hintEl.textContent = hint;
+
+                    blank.appendChild(hintEl);
+
+                    setTimeout(() => {
+                        hintEl.style.opacity = '1';
+                    }, 10);
+
+                    setTimeout(() => {
+                        if (hintEl.parentNode) {
+                            hintEl.style.opacity = '0';
+                            setTimeout(() => {
+                                if (hintEl.parentNode) {
+                                    hintEl.remove();
+                                }
+                            }, 300);
+                        }
+                    }, 8000);
+                }
+            });
+        }
+
+        function checkStory() {
+            const blanks = document.querySelectorAll('.story-blank');
+            let correct = 0;
+
+            blanks.forEach(blank => {
+                const userAnswer = blank.textContent.trim();
+                const correctAnswer = blank.dataset.correct;
+
+                blank.classList.remove('correct', 'incorrect');
+
+                if (userAnswer === correctAnswer) {
+                    blank.classList.add('correct');
+                    correct++;
+                } else if (blank.classList.contains('filled')) {
+                    blank.classList.add('incorrect');
+                }
+            });
+
+            storyData.score = correct;
+            showFeedback(correct);
+        }
+
+        function showFeedback(correct) {
+            const feedback = document.getElementById('storyFeedback');
+            const percentage = Math.round((correct / storyData.total) * 100);
+
+            let message = '';
+            let className = '';
+
+            if (percentage >= 90) {
+                message = `🏆 Превосходно! ${correct}/${storyData.total} (${percentage}%) - Ты отлично находишь слово между «до» и «после»!`;
+                className = 'excellent';
+            } else if (percentage >= 70) {
+                message = `👍 Хорошо! ${correct}/${storyData.total} (${percentage}%) - Почти всё правильно!`;
+                className = 'good';
+            } else {
+                message = `📖 Нужно больше практики! ${correct}/${storyData.total} (${percentage}%) - Повтори правила и попробуй ещё раз!`;
+                className = 'needs-work';
+            }
+
+            feedback.textContent = message;
+            feedback.className = `story-feedback ${className}`;
+        }
+
+        /* =================================================================
+        ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ
+        ================================================================= */
+        document.addEventListener('DOMContentLoaded', function () {
+            showSlide(0);
+
+            initExercise1();
+            initExercise2();
+            initExercise3();
+            initStory();
+        });
+    </script>
+</body>
+
+</html>
