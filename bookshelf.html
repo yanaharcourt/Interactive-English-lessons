@@ -6,7 +6,7 @@
     <title>Bookshelf - English Stories</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="assets/englishplay-light.css?v=20261129c">
+    <link rel="stylesheet" href="assets/englishplay-light.css?v=20261210">
 </head>
 <body>
     <!-- =================================
@@ -108,6 +108,17 @@
                 <div class="grammar-content">
                     <div class="search-container">
                         <input type="search" class="search-input" id="searchInput" placeholder="Search books… / Поиск книги…" aria-label="Search books">
+                    </div>
+
+                    <div class="continue-reading" id="continueReading" hidden>
+                        <img class="continue-cover" id="continueCover" src="" alt="">
+                        <div class="continue-text">
+                            <span class="continue-label">Continue reading · Продолжить чтение</span>
+                            <span class="continue-title" id="continueTitle"></span>
+                            <span class="continue-meta" id="continueMeta"></span>
+                            <div class="continue-bar"><span id="continueBar"></span></div>
+                        </div>
+                        <button class="continue-btn" id="continueBtn" type="button">Continue →</button>
                     </div>
 
                     <div class="books-grid" id="booksGrid">
@@ -813,6 +824,346 @@
                     </div>
                 </div>
 
+                <!-- How to Make Paper -->
+                <div class="book-card" data-level="beginner" data-topic="nature">
+                    <div class="book-cover">
+                        <img src="./assets/books img/How-to-Make-Paper/cover.png" alt="How to Make Paper" loading="lazy">
+                    </div>
+                    <span class="level-badge">Beginner</span>
+                    <div class="book-content">
+                        <h3 class="book-title">How to Make Paper</h3>
+                        <p class="book-description">
+                            Turn old paper into brand-new paper! Follow the steps, use a blender, a frame and some felt — with help from an adult...
+                        </p>
+                        <div class="book-stats">
+                            <div class="book-stat">15 min</div>
+                            <div class="book-stat">16 pages</div>
+                            <div class="book-stat">~370 words</div>
+                        </div>
+                        <button class="read-button" onclick="openBook('./Bookshelf/035. how-to-make-paper.html')">Read Story</button>
+                    </div>
+                </div>
+
+                <!-- The Magic Bike -->
+                <div class="book-card" data-level="beginner" data-topic="tales">
+                    <div class="book-cover">
+                        <img src="./assets/books img/The-Magic-Bike/cover.png" alt="The Magic Bike" loading="lazy">
+                    </div>
+                    <span class="level-badge">Beginner</span>
+                    <div class="book-content">
+                        <h3 class="book-title">The Magic Bike</h3>
+                        <p class="book-description">
+                            Jayden wins a contest he never entered — and the prize is a magic bike that rides on the walls and the ceiling...
+                        </p>
+                        <div class="book-stats">
+                            <div class="book-stat">11 min</div>
+                            <div class="book-stat">17 pages</div>
+                            <div class="book-stat">~270 words</div>
+                        </div>
+                        <button class="read-button" onclick="openBook('./Bookshelf/036. the-magic-bike.html')">Read Story</button>
+                    </div>
+                </div>
+
+                <!-- A Pocket Park for Tiny -->
+                <div class="book-card" data-level="beginner" data-topic="stories">
+                    <div class="book-cover">
+                        <img src="./assets/books img/A-Pocket-Park-for-Tiny/cover.png" alt="A Pocket Park for Tiny" loading="lazy">
+                    </div>
+                    <span class="level-badge">Beginner</span>
+                    <div class="book-content">
+                        <h3 class="book-title">A Pocket Park for Tiny</h3>
+                        <p class="book-description">
+                            April and Jesse have a new puppy but nowhere to play. Can the whole neighborhood turn an empty lot into a little park...
+                        </p>
+                        <div class="book-stats">
+                            <div class="book-stat">12 min</div>
+                            <div class="book-stat">17 pages</div>
+                            <div class="book-stat">~300 words</div>
+                        </div>
+                        <button class="read-button" onclick="openBook('./Bookshelf/037. a-pocket-park-for-tiny.html')">Read Story</button>
+                    </div>
+                </div>
+
+                <!-- The Lion and the Mouse -->
+                <div class="book-card" data-level="beginner" data-topic="tales">
+                    <div class="book-cover">
+                        <img src="./assets/books img/The-Lion-and-the-Mouse/cover.png" alt="The Lion and the Mouse" loading="lazy">
+                    </div>
+                    <span class="level-badge">Beginner</span>
+                    <div class="book-content">
+                        <h3 class="book-title">The Lion and the Mouse</h3>
+                        <p class="book-description">
+                            A tiny mouse wakes a huge lion. He lets her go — and one day the little mouse saves the mighty lion. A classic fable...
+                        </p>
+                        <div class="book-stats">
+                            <div class="book-stat">10 min</div>
+                            <div class="book-stat">17 pages</div>
+                            <div class="book-stat">~250 words</div>
+                        </div>
+                        <button class="read-button" onclick="openBook('./Bookshelf/038. the-lion-and-the-mouse.html')">Read Story</button>
+                    </div>
+                </div>
+
+                <!-- Ruby Bridges -->
+                <div class="book-card" data-level="beginner" data-topic="people">
+                    <div class="book-cover">
+                        <img src="./assets/books img/Ruby-Bridges/cover.png" alt="Ruby Bridges" loading="lazy">
+                    </div>
+                    <span class="level-badge">Beginner</span>
+                    <div class="book-content">
+                        <h3 class="book-title">Ruby Bridges</h3>
+                        <p class="book-description">
+                            In 1960 six-year-old Ruby Bridges was the only Black student in her new school. Meet the brave girl who helped change a country...
+                        </p>
+                        <div class="book-stats">
+                            <div class="book-stat">19 min</div>
+                            <div class="book-stat">16 pages</div>
+                            <div class="book-stat">~480 words</div>
+                        </div>
+                        <button class="read-button" onclick="openBook('./Bookshelf/039. ruby-bridges.html')">Read Story</button>
+                    </div>
+                </div>
+
+                <!-- Little Red Riding Hood -->
+                <div class="book-card" data-level="beginner" data-topic="tales">
+                    <div class="book-cover">
+                        <img src="./assets/books img/Little-Red-Riding-Hood/cover.png" alt="Little Red Riding Hood" loading="lazy">
+                    </div>
+                    <span class="level-badge">Beginner</span>
+                    <div class="book-content">
+                        <h3 class="book-title">Little Red Riding Hood</h3>
+                        <p class="book-description">
+                            Red takes a cake to Grandma, but the Wolf gets there first. “What big eyes you have!” — the famous fairy tale with a clever ending...
+                        </p>
+                        <div class="book-stats">
+                            <div class="book-stat">12 min</div>
+                            <div class="book-stat">17 pages</div>
+                            <div class="book-stat">~290 words</div>
+                        </div>
+                        <button class="read-button" onclick="openBook('./Bookshelf/040. little-red-riding-hood.html')">Read Story</button>
+                    </div>
+                </div>
+
+                <!-- My Brain -->
+                <div class="book-card" data-level="beginner" data-topic="nature">
+                    <div class="book-cover">
+                        <img src="./assets/books img/My-Brain/cover.png" alt="My Brain" loading="lazy">
+                    </div>
+                    <span class="level-badge">Beginner</span>
+                    <div class="book-content">
+                        <h3 class="book-title">My Brain</h3>
+                        <p class="book-description">
+                            Your brain is the boss of your body! Learn how it sends messages along your nerves faster than cars on a highway...
+                        </p>
+                        <div class="book-stats">
+                            <div class="book-stat">10 min</div>
+                            <div class="book-stat">17 pages</div>
+                            <div class="book-stat">~240 words</div>
+                        </div>
+                        <button class="read-button" onclick="openBook('./Bookshelf/041. my-brain.html')">Read Story</button>
+                    </div>
+                </div>
+
+                <!-- My Lungs -->
+                <div class="book-card" data-level="beginner" data-topic="nature">
+                    <div class="book-cover">
+                        <img src="./assets/books img/My-Lungs/cover.png" alt="My Lungs" loading="lazy">
+                    </div>
+                    <span class="level-badge">Beginner</span>
+                    <div class="book-content">
+                        <h3 class="book-title">My Lungs</h3>
+                        <p class="book-description">
+                            Take a deep breath! Find out how your lungs trade carbon dioxide for the oxygen your body needs — about 1,400 times an hour...
+                        </p>
+                        <div class="book-stats">
+                            <div class="book-stat">11 min</div>
+                            <div class="book-stat">17 pages</div>
+                            <div class="book-stat">~260 words</div>
+                        </div>
+                        <button class="read-button" onclick="openBook('./Bookshelf/042. my-lungs.html')">Read Story</button>
+                    </div>
+                </div>
+
+                <!-- My Skin -->
+                <div class="book-card" data-level="beginner" data-topic="nature">
+                    <div class="book-cover">
+                        <img src="./assets/books img/My-Skin/cover.png" alt="My Skin" loading="lazy">
+                    </div>
+                    <span class="level-badge">Beginner</span>
+                    <div class="book-content">
+                        <h3 class="book-title">My Skin</h3>
+                        <p class="book-description">
+                            What is the largest organ of your body? Your skin! Learn about its three layers and how it protects you from head to toe...
+                        </p>
+                        <div class="book-stats">
+                            <div class="book-stat">10 min</div>
+                            <div class="book-stat">17 pages</div>
+                            <div class="book-stat">~250 words</div>
+                        </div>
+                        <button class="read-button" onclick="openBook('./Bookshelf/043. my-skin.html')">Read Story</button>
+                    </div>
+                </div>
+
+                <!-- My Stomach -->
+                <div class="book-card" data-level="beginner" data-topic="nature">
+                    <div class="book-cover">
+                        <img src="./assets/books img/My-Stomach/cover.png" alt="My Stomach" loading="lazy">
+                    </div>
+                    <span class="level-badge">Beginner</span>
+                    <div class="book-content">
+                        <h3 class="book-title">My Stomach</h3>
+                        <p class="book-description">
+                            Why does your stomach grumble? Follow your food from your mouth through your stomach and 20 feet of tubes...
+                        </p>
+                        <div class="book-stats">
+                            <div class="book-stat">12 min</div>
+                            <div class="book-stat">17 pages</div>
+                            <div class="book-stat">~290 words</div>
+                        </div>
+                        <button class="read-button" onclick="openBook('./Bookshelf/044. my-stomach.html')">Read Story</button>
+                    </div>
+                </div>
+
+                <!-- My Muscles -->
+                <div class="book-card" data-level="beginner" data-topic="nature">
+                    <div class="book-cover">
+                        <img src="./assets/books img/My-Muscles/cover.png" alt="My Muscles" loading="lazy">
+                    </div>
+                    <span class="level-badge">Beginner</span>
+                    <div class="book-content">
+                        <h3 class="book-title">My Muscles</h3>
+                        <p class="book-description">
+                            Smile, jump, breathe — it all takes muscles! Discover the three kinds of muscles and what each one does for your body...
+                        </p>
+                        <div class="book-stats">
+                            <div class="book-stat">10 min</div>
+                            <div class="book-stat">17 pages</div>
+                            <div class="book-stat">~250 words</div>
+                        </div>
+                        <button class="read-button" onclick="openBook('./Bookshelf/045. my-muscles.html')">Read Story</button>
+                    </div>
+                </div>
+
+                <!-- The Spelling Bee -->
+                <div class="book-card" data-level="beginner" data-topic="stories">
+                    <div class="book-cover">
+                        <img src="./assets/books img/The-Spelling-Bee/cover.png" alt="The Spelling Bee" loading="lazy">
+                    </div>
+                    <span class="level-badge">Beginner</span>
+                    <div class="book-content">
+                        <h3 class="book-title">The Spelling Bee</h3>
+                        <p class="book-description">
+                            Jasmine wins the class spelling bee and is sure the school contest will be easy. But one tricky word teaches her a bigger lesson...
+                        </p>
+                        <div class="book-stats">
+                            <div class="book-stat">12 min</div>
+                            <div class="book-stat">17 pages</div>
+                            <div class="book-stat">~310 words</div>
+                        </div>
+                        <button class="read-button" onclick="openBook('./Bookshelf/046. the-spelling-bee.html')">Read Story</button>
+                    </div>
+                </div>
+
+                <!-- The Last Day of School -->
+                <div class="book-card" data-level="beginner" data-topic="stories">
+                    <div class="book-cover">
+                        <img src="./assets/books img/The-Last-Day-of-School/cover.png" alt="The Last Day of School" loading="lazy">
+                    </div>
+                    <span class="level-badge">Beginner</span>
+                    <div class="book-content">
+                        <h3 class="book-title">The Last Day of School</h3>
+                        <p class="book-description">
+                            On the last day of school everyone wants their yearbook signed. But John is stuck in the nurse’s office — how can a friend help...
+                        </p>
+                        <div class="book-stats">
+                            <div class="book-stat">12 min</div>
+                            <div class="book-stat">17 pages</div>
+                            <div class="book-stat">~290 words</div>
+                        </div>
+                        <button class="read-button" onclick="openBook('./Bookshelf/047. the-last-day-of-school.html')">Read Story</button>
+                    </div>
+                </div>
+
+                <!-- The Loser -->
+                <div class="book-card" data-level="beginner" data-topic="stories">
+                    <div class="book-cover">
+                        <img src="./assets/books img/The-Loser/cover.png" alt="The Loser" loading="lazy">
+                    </div>
+                    <span class="level-badge">Beginner</span>
+                    <div class="book-content">
+                        <h3 class="book-title">The Loser</h3>
+                        <p class="book-description">
+                            Jae keeps losing things — his keys, his book, his baseball. But every time he loses something, he finds something better...
+                        </p>
+                        <div class="book-stats">
+                            <div class="book-stat">12 min</div>
+                            <div class="book-stat">17 pages</div>
+                            <div class="book-stat">~310 words</div>
+                        </div>
+                        <button class="read-button" onclick="openBook('./Bookshelf/048. the-loser.html')">Read Story</button>
+                    </div>
+                </div>
+
+                <!-- Paco’s Tacos -->
+                <div class="book-card" data-level="beginner" data-topic="stories">
+                    <div class="book-cover">
+                        <img src="./assets/books img/Pacos-Tacos/cover.png" alt="Paco’s Tacos" loading="lazy">
+                    </div>
+                    <span class="level-badge">Beginner</span>
+                    <div class="book-content">
+                        <h3 class="book-title">Paco’s Tacos</h3>
+                        <p class="book-description">
+                            Paco and Uncle Arnie get stuck in a huge traffic jam with a food truck full of tacos. What could go right...
+                        </p>
+                        <div class="book-stats">
+                            <div class="book-stat">11 min</div>
+                            <div class="book-stat">17 pages</div>
+                            <div class="book-stat">~280 words</div>
+                        </div>
+                        <button class="read-button" onclick="openBook('./Bookshelf/049. pacos-tacos.html')">Read Story</button>
+                    </div>
+                </div>
+
+                <!-- Rocket Boots -->
+                <div class="book-card" data-level="beginner" data-topic="tales">
+                    <div class="book-cover">
+                        <img src="./assets/books img/Rocket-Boots/cover.png" alt="Rocket Boots" loading="lazy">
+                    </div>
+                    <span class="level-badge">Beginner</span>
+                    <div class="book-content">
+                        <h3 class="book-title">Rocket Boots</h3>
+                        <p class="book-description">
+                            Lupe finds a pair of metal boots in the park — and they can fly! But who do the rocket boots really belong to...
+                        </p>
+                        <div class="book-stats">
+                            <div class="book-stat">9 min</div>
+                            <div class="book-stat">17 pages</div>
+                            <div class="book-stat">~230 words</div>
+                        </div>
+                        <button class="read-button" onclick="openBook('./Bookshelf/050. rocket-boots.html')">Read Story</button>
+                    </div>
+                </div>
+
+                <!-- Lincoln Loved to Learn -->
+                <div class="book-card" data-level="beginner" data-topic="people">
+                    <div class="book-cover">
+                        <img src="./assets/books img/Lincoln-Loved-to-Learn/cover.png" alt="Lincoln Loved to Learn" loading="lazy">
+                    </div>
+                    <span class="level-badge">Beginner</span>
+                    <div class="book-content">
+                        <h3 class="book-title">Lincoln Loved to Learn</h3>
+                        <p class="book-description">
+                            Abraham Lincoln grew up poor in a one-room cabin, but he read every book he could find. See how a love of learning led him to the White House...
+                        </p>
+                        <div class="book-stats">
+                            <div class="book-stat">12 min</div>
+                            <div class="book-stat">17 pages</div>
+                            <div class="book-stat">~300 words</div>
+                        </div>
+                        <button class="read-button" onclick="openBook('./Bookshelf/051. lincoln-loved-to-learn.html')">Read Story</button>
+                    </div>
+                </div>
+
 								
 				<!-- Elementary Level Books -->
                 <!-- <div class="book-card elementary" data-level="elementary">
@@ -888,6 +1239,8 @@
                     </div>
 
                     <p class="no-results" id="noResults">Nothing found — try another search or turn on more topics.<br>Ничего не найдено — попробуй другой запрос или включи больше тем.</p>
+
+                    <nav class="pager" id="pager" aria-label="Bookshelf pages"></nav>
                 </div>
             </div>
         </div>
@@ -944,33 +1297,146 @@
             });
         });
 
-        // Filters: level, topics, search
+        // Bookshelf: filters, pages and reading progress
         (function () {
+            const PER_PAGE = 10;
             const cards = [...document.querySelectorAll('.book-card[data-topic]')];
             const search = document.getElementById('searchInput');
             const noResults = document.getElementById('noResults');
+            const pager = document.getElementById('pager');
+            const grid = document.getElementById('booksGrid');
+            const fileOf = card => {
+                const m = (card.querySelector('.read-button').getAttribute('onclick') || '').match(/'([^']+)'/);
+                return m ? decodeURIComponent(m[1].split('/').pop()) : '';
+            };
+            cards.forEach(card => { card.dataset.file = fileOf(card); });
+
+            const store = {
+                get(k, fallback) { try { const v = localStorage.getItem(k); return v === null ? fallback : JSON.parse(v); } catch (e) { return fallback; } },
+                set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
+            };
             let level = 'all';
-            function apply() {
+            let page = store.get('bookshelf-page', 1);
+
+            // ---- reading progress on cards + "continue reading" ----
+            function showProgress() {
+                const progress = store.get('bookshelf-progress', {});
+                let last = null;
+                try { last = localStorage.getItem('bookshelf-last'); } catch (e) { }
+                cards.forEach(card => {
+                    card.querySelector('.reading-chip')?.remove();
+                    card.classList.remove('is-current');
+                    const p = progress[card.dataset.file];
+                    if (!p) return;
+                    const chip = document.createElement('div');
+                    chip.className = 'book-stat reading-chip' + (p.done ? ' done' : '');
+                    chip.textContent = p.done ? '✓ Прочитано' : `Стр. ${p.page + 1} из ${p.total}`;
+                    card.querySelector('.book-stats').appendChild(chip);
+                    if (card.dataset.file === last) card.classList.add('is-current');
+                });
+                const box = document.getElementById('continueReading');
+                const card = cards.find(c => c.dataset.file === last);
+                const p = progress[last];
+                if (!card || !p) { box.hidden = true; return; }
+                box.hidden = false;
+                document.getElementById('continueCover').src = card.querySelector('.book-cover img').getAttribute('src');
+                document.getElementById('continueTitle').textContent = card.querySelector('.book-title').textContent;
+                document.getElementById('continueMeta').textContent = p.done
+                    ? 'Прочитано до конца · Finished'
+                    : `Страница ${p.page + 1} из ${p.total} · Page ${p.page + 1} of ${p.total}`;
+                document.getElementById('continueBar').style.width = Math.round((p.page + 1) / p.total * 100) + '%';
+                document.getElementById('continueBtn').onclick = () => card.querySelector('.read-button').click();
+            }
+
+            // ---- filters + pages ----
+            function matching() {
                 const q = search.value.trim().toLowerCase();
                 const topics = new Set([...document.querySelectorAll('.topic-checkbox:checked')].map(c => c.dataset.topic));
-                let shown = 0;
-                cards.forEach(card => {
-                    const ok = (level === 'all' || card.dataset.level === level)
-                        && topics.has(card.dataset.topic)
-                        && (!q || card.textContent.toLowerCase().includes(q));
-                    card.classList.toggle('hidden', !ok);
-                    if (ok) shown++;
-                });
-                noResults.classList.toggle('show', shown === 0);
+                return cards.filter(card => (level === 'all' || card.dataset.level === level)
+                    && topics.has(card.dataset.topic)
+                    && (!q || card.textContent.toLowerCase().includes(q)));
             }
+
+            function render(scroll) {
+                const list = matching();
+                const pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
+                page = Math.min(Math.max(1, page), pages);
+                store.set('bookshelf-page', page);
+                const from = (page - 1) * PER_PAGE;
+                const visible = new Set(list.slice(from, from + PER_PAGE));
+                cards.forEach(card => card.classList.toggle('hidden', !visible.has(card)));
+                noResults.classList.toggle('show', list.length === 0);
+
+                pager.innerHTML = '';
+                if (pages > 1) {
+                    const btn = (label, target, opts = {}) => {
+                        const b = document.createElement('button');
+                        b.type = 'button';
+                        b.className = 'pager-btn' + (opts.active ? ' active' : '');
+                        b.innerHTML = label;
+                        if (opts.aria) b.setAttribute('aria-label', opts.aria);
+                        if (opts.active) b.setAttribute('aria-current', 'page');
+                        b.disabled = !!opts.disabled;
+                        b.addEventListener('click', () => { page = target; render(true); });
+                        pager.appendChild(b);
+                    };
+                    btn('‹', page - 1, { disabled: page === 1, aria: 'Previous page' });
+                    for (let i = 1; i <= pages; i++) btn(String(i), i, { active: i === page, aria: 'Page ' + i });
+                    btn('›', page + 1, { disabled: page === pages, aria: 'Next page' });
+                }
+                const info = document.createElement('span');
+                info.className = 'pager-info';
+                info.textContent = list.length
+                    ? `Книги ${from + 1}–${Math.min(from + PER_PAGE, list.length)} из ${list.length}`
+                    : '';
+                pager.appendChild(info);
+
+                if (scroll) {
+                    const top = document.querySelector('.search-container').getBoundingClientRect().top + window.scrollY - 100;
+                    window.scrollTo({ top, behavior: 'smooth' });
+                }
+            }
+
+            // jump to the shelf page that holds a given book
+            function goToCard(card) {
+                const list = matching();
+                const i = list.indexOf(card);
+                if (i < 0) return;
+                page = Math.floor(i / PER_PAGE) + 1;
+                render(false);
+                card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+
             document.querySelectorAll('.level-btn').forEach(btn => btn.addEventListener('click', () => {
                 document.querySelectorAll('.level-btn').forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
                 level = btn.dataset.level;
-                apply();
+                page = 1;
+                render(false);
             }));
-            document.querySelectorAll('.topic-checkbox').forEach(cb => cb.addEventListener('change', apply));
-            search.addEventListener('input', apply);
+            document.querySelectorAll('.topic-checkbox').forEach(cb => cb.addEventListener('change', () => { page = 1; render(false); }));
+            search.addEventListener('input', () => { page = 1; render(false); });
+
+            // opening a book remembers it as the current one
+            window.openBook = function (path) {
+                try { localStorage.setItem('bookshelf-last', decodeURIComponent(path.split('/').pop())); } catch (e) { }
+                window.open(path, '_blank');
+                showProgress();
+            };
+            // coming back from a book tab: refresh progress
+            window.addEventListener('focus', showProgress);
+            document.addEventListener('visibilitychange', () => { if (!document.hidden) showProgress(); });
+            window.addEventListener('storage', showProgress);
+
+            document.getElementById('continueTitle').addEventListener('click', () => {
+                let last = null;
+                try { last = localStorage.getItem('bookshelf-last'); } catch (e) { }
+                const card = cards.find(c => c.dataset.file === last);
+                if (card) goToCard(card);
+            });
+
+            showProgress();
+            render(false);
         })();
     </script>
 </body>

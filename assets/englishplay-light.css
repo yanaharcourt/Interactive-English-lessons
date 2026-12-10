@@ -1122,3 +1122,176 @@ nav.nav.scrolled::before {
         grid-template-columns: 1fr;
     }
 }
+
+/* ============================================================
+   BOOKSHELF — pages, "continue reading", reading progress
+   ============================================================ */
+.continue-reading {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    padding: 0.875rem 1.125rem;
+    background: linear-gradient(135deg, rgba(82, 84, 232, 0.09), rgba(117, 119, 245, 0.04));
+    border: 1px solid rgba(82, 84, 232, 0.25);
+    border-radius: var(--radius-md);
+}
+
+.continue-reading[hidden] {
+    display: none;
+}
+
+.continue-cover {
+    width: 3.5rem;
+    aspect-ratio: 595 / 842;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 0.375rem;
+    border: 1px solid var(--card-stroke);
+    box-shadow: 2px 3px 8px rgba(36, 36, 74, 0.12);
+}
+
+.continue-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+}
+
+.continue-label {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent-color);
+}
+
+.continue-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--heading-color);
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.continue-title:hover {
+    color: var(--accent-color);
+}
+
+.continue-meta {
+    font-size: 0.8125rem;
+    color: var(--body-3);
+}
+
+.continue-bar {
+    height: 0.25rem;
+    margin-top: 0.25rem;
+    background: var(--card-bg-tertiary);
+    border-radius: 1rem;
+    overflow: hidden;
+}
+
+.continue-bar span {
+    display: block;
+    height: 100%;
+    background: var(--accent-color);
+    border-radius: 1rem;
+}
+
+.continue-btn {
+    padding: 0.55rem 1rem;
+    background: var(--accent-color);
+    border: none;
+    border-radius: 0.75rem;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #fff;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.continue-btn:hover {
+    background: var(--accent-hover);
+}
+
+.book-card.is-current {
+    border-color: rgba(82, 84, 232, 0.55);
+    box-shadow: 0 0 0 2px rgba(82, 84, 232, 0.15);
+}
+
+.book-stat.reading-chip {
+    background: var(--note);
+    color: var(--accent-color);
+    font-weight: 600;
+}
+
+.book-stat.reading-chip.done {
+    background: rgba(13, 148, 136, 0.1);
+    color: var(--tag-teal);
+}
+
+.pager {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    margin-top: 1.5rem;
+}
+
+.pager-btn {
+    min-width: 2.375rem;
+    height: 2.375rem;
+    padding: 0 0.625rem;
+    background: var(--card-bg);
+    border: 1px solid var(--card-stroke);
+    border-radius: 0.75rem;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--body-2);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.pager-btn:hover:not(:disabled) {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+    background: var(--accent-subtle);
+}
+
+.pager-btn.active {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+    color: #fff;
+}
+
+.pager-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.pager-info {
+    flex-basis: 100%;
+    margin-top: 0.25rem;
+    text-align: center;
+    font-size: 0.8125rem;
+    color: var(--body-3);
+}
+
+@media (max-width: 36rem) {
+    .continue-reading {
+        grid-template-columns: 3rem minmax(0, 1fr);
+    }
+    .continue-cover {
+        width: 3rem;
+    }
+    .continue-btn {
+        grid-column: 1 / -1;
+    }
+}
