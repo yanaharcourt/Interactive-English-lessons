@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mongo’s Migration</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../assets/book-styles.css?v=20261129b">
+
+</head>
+
+<body>
+    <a class="home-link" href="../bookshelf.html" title="К книжной полке / Bookshelf"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Bookshelf</span></a>
+    <div class="book-container">
+        <div class="book-spine"></div>
+        <div class="book-content">
+
+            <!-- Cover Page 1 -->
+            <div class="book-page cover-page active"
+                id="page-0" style="width: 102%; height: 107%; display: flex; justify-content: center; align-items: center;">
+
+                <img src="../assets/books img/Mongos-Migration/cover.png"
+                    alt="Cover" style="max-width: 100%; max-height: 107%; object-fit: cover;">
+            </div>
+
+            <!-- Contents Page 2 -->
+            <div class="book-page" id="page-contents">
+                <div class="contents-page">
+                    <h2>CONTENTS</h2>
+                    <ul class="contents-list">
+                        <li class="contents-item" data-page="2">
+                            <span class="chapter-title">Focus Question</span>
+                            <span class="page-number">2</span>
+                        </li>
+                        <li class="contents-item" data-page="3">
+                            <span class="chapter-title">The Story</span>
+                            <span class="page-number">3</span>
+                        </li>
+                        <li class="contents-item" data-page="16">
+                            <span class="chapter-title">Words to Know</span>
+                            <span class="page-number">16</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Focus Question Page 3 -->
+            <div class="book-page" id="page-intro" data-page="2">
+                <h2>Focus Question</h2>
+                <div class="page-content">
+                    <p>Why is it important to be <span class="translatable-word" data-translation="вежливый">polite</span>?</p>
+
+                    <h3>Words to Know</h3>
+                    <ul>
+                        <li><span class="translatable-word" data-translation="курса">course</span></li>
+                        <li><span class="translatable-word" data-translation="потребовал">demanded</span></li>
+                        <li><span class="translatable-word" data-translation="дорогу">directions</span></li>
+                        <li><span class="translatable-word" data-translation="вежливый">polite</span></li>
+                        <li><span class="translatable-word" data-translation="на юг">south</span></li>
+                        <li><span class="translatable-word" data-translation="зиму">winter</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Page 4 -->
+            <div class="book-page" data-page="3">
+                <div class="page-content">
+                    <p>“When will we <span class="translatable-word" data-translation="доберёмся до">reach</span> Mexico?” Mongo asked.</p>
+
+                    <p>“It takes days to get to <span class="translatable-word" data-translation="тёплой погоды">warmer weather</span>,” his father said.</p>
+
+                    <p>“I’m <span class="translatable-word" data-translation="устал">tired</span>,” Mongo said.</p>
+
+                    <p>“<span class="translatable-word" data-translation="поторопись">Hurry up</span>!” his mother said. “There’s a <span class="translatable-word" data-translation="буря">storm</span> coming.”</p>
+
+                    <p>“<span class="translatable-word" data-translation="мне всё равно">I don’t care</span>,” Mongo said. “Next year, can I stay home for <span class="translatable-word" data-translation="зиму">winter</span>?”</p>
+
+                    <img src="../assets/books img/Mongos-Migration/001.png" alt="“When will we reach Mexico?” Mongo asked." class="page-image">
+
+                </div>
+            </div>
+
+            <!-- Page 5 -->
+            <div class="book-page" data-page="4">
+                <div class="page-content">
+                    <img src="../assets/books img/Mongos-Migration/002.png" alt="Before his parents could answer, a gust of wind blew Mongo way off course." class="page-image">
+
+                    <p>Before his parents could answer, a <span class="translatable-word" data-translation="порыв ветра">gust of wind</span> <span class="translatable-word" data-translation="отнёс">blew</span> Mongo way off <span class="translatable-word" data-translation="курса">course</span>.</p>
+
+                    <p>“I don’t know the way to Mexico!”</p>
+
+                    <p>Mongo <span class="translatable-word" data-translation="закричал">screamed</span>.</p>
+
+                </div>
+            </div>
+
+            <!-- Page 6 -->
+            <div class="book-page" data-page="5">
+                <div class="page-content">
+                    <p>When the <span class="translatable-word" data-translation="буря">storm</span> ended, he was all <span class="translatable-word" data-translation="один">alone</span>.</p>
+
+                    <img src="../assets/books img/Mongos-Migration/003.png" alt="When the storm ended, he was all alone." class="page-image">
+
+                </div>
+            </div>
+
+            <!-- Page 7 -->
+            <div class="book-page" data-page="6">
+                <div class="page-content">
+                    <img src="../assets/books img/Mongos-Migration/004.png" alt="Mongo landed on a tree and saw a yellow frog." class="page-image">
+
+                    <p>Mongo <span class="translatable-word" data-translation="приземлился">landed</span> on a tree and saw a yellow <span class="translatable-word" data-translation="лягушку">frog</span>.</p>
+
+                    <p>“Hey, <span class="translatable-word" data-translation="лягушку">frog</span>,” Mongo said. “I’m <span class="translatable-word" data-translation="потерялся">lost</span> and you need to help me.”</p>
+
+                    <p>The <span class="translatable-word" data-translation="лягушку">frog</span> jumped away <span class="translatable-word" data-translation="не сказав ни слова">without saying a word</span>.</p>
+
+                </div>
+            </div>
+
+            <!-- Page 8 -->
+            <div class="book-page" data-page="7">
+                <div class="page-content">
+                    <p>Next, Mongo saw an <span class="translatable-word" data-translation="аллигатора">alligator</span>.</p>
+
+                    <p>“Tell me how to get to Mexico!”</p>
+
+                    <p>Mongo <span class="translatable-word" data-translation="потребовал">demanded</span>.</p>
+
+                    <p>“I have the <span class="translatable-word" data-translation="дорогу">directions</span> right here in my mouth,” the <span class="translatable-word" data-translation="аллигатора">alligator</span> said.</p>
+
+                    <p>“Just <span class="translatable-word" data-translation="залезай внутрь">climb inside</span>.”</p>
+
+                    <img src="../assets/books img/Mongos-Migration/005.png" alt="Next, Mongo saw an alligator." class="page-image">
+
+                </div>
+            </div>
+
+            <!-- Page 9 -->
+            <div class="book-page" data-page="8">
+                <div class="page-content">
+                    <img src="../assets/books img/Mongos-Migration/006.png" alt="Snap! The alligator slammed his mouth shut." class="page-image">
+
+                    <p>Snap! The <span class="translatable-word" data-translation="аллигатора">alligator</span> <span class="translatable-word" data-translation="захлопнул">slammed</span> his mouth shut.</p>
+
+                    <p>“You almost <span class="translatable-word" data-translation="укусил">bit</span> me!” Mongo yelled.</p>
+
+                    <p>“No one <span class="translatable-word" data-translation="командует мной">bosses me around</span>,” the <span class="translatable-word" data-translation="аллигатора">alligator</span> said.</p>
+
+                </div>
+            </div>
+
+            <!-- Page 10 -->
+            <div class="book-page" data-page="9">
+                <div class="page-content">
+                    <p>Mongo <span class="translatable-word" data-translation="взмыл">soared</span> into the air. He flew over an ocean and <span class="translatable-word" data-translation="приземлился">landed</span> on a whale’s back to <span class="translatable-word" data-translation="отдохнуть">rest</span>.</p>
+
+                    <p>“<span class="translatable-word" data-translation="отдай">Hand over</span> your <span class="translatable-word" data-translation="карту">map</span>!” Mongo yelled. “I have <span class="translatable-word" data-translation="понятия не имею">no clue</span> where I’m going.”</p>
+
+                    <p>“I don’t help <span class="translatable-word" data-translation="грубым">rude</span> birds,” the <span class="translatable-word" data-translation="кита">whale</span> said. He shot water out of his <span class="translatable-word" data-translation="дыхала">blowhole</span> and <span class="translatable-word" data-translation="запустил">launched</span> Mongo back into the sky.</p>
+
+                    <img src="../assets/books img/Mongos-Migration/007.png" alt="Mongo soared into the air. He flew over an ocean and landed on a whale’s back to" class="page-image">
+
+                </div>
+            </div>
+
+            <!-- Page 11 -->
+            <div class="book-page" data-page="10">
+                <div class="page-content">
+                    <img src="../assets/books img/Mongos-Migration/008.png" alt="“The frog ignored me. The alligator tried to eat me. The whale shot me into the " class="page-image">
+
+                    <p>“The <span class="translatable-word" data-translation="лягушку">frog</span> <span class="translatable-word" data-translation="не обратила внимания">ignored</span> me. The <span class="translatable-word" data-translation="аллигатора">alligator</span> tried to eat me. The <span class="translatable-word" data-translation="кита">whale</span> shot me into the air. Maybe I’m not asking in the right way,” Mongo said.</p>
+
+                </div>
+            </div>
+
+            <!-- Page 12 -->
+            <div class="book-page" data-page="11">
+                <div class="page-content">
+                    <p>Mongo saw a big bird flying over the ocean.</p>
+
+                    <p>“Can you please help me?” Mongo said. “I need to get to Mexico.”</p>
+
+                    <img src="../assets/books img/Mongos-Migration/009.png" alt="Mongo saw a big bird flying over the ocean." class="page-image">
+
+                </div>
+            </div>
+
+            <!-- Page 13 -->
+            <div class="book-page" data-page="12">
+                <div class="page-content">
+                    <img src="../assets/books img/Mongos-Migration/010.png" alt="“The Sun rises in the east and sets in the west,” the bird said." class="page-image">
+
+                    <p>“The Sun <span class="translatable-word" data-translation="встаёт">rises</span> in the east and <span class="translatable-word" data-translation="садится">sets</span> in the west,” the bird said.</p>
+
+                    <p>“Keep the Sun on your left in the morning. In the <span class="translatable-word" data-translation="днём">afternoon</span>, keep the Sun on your right. If you do this, you’ll fly <span class="translatable-word" data-translation="на юг">south</span> and <span class="translatable-word" data-translation="доберёмся до">reach</span> Mexico.”</p>
+
+                    <p>“Thank you,” Mongo said.</p>
+
+                    <p>“It’s a <span class="translatable-word" data-translation="удовольствие">pleasure</span> to help someone who’s so <span class="translatable-word" data-translation="вежливый">polite</span>,” the bird said.</p>
+
+                </div>
+            </div>
+
+            <!-- Page 14 -->
+            <div class="book-page" data-page="13">
+                <div class="page-content">
+                    <p>Mongo flew for three days. He kept the Sun on his left in the morning.</p>
+
+                    <p>In the <span class="translatable-word" data-translation="днём">afternoon</span>, he kept the Sun on his right.</p>
+
+                    <p>Finally, Mongo could fly no <span class="translatable-word" data-translation="дальше">farther</span> and <span class="translatable-word" data-translation="рухнул">collapsed</span> on a <span class="translatable-word" data-translation="пляж">beach</span>.</p>
+
+                    <p>“When will I <span class="translatable-word" data-translation="доберёмся до">reach</span> Mexico?” Mongo cried.</p>
+
+                    <img src="../assets/books img/Mongos-Migration/011.png" alt="Mongo flew for three days. He kept the Sun on his left in the morning." class="page-image">
+
+                </div>
+            </div>
+
+            <!-- Page 15 -->
+            <div class="book-page" data-page="14">
+                <div class="page-content">
+                    <img src="../assets/books img/Mongos-Migration/012.png" alt="“Mongo?” his parents called." class="page-image">
+
+                    <p>“Mongo?” his parents called.</p>
+
+                    <p>Mongo jumped up and saw his parents <span class="translatable-word" data-translation="перекусывающих">snacking</span> on <span class="translatable-word" data-translation="жуками">bugs</span>.</p>
+
+                    <p>“What took you so long?” his dad asked.</p>
+
+                    <p>“I had to learn how to ask for <span class="translatable-word" data-translation="дорогу">directions</span> <span class="translatable-word" data-translation="вежливо">nicely</span>,” Mongo said.</p>
+
+                </div>
+            </div>
+
+            <!-- Page 16 -->
+            <div class="book-page" data-page="15">
+                <div class="page-content">
+                    <p>“I’m <span class="translatable-word" data-translation="рада">glad</span> you found us,” his mother said. She handed him a <span class="translatable-word" data-translation="сочного">juicy</span> bug.</p>
+
+                    <p>“I love Mexico!” Mongo yelled.</p>
+
+                    <p>“Can we come again next year?”</p>
+
+                    <img src="../assets/books img/Mongos-Migration/013.png" alt="“I’m glad you found us,” his mother said. She handed him a juicy bug." class="page-image">
+
+                </div>
+            </div>
+
+            <!-- Glossary Page 17 -->
+            <div class="book-page" data-page="16">
+                <h2>Words to Know</h2>
+                <div class="page-content">
+                    <p><strong><span class="translatable-word" data-translation="курса">course</span></strong> (n.)<br>
+                    a direction or path that someone or something travels along</p>
+
+                    <p><strong><span class="translatable-word" data-translation="потребовал">demanded</span></strong> (v.)<br>
+                    asked as if giving a command</p>
+
+                    <p><strong><span class="translatable-word" data-translation="дорогу">directions</span></strong> (n.)<br>
+                    instructions on how to do something or how to get to a place</p>
+
+                    <p><strong><span class="translatable-word" data-translation="вежливый">polite</span></strong> (adj.)<br>
+                    having good manners or showing common courtesy</p>
+
+                    <p><strong><span class="translatable-word" data-translation="на юг">south</span></strong> (n.)<br>
+                    the direction to the right of east; the opposite of north</p>
+
+                    <p><strong><span class="translatable-word" data-translation="зиму">winter</span></strong> (n.)<br>
+                    the season between fall and spring; the coldest season of the year</p>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="book-navigation">
+        <button class="nav-button" id="prevBtn" onclick="previousPage()" aria-label="Previous page"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <span class="page-indicator" id="pageIndicator">Page 1 of 17</span>
+        <button class="nav-button" id="nextBtn" onclick="nextPage()" aria-label="Next page"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+
+    
+    <script>
+        let currentPage = 0;
+        const pages = document.querySelectorAll('.book-page');
+        const totalPages = pages.length;
+
+        function showPage(pageIndex) {
+            pages.forEach(page => page.classList.remove('active')); 
+            pages[pageIndex].classList.add('active'); 
+            document.getElementById('pageIndicator').textContent = 
+            `Page ${pageIndex + 1} of ${totalPages}`;
+            document.getElementById('prevBtn').disabled = pageIndex === 0;
+            document.getElementById('nextBtn').disabled = pageIndex === totalPages - 1;
+
+            window.scrollTo(0, 0);
+        }
+
+        showPage(0);
+
+        function nextPage() {
+            if (currentPage < totalPages - 1) {
+                currentPage++;
+                showPage(currentPage);
+            }
+        }
+
+        function previousPage() {
+            if (currentPage > 0) {
+                currentPage--;
+                showPage(currentPage);
+            }
+        }
+
+        function goToPage(pageIndex) {
+            if (pageIndex >= 0 && pageIndex < totalPages) {
+                currentPage = pageIndex;
+                showPage(currentPage);
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function (e) {
+            if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return; // typing: don't switch slides
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                nextPage();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                previousPage();
+            }
+        });
+        
+        // Contents clicks
+        document.querySelectorAll('.contents-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const pageIndex = parseInt(item.getAttribute('data-page'));
+                goToPage(pageIndex);
+            });
+        });
+
+        // Initialize
+        showPage(0);
+    </script>
+
+    <script>
+        /** Script for showing word translations on hover */
+        class TranslationSystem {
+            constructor(options = {}) {
+                this.options = {
+                    tooltipClass: 'translation-tooltip',
+                    wordClass: 'translatable-word',
+                    hoverClass: 'word-hover',
+                    dataAttribute: 'data-translation',
+                    animationDuration: 300,
+                    ...options
+                };
+
+                this.init();
+            }
+
+            init() {
+                this.createStyles();
+                this.initTranslatableWords();
+                this.addEventListeners();
+            }
+
+            createStyles() {
+                if (document.getElementById('translation-system-styles')) {
+                    return;
+                }
+
+                const style = document.createElement('style');
+                style.id = 'translation-system-styles';
+                style.textContent = ``;
+
+                document.head.appendChild(style);
+            }
+
+            initTranslatableWords() {
+                const words = document.querySelectorAll(`[${this.options.dataAttribute}]`);
+
+                words.forEach(word => {
+                    if (!word.classList.contains(this.options.wordClass)) {
+                        word.classList.add(this.options.wordClass);
+                    }
+
+                    this.createTooltip(word);
+                });
+            }
+
+            createTooltip(wordElement) {
+                if (wordElement.querySelector(`.${this.options.tooltipClass}`)) {
+                    return;
+                }
+
+                const translation = wordElement.getAttribute(this.options.dataAttribute);
+                if (!translation) {
+                    return;
+                }
+
+                const tooltip = document.createElement('div');
+                tooltip.className = this.options.tooltipClass;
+                tooltip.textContent = translation;
+
+                wordElement.appendChild(tooltip);
+            }
+
+            addEventListeners() {
+                if (this.isMobile()) {
+                    document.addEventListener('click', (e) => {
+                        const clickedWord = e.target.closest(`.${this.options.wordClass}`);
+
+                        if (clickedWord) {
+                            e.preventDefault();
+                            this.toggleMobileTooltip(clickedWord);
+                        } else {
+                            this.hideAllMobileTooltips();
+                        }
+                    });
+                }
+
+                this.observeChanges();
+            }
+
+            toggleMobileTooltip(wordElement) {
+                const tooltip = wordElement.querySelector(`.${this.options.tooltipClass}`);
+                if (!tooltip) return;
+
+                this.hideAllMobileTooltips();
+
+                tooltip.style.opacity = '1';
+                tooltip.style.visibility = 'visible';
+                tooltip.classList.add('mobile-active');
+
+                setTimeout(() => {
+                    if (tooltip.classList.contains('mobile-active')) {
+                        tooltip.style.opacity = '0';
+                        tooltip.style.visibility = 'hidden';
+                        tooltip.classList.remove('mobile-active');
+                    }
+                }, 3000);
+            }
+
+            hideAllMobileTooltips() {
+                const activeTooltips = document.querySelectorAll(`.${this.options.tooltipClass}.mobile-active`);
+                activeTooltips.forEach(tooltip => {
+                    tooltip.style.opacity = '0';
+                    tooltip.style.visibility = 'hidden';
+                    tooltip.classList.remove('mobile-active');
+                });
+            }
+
+            isMobile() {
+                return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
+                    window.innerWidth <= 768;
+            }
+
+            observeChanges() {
+                const observer = new MutationObserver((mutations) => {
+                    mutations.forEach((mutation) => {
+                        mutation.addedNodes.forEach((node) => {
+                            if (node.nodeType === Node.ELEMENT_NODE) {
+                                const newWords = node.querySelectorAll(`[${this.options.dataAttribute}]`);
+                                newWords.forEach(word => {
+                                    if (!word.classList.contains(this.options.wordClass)) {
+                                        word.classList.add(this.options.wordClass);
+                                        this.createTooltip(word);
+                                    }
+                                });
+                            }
+                        });
+                    });
+                });
+
+                observer.observe(document.body, {
+                    childList: true,
+                    subtree: true
+                });
+            }
+        }
+
+        // Auto-initialize on page load
+        document.addEventListener('DOMContentLoaded', function () {
+            if (document.querySelector('[data-translation]')) {
+                window.translationSystem = new TranslationSystem();
+                console.log('Translation system initialized automatically');
+            }
+        });
+    </script>
+
+<script src="../assets/book-fit.js?v=20261210"></script>
+</body>
+
+</html>
