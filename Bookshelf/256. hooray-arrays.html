@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hooray! Arrays!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../assets/book-styles.css?v=20261129b">
+
+</head>
+
+<body>
+    <a class="home-link" href="../bookshelf.html" title="К книжной полке / Bookshelf"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Bookshelf</span></a>
+    <div class="book-container">
+        <div class="book-spine"></div>
+        <div class="book-content">
+
+            <!-- Cover Page 1 -->
+            <div class="book-page cover-page active"
+                id="page-0" style="width: 102%; height: 107%; display: flex; justify-content: center; align-items: center;">
+
+                <img src="../assets/books img/Hooray-Arrays/cover.png"
+                    alt="Cover" style="max-width: 100%; max-height: 107%; object-fit: cover;">
+            </div>
+
+            <!-- Contents Page 2 -->
+            <div class="book-page" id="page-contents">
+                <div class="contents-page">
+                    <h2>CONTENTS</h2>
+                    <ul class="contents-list">
+                        <li class="contents-item" data-page="2">
+                            <span class="chapter-title">Focus Question</span>
+                            <span class="page-number">2</span>
+                        </li>
+                        <li class="contents-item" data-page="3">
+                            <span class="chapter-title">The Story</span>
+                            <span class="page-number">3</span>
+                        </li>
+                        <li class="contents-item" data-page="26">
+                            <span class="chapter-title">Words to Know</span>
+                            <span class="page-number">26</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Focus Question Page 3 -->
+            <div class="book-page" id="page-intro" data-page="2">
+                <h2>Focus Question</h2>
+                <div class="page-content">
+                    <p>How do Ms. Lane and her students use arrays to plan how to <span class="translatable-word" data-translation="выстроиться">line up</span> for their <span class="translatable-word" data-translation="поклоны">bows</span>?</p>
+
+                    <h3>Words to Know</h3>
+                    <ul>
+                        <li><span class="translatable-word" data-translation="массив">array</span></li>
+                        <li><span class="translatable-word" data-translation="Зрители">audience</span></li>
+                        <li><span class="translatable-word" data-translation="актовый зал">auditorium</span></li>
+                        <li><span class="translatable-word" data-translation="кланяться">bow</span></li>
+                        <li><span class="translatable-word" data-translation="столбцы">columns</span></li>
+                        <li><span class="translatable-word" data-translation="одинаковое">equal</span></li>
+                        <li><span class="translatable-word" data-translation="ряда">rows</span></li>
+                        <li><span class="translatable-word" data-translation="свете прожектора">spotlight</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Page 4 -->
+            <div class="book-page" data-page="3">
+                <div class="page-content">
+                    <p>Ms. Lane <span class="translatable-word" data-translation="собрала">gathered</span> her class around her. “I have a wonderful new idea,” she <span class="translatable-word" data-translation="объявила">announced</span>. “Today we will get ready for our class play. Each one of you will be stars in it, so your <span class="translatable-word" data-translation="обожающие">adoring</span> <span class="translatable-word" data-translation="поклонники">fans</span> in the <span class="translatable-word" data-translation="Зрители">audience</span> must be able to see you.”</p>
+
+                    <p>“What is our play about?” asked one of the students.</p>
+
+                    <img src="../assets/books img/Hooray-Arrays/001.png" alt="Ms. Lane gathered her class around her. “I have a wonderful new idea,” she annou" class="page-image">
+
+                </div>
+            </div>
+
+            <!-- Page 5 -->
+            <div class="book-page" data-page="4">
+                <div class="page-content">
+                    <img src="../assets/books img/Hooray-Arrays/002.png" alt="“I don’t know yet,” Ms. Lane said. “The important thing to remember is that the " class="page-image">
+
+                    <p>“I don’t know yet,” Ms. Lane said. “The important thing to remember is that the lights will shine on you! People will <span class="translatable-word" data-translation="хлопать">clap</span> for you! You will all <span class="translatable-word" data-translation="кланяться">bow</span> and <span class="translatable-word" data-translation="кланяться">bow</span> again!”</p>
+
+                    <p>Ms. Lane smiled at her students. “It’s time to go to the <span class="translatable-word" data-translation="актовый зал">auditorium</span>,” she said.</p>
+
+                    <p>“We need to <span class="translatable-word" data-translation="отрепетировать">practice</span> our <span class="translatable-word" data-translation="поклоны">bows</span>!”</p>
+
+                </div>
+            </div>
+
+            <!-- Page 6 -->
+            <div class="book-page" data-page="5">
+                <div class="page-content">
+                    <p>A student named Tanya spoke up.</p>
+
+                    <p>“Can you tell us now what our play will be about?” she asked.</p>
+
+                    <p>“Let’s just <span class="translatable-word" data-translation="сосредоточиться">focus</span> on practicing our <span class="translatable-word" data-translation="поклоны">bows</span> for now,” said Ms. Lane. “People are going to just love seeing all of you. They will <span class="translatable-word" data-translation="хлопать">clap</span> loudly when you <span class="translatable-word" data-translation="кланяться">bow</span>.”</p>
+
+                    <img src="../assets/books img/Hooray-Arrays/003.png" alt="A student named Tanya spoke up." class="page-image">
+
+                </div>
+            </div>
+
+            <!-- Page 7 -->
+            <div class="book-page" data-page="6">
+                <div class="page-content">
+                    <img src="../assets/books img/Hooray-Arrays/004.png" alt="“Now we must practice,” said Ms. Lane." class="page-image">
+
+                    <p>“Now we must <span class="translatable-word" data-translation="отрепетировать">practice</span>,” said Ms. Lane.</p>
+
+                    <p>She began counting the students.</p>
+
+                    <p>“There are twenty of you,” she said.</p>
+
+                    <p>“Please <span class="translatable-word" data-translation="выстроиться">line up</span> now in two <span class="translatable-word" data-translation="ряда">rows</span>. I need the same number of children in each row. I’ll show you a picture of how you should <span class="translatable-word" data-translation="выстроиться">line up</span>.”</p>
+
+                </div>
+            </div>
+
+            <!-- Page 8 -->
+            <div class="book-page" data-page="7">
+                <div class="page-content">
+                    <p>“There you are in two <span class="translatable-word" data-translation="ряда">rows</span>,” said Ms. Lane.</p>
+
+                    <p>“How many are in each row? We need <span class="translatable-word" data-translation="одинаковое">equal</span> numbers!”</p>
+
+                    <p>A student named Ken spoke up. “There are ten of us in each row,” he said. “Two <span class="translatable-word" data-translation="ряда">rows</span>. Ten kids. Two <span class="translatable-word" data-translation="умножить на">times</span> ten is twenty. Twenty kids in all.”</p>
+
+                    <p>“Hooray!” said Ms. Lane. “You have made an <span class="translatable-word" data-translation="массив">array</span>! An <span class="translatable-word" data-translation="массив">array</span> shows people or things <span class="translatable-word" data-translation="расставленных">arranged</span> in <span class="translatable-word" data-translation="ряда">rows</span> and <span class="translatable-word" data-translation="столбцы">columns</span>. I will stand back to see how you look.”</p>
+
+                    <img src="../assets/books img/Hooray-Arrays/005.png" alt="“There you are in two rows,” said Ms. Lane." class="page-image">
+
+                </div>
+            </div>
+
+            <!-- Page 9 -->
+            <div class="book-page" data-page="8">
+                <div class="page-content">
+                    <img src="../assets/books img/Hooray-Arrays/006.png" alt="The children stood still so their teacher could get a good look. They all wonder" class="page-image">
+
+                    <p>The children stood still so their teacher could get a good look. They all <span class="translatable-word" data-translation="гадали">wondered</span> when Ms. Lane would move on to practicing their play.</p>
+
+                    <p>“No, no, no! It is all wrong!” Ms. Lane said. “No one will <span class="translatable-word" data-translation="хлопать">clap</span> for us if we <span class="translatable-word" data-translation="выстроиться">line up</span> like that. There are too many children in each row to count them easily.”</p>
+
+                </div>
+            </div>
+
+            <!-- Page 10 -->
+            <div class="book-page" data-page="9">
+                <div class="page-content">
+                    <p>“Let’s try ten <span class="translatable-word" data-translation="ряда">rows</span>,” said Ms. Lane. “I will make a picture to show you.”</p>
+
+                    <p>“Hooray!” cried Ms. Lane. “Another <span class="translatable-word" data-translation="массив">array</span>! But this one will never work.”</p>
+
+                    <p>“I can count the number of kids in each row. One, two! One, two! Ten <span class="translatable-word" data-translation="умножить на">times</span> two is twenty. But most of you are <span class="translatable-word" data-translation="не видно">hidden</span>!” she <span class="translatable-word" data-translation="воскликнула">exclaimed</span>. “Your families will be very unhappy if they can’t see you.”</p>
+
+                    <img src="../assets/books img/Hooray-Arrays/007.png" alt="“Let’s try ten rows,” said Ms. Lane. “I will make a picture to show you.”" class="page-image">
+
+                </div>
+            </div>
+
+            <!-- Page 11 -->
+            <div class="book-page" data-page="10">
+                <div class="page-content">
+                    <img src="../assets/books img/Hooray-Arrays/008.png" alt="Ms. Lane slowly walked back to the stage." class="page-image">
+
+                    <p>Ms. Lane slowly walked back to the <span class="translatable-word" data-translation="сцену">stage</span>.</p>
+
+                    <p>“Too many <span class="translatable-word" data-translation="ряда">rows</span>!” she said. “Ten <span class="translatable-word" data-translation="ряда">rows</span> are just too many.”</p>
+
+                    <p>Then the school bell rang. It was time to go home. “We’ll have to think about this some more tomorrow,” said Ms. Lane.</p>
+
+                    <p>The next day, the children practiced their <span class="translatable-word" data-translation="поклоны">bows</span> again, but they still had not practiced their play. Tanya had an idea.</p>
+
+                    <p>“We could get into three <span class="translatable-word" data-translation="ряда">rows</span>,” she said.</p>
+
+                </div>
+            </div>
+
+            <!-- Page 12 -->
+            <div class="book-page" data-page="11">
+                <div class="page-content">
+                    <p>“<span class="translatable-word" data-translation="Отличная">Excellent</span> idea,” cried Ms. Lane.</p>
+
+                    <p>“Hooray! Another <span class="translatable-word" data-translation="массив">array</span>! Twenty children. Three <span class="translatable-word" data-translation="ряда">rows</span>. I’ll draw a picture to show you how to <span class="translatable-word" data-translation="выстроиться">line up</span>.”</p>
+
+                    <p>The children lined up. Ms. Lane said, “Three <span class="translatable-word" data-translation="ряда">rows</span>. Six children in each row. Three <span class="translatable-word" data-translation="умножить на">times</span> six is eighteen. That leaves two children who are not in any row at all! This won’t work either.”</p>
+
+                    <img src="../assets/books img/Hooray-Arrays/009.png" alt="“Excellent idea,” cried Ms. Lane." class="page-image">
+
+                </div>
+            </div>
+
+            <!-- Page 13 -->
+            <div class="book-page" data-page="12">
+                <div class="page-content">
+                    <img src="../assets/books img/Hooray-Arrays/010.png" alt="Ken said, “Ms. Lane, twenty students can’t form three rows with an equal number " class="page-image">
+
+                    <p>Ken said, “Ms. Lane, twenty students can’t form three <span class="translatable-word" data-translation="ряда">rows</span> with an <span class="translatable-word" data-translation="одинаковое">equal</span> number in each row. Maybe the two <span class="translatable-word" data-translation="лишних">extra</span> students could just stand in the back of the three <span class="translatable-word" data-translation="ряда">rows</span>.”</p>
+
+                    <p>“No, that won’t do at all,” said Ms. Lane.</p>
+
+                    <p>“There are no <span class="translatable-word" data-translation="лишних">extra</span> students in my class. Every student is needed for our play.”</p>
+
+                </div>
+            </div>
+
+            <!-- Page 14 -->
+            <div class="book-page" data-page="13">
+                <div class="page-content">
+                    <p>“How about trying something else?” asked Tanya. “Ms. Lane, could you stand in the middle of the first row? Like this!” She showed Ms. Lane where to stand.</p>
+
+                    <p>“The <span class="translatable-word" data-translation="лишних">extra</span> kids will join <span class="translatable-word" data-translation="ряда">rows</span> two and three,” said Tanya.</p>
+
+                    <p>“Please don’t call them <span class="translatable-word" data-translation="лишних">extra</span>,” said Ms. Lane.</p>
+
+                    <p>“There will be no one <span class="translatable-word" data-translation="лишних">extra</span> in our <span class="translatable-word" data-translation="массив">array</span>.”</p>
+
+                    <img src="../assets/books img/Hooray-Arrays/011.png" alt="“How about trying something else?” asked Tanya. “Ms. Lane, could you stand in th" class="page-image">
+
+                </div>
+            </div>
+
+            <!-- Page 15 -->
+            <div class="book-page" data-page="14">
+                <div class="page-content">
+                    <img src="../assets/books img/Hooray-Arrays/012.png" alt="“But now we have three rows with the same number of people in each row,” said Ta" class="page-image">
+
+                    <p>“But now we have three <span class="translatable-word" data-translation="ряда">rows</span> with the same number of people in each row,” said Tanya.</p>
+
+                    <p>“Thank you for asking me to share the <span class="translatable-word" data-translation="сцену">stage</span> with you,” said Ms. Lane. “But I can’t <span class="translatable-word" data-translation="отнять">steal</span> my twenty students’ moments in the <span class="translatable-word" data-translation="свете прожектора">spotlight</span>.”</p>
+
+                    <p>“We’ll have to think about this some more tomorrow,” said Ms. Lane.</p>
+
+                </div>
+            </div>
+
+            <!-- Page 16 -->
+            <div class="book-page" data-page="15">
+                <div class="page-content">
+                    <p>The next day, the children hoped they would get to <span class="translatable-word" data-translation="отрепетировать">practice</span> their play. But once again Ms. Lane had them <span class="translatable-word" data-translation="отрепетировать">practice</span> their <span class="translatable-word" data-translation="поклоны">bows</span>.</p>
+
+                    <p>“How about this?” Ken said. “We could try four <span class="translatable-word" data-translation="ряда">rows</span>. That would be five kids in each row. Five <span class="translatable-word" data-translation="умножить на">times</span> four is twenty.”</p>
+
+                    <p>Ms. Lane made a drawing. She said, “Hooray! Another <span class="translatable-word" data-translation="массив">array</span>! I will stand back to see how you will look to your families.”</p>
+
+                    <img src="../assets/books img/Hooray-Arrays/013.png" alt="The next day, the children hoped they would get to practice their play. But once" class="page-image">
+
+                </div>
+            </div>
+
+            <!-- Page 17 -->
+            <div class="book-page" data-page="16">
+                <div class="page-content">
+                    <img src="../assets/books img/Hooray-Arrays/014.png" alt="The whole class got into place and practiced taking bows. “It’s easy to count yo" class="page-image">
+
+                    <p>The whole class got into place and practiced taking <span class="translatable-word" data-translation="поклоны">bows</span>. “It’s easy to count you all, but I can’t see the children in the back <span class="translatable-word" data-translation="ряда">rows</span>,” Ms. Lane said.</p>
+
+                    <p>Now the children were starting to <span class="translatable-word" data-translation="волноваться">worry</span>. The play was just a couple of days away. They still had not practiced for it, and they didn’t know how they would <span class="translatable-word" data-translation="кланяться">bow</span>. “Nothing is working,” they said.</p>
+
+                    <p>“I will figure out something by the night of the play,” said Ms. Lane.</p>
+
+                </div>
+            </div>
+
+            <!-- Page 18 -->
+            <div class="book-page" data-page="17">
+                <div class="page-content">
+                    <p>The night of the play arrived. The children quickly decided with Ms. Lane what they would do for the play. But Ms. Lane still didn’t know how they were going to <span class="translatable-word" data-translation="выстроиться">line up</span> for their <span class="translatable-word" data-translation="поклоны">bows</span>.</p>
+
+                    <p>Then the <span class="translatable-word" data-translation="занавес">curtain</span> opened.</p>
+
+                    <img src="../assets/books img/Hooray-Arrays/015.png" alt="The night of the play arrived. The children quickly decided with Ms. Lane what t" class="page-image">
+
+                </div>
+            </div>
+
+            <!-- Page 19 -->
+            <div class="book-page" data-page="18">
+                <div class="page-content">
+                    <img src="../assets/books img/Hooray-Arrays/016.png" alt="The play was odd. It lasted only a few minutes. Ms. Lane turned on some music. S" class="page-image">
+
+                    <p>The play was <span class="translatable-word" data-translation="странным">odd</span>. It lasted only a few minutes. Ms. Lane turned on some music. Some children danced. Some sang. Some turned <span class="translatable-word" data-translation="колесом">cartwheels</span>. The class had spent most of the time planning their <span class="translatable-word" data-translation="поклоны">bows</span>. They had spent no time planning the play!</p>
+
+                </div>
+            </div>
+
+            <!-- Page 20 -->
+            <div class="book-page" data-page="19">
+                <div class="page-content">
+                    <p>When the music stopped, the children began to run off the <span class="translatable-word" data-translation="сцену">stage</span>. The bright <span class="translatable-word" data-translation="свете прожектора">spotlight</span> followed them. There was a long <span class="translatable-word" data-translation="пауза">pause</span>. Then the <span class="translatable-word" data-translation="Зрители">audience</span> started clapping <span class="translatable-word" data-translation="бурно">wildly</span>.</p>
+
+                    <p>The children waited <span class="translatable-word" data-translation="за кулисами">offstage</span>, <span class="translatable-word" data-translation="перешёптываясь">whispering</span> to one another. “The <span class="translatable-word" data-translation="Зрители">audience</span> wants us to come back out,” one child said.</p>
+
+                    <img src="../assets/books img/Hooray-Arrays/017.png" alt="When the music stopped, the children began to run off the stage. The bright spot" class="page-image">
+
+                </div>
+            </div>
+
+            <!-- Page 21 -->
+            <div class="book-page" data-page="20">
+                <div class="page-content">
+                    <img src="../assets/books img/Hooray-Arrays/018.png" alt="“Which array will Ms. Lane choose for us?” they asked one another." class="page-image">
+
+                    <p>“Which <span class="translatable-word" data-translation="массив">array</span> will Ms. Lane choose for us?” they asked one another.</p>
+
+                    <p>Ms. Lane was standing on the <span class="translatable-word" data-translation="сцену">stage</span>.</p>
+
+                    <p>She was smiling at the parents and clapping loudly along with them.</p>
+
+                    <p>“What is she waiting for?” the children asked one another.</p>
+
+                </div>
+            </div>
+
+            <!-- Page 22 -->
+            <div class="book-page" data-page="21">
+                <div class="page-content">
+                    <p>Ms. Lane walked off the <span class="translatable-word" data-translation="сцену">stage</span> toward her students. She said, “Children, gather around. I have made the decision! I have a wonderful plan.”</p>
+
+                    <p>All of the children leaned forward. They listened carefully to what Ms. Lane said.</p>
+
+                    <p>Then they ran onto the <span class="translatable-word" data-translation="сцену">stage</span>.</p>
+
+                    <img src="../assets/books img/Hooray-Arrays/019.png" alt="Ms. Lane walked off the stage toward her students. She said, “Children, gather a" class="page-image">
+
+                </div>
+            </div>
+
+            <!-- Page 23 -->
+            <div class="book-page" data-page="22">
+                <div class="page-content">
+                    <p style="font-size: 0.85em; font-style: italic; opacity: 0.85;">2 x 10 = 20 10 x 2 = 20 5 x 4 = 20</p>
+
+                    <p>Which <span class="translatable-word" data-translation="массив">array</span> did Ms. Lane choose?</p>
+
+                    <img src="../assets/books img/Hooray-Arrays/020.png" alt="2 x 10 = 20 10 x 2 = 20 5 x 4 = 20" class="page-image">
+
+                    <img src="../assets/books img/Hooray-Arrays/021.png" alt="2 x 10 = 20 10 x 2 = 20 5 x 4 = 20" class="page-image">
+
+                    <img src="../assets/books img/Hooray-Arrays/022.png" alt="2 x 10 = 20 10 x 2 = 20 5 x 4 = 20" class="page-image">
+
+                </div>
+            </div>
+
+            <!-- Page 24 -->
+            <div class="book-page" data-page="23">
+                <div class="page-content">
+                    <p>Ms. Lane took the <span class="translatable-word" data-translation="микрофон">microphone</span>.</p>
+
+                    <p>“Families! Friends!” she called out.</p>
+
+                    <p>“Let’s thank our young stars once again. Twenty stars! One long row of twenty lovely stars! One <span class="translatable-word" data-translation="умножить на">times</span> twenty is twenty.”</p>
+
+                    <img src="../assets/books img/Hooray-Arrays/023.png" alt="Ms. Lane took the microphone." class="page-image">
+
+                </div>
+            </div>
+
+            <!-- Page 25 -->
+            <div class="book-page" data-page="24">
+                <div class="page-content">
+                    <img src="../assets/books img/Hooray-Arrays/024.png" alt="Ms. Lane continued. “You don’t have to count them. They’re all here. Can you see" class="page-image">
+
+                    <p>Ms. Lane continued. “You don’t have to count them. They’re all here. Can you see them all? Yes, you can! Each and every one.”</p>
+
+                    <p>Parents clapped. The whole crowd stood up. They shouted and <span class="translatable-word" data-translation="приветствовали">cheered</span> as the children took their <span class="translatable-word" data-translation="поклоны">bows</span>!</p>
+
+                </div>
+            </div>
+
+            <!-- Page 26 -->
+            <div class="book-page" data-page="25">
+                <div class="page-content">
+                    <p>The twenty children bowed again and again. Twenty children. One row.</p>
+
+                    <p>All together. The best <span class="translatable-word" data-translation="массив">array</span> of all for taking <span class="translatable-word" data-translation="поклоны">bows</span>!</p>
+
+                    <p>The children asked Ms. Lane to stand on the <span class="translatable-word" data-translation="сцену">stage</span> with them. They gave her flowers. They clapped for her. They said that she was the best bowing <span class="translatable-word" data-translation="режиссёр">director</span> they ever had.</p>
+
+                    <img src="../assets/books img/Hooray-Arrays/025.png" alt="The twenty children bowed again and again. Twenty children. One row." class="page-image">
+
+                </div>
+            </div>
+
+            <!-- Glossary Page 27 -->
+            <div class="book-page" data-page="26">
+                <h2>Words to Know</h2>
+                <div class="page-content">
+                    <p><strong><span class="translatable-word" data-translation="массив">array</span></strong> (n.)<br>
+                    an arrangement of people or things in <span class="translatable-word" data-translation="одинаковое">equal</span> <span class="translatable-word" data-translation="ряда">rows</span> and <span class="translatable-word" data-translation="столбцы">columns</span></p>
+
+                    <p><strong><span class="translatable-word" data-translation="Зрители">audience</span></strong> (n.)<br>
+                    a group of people who watch a play or show</p>
+
+                    <p><strong><span class="translatable-word" data-translation="актовый зал">auditorium</span></strong> (n.)<br>
+                    a large room where people gather to watch shows</p>
+
+                    <p><strong><span class="translatable-word" data-translation="кланяться">bow</span></strong> (v.)<br>
+                    to bend your body forward to thank people who <span class="translatable-word" data-translation="хлопать">clap</span> for you</p>
+
+                    <p><strong><span class="translatable-word" data-translation="столбцы">columns</span></strong> (n.)<br>
+                    lines of people or things that go from front to back</p>
+
+                    <p><strong><span class="translatable-word" data-translation="одинаковое">equal</span></strong> (adj.)<br>
+                    the same in number or amount</p>
+
+                    <p><strong><span class="translatable-word" data-translation="ряда">rows</span></strong> (n.)<br>
+                    lines of people or things that go from side to side</p>
+
+                    <p><strong><span class="translatable-word" data-translation="свете прожектора">spotlight</span></strong> (n.)<br>
+                    a bright light that shines on a person on a <span class="translatable-word" data-translation="сцену">stage</span></p>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="book-navigation">
+        <button class="nav-button" id="prevBtn" onclick="previousPage()" aria-label="Previous page"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <span class="page-indicator" id="pageIndicator">Page 1 of 27</span>
+        <button class="nav-button" id="nextBtn" onclick="nextPage()" aria-label="Next page"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+
+    
+    <script>
+        let currentPage = 0;
+        const pages = document.querySelectorAll('.book-page');
+        const totalPages = pages.length;
+
+        function showPage(pageIndex) {
+            pages.forEach(page => page.classList.remove('active')); 
+            pages[pageIndex].classList.add('active'); 
+            document.getElementById('pageIndicator').textContent = 
+            `Page ${pageIndex + 1} of ${totalPages}`;
+            document.getElementById('prevBtn').disabled = pageIndex === 0;
+            document.getElementById('nextBtn').disabled = pageIndex === totalPages - 1;
+
+            window.scrollTo(0, 0);
+        }
+
+        showPage(0);
+
+        function nextPage() {
+            if (currentPage < totalPages - 1) {
+                currentPage++;
+                showPage(currentPage);
+            }
+        }
+
+        function previousPage() {
+            if (currentPage > 0) {
+                currentPage--;
+                showPage(currentPage);
+            }
+        }
+
+        function goToPage(pageIndex) {
+            if (pageIndex >= 0 && pageIndex < totalPages) {
+                currentPage = pageIndex;
+                showPage(currentPage);
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function (e) {
+            if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return; // typing: don't switch slides
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                nextPage();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                previousPage();
+            }
+        });
+        
+        // Contents clicks
+        document.querySelectorAll('.contents-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const pageIndex = parseInt(item.getAttribute('data-page'));
+                goToPage(pageIndex);
+            });
+        });
+
+        // Initialize
+        showPage(0);
+    </script>
+
+    <script>
+        /** Script for showing word translations on hover */
+        class TranslationSystem {
+            constructor(options = {}) {
+                this.options = {
+                    tooltipClass: 'translation-tooltip',
+                    wordClass: 'translatable-word',
+                    hoverClass: 'word-hover',
+                    dataAttribute: 'data-translation',
+                    animationDuration: 300,
+                    ...options
+                };
+
+                this.init();
+            }
+
+            init() {
+                this.createStyles();
+                this.initTranslatableWords();
+                this.addEventListeners();
+            }
+
+            createStyles() {
+                if (document.getElementById('translation-system-styles')) {
+                    return;
+                }
+
+                const style = document.createElement('style');
+                style.id = 'translation-system-styles';
+                style.textContent = ``;
+
+                document.head.appendChild(style);
+            }
+
+            initTranslatableWords() {
+                const words = document.querySelectorAll(`[${this.options.dataAttribute}]`);
+
+                words.forEach(word => {
+                    if (!word.classList.contains(this.options.wordClass)) {
+                        word.classList.add(this.options.wordClass);
+                    }
+
+                    this.createTooltip(word);
+                });
+            }
+
+            createTooltip(wordElement) {
+                if (wordElement.querySelector(`.${this.options.tooltipClass}`)) {
+                    return;
+                }
+
+                const translation = wordElement.getAttribute(this.options.dataAttribute);
+                if (!translation) {
+                    return;
+                }
+
+                const tooltip = document.createElement('div');
+                tooltip.className = this.options.tooltipClass;
+                tooltip.textContent = translation;
+
+                wordElement.appendChild(tooltip);
+            }
+
+            addEventListeners() {
+                if (this.isMobile()) {
+                    document.addEventListener('click', (e) => {
+                        const clickedWord = e.target.closest(`.${this.options.wordClass}`);
+
+                        if (clickedWord) {
+                            e.preventDefault();
+                            this.toggleMobileTooltip(clickedWord);
+                        } else {
+                            this.hideAllMobileTooltips();
+                        }
+                    });
+                }
+
+                this.observeChanges();
+            }
+
+            toggleMobileTooltip(wordElement) {
+                const tooltip = wordElement.querySelector(`.${this.options.tooltipClass}`);
+                if (!tooltip) return;
+
+                this.hideAllMobileTooltips();
+
+                tooltip.style.opacity = '1';
+                tooltip.style.visibility = 'visible';
+                tooltip.classList.add('mobile-active');
+
+                setTimeout(() => {
+                    if (tooltip.classList.contains('mobile-active')) {
+                        tooltip.style.opacity = '0';
+                        tooltip.style.visibility = 'hidden';
+                        tooltip.classList.remove('mobile-active');
+                    }
+                }, 3000);
+            }
+
+            hideAllMobileTooltips() {
+                const activeTooltips = document.querySelectorAll(`.${this.options.tooltipClass}.mobile-active`);
+                activeTooltips.forEach(tooltip => {
+                    tooltip.style.opacity = '0';
+                    tooltip.style.visibility = 'hidden';
+                    tooltip.classList.remove('mobile-active');
+                });
+            }
+
+            isMobile() {
+                return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
+                    window.innerWidth <= 768;
+            }
+
+            observeChanges() {
+                const observer = new MutationObserver((mutations) => {
+                    mutations.forEach((mutation) => {
+                        mutation.addedNodes.forEach((node) => {
+                            if (node.nodeType === Node.ELEMENT_NODE) {
+                                const newWords = node.querySelectorAll(`[${this.options.dataAttribute}]`);
+                                newWords.forEach(word => {
+                                    if (!word.classList.contains(this.options.wordClass)) {
+                                        word.classList.add(this.options.wordClass);
+                                        this.createTooltip(word);
+                                    }
+                                });
+                            }
+                        });
+                    });
+                });
+
+                observer.observe(document.body, {
+                    childList: true,
+                    subtree: true
+                });
+            }
+        }
+
+        // Auto-initialize on page load
+        document.addEventListener('DOMContentLoaded', function () {
+            if (document.querySelector('[data-translation]')) {
+                window.translationSystem = new TranslationSystem();
+                console.log('Translation system initialized automatically');
+            }
+        });
+    </script>
+
+<script src="../assets/book-fit.js?v=20261210"></script>
+</body>
+
+</html>
